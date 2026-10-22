@@ -1,0 +1,453 @@
+{
+ "version": "1",
+ "note": "Fictional names composed from common Arabic words. Coincidences with real businesses are possible and unintended. Development and held-out brand words are disjoint by construction.",
+ "legal_forms": [
+  {
+   "ar": "شركة",
+   "en_suffix": "Co."
+  },
+  {
+   "ar": "مؤسسة",
+   "en_suffix": "Est."
+  },
+  {
+   "ar": "مجموعة",
+   "en_suffix": "Group"
+  }
+ ],
+ "sectors": [
+  {
+   "key": "trading",
+   "ar": "للتجارة",
+   "en": "Trading",
+   "categories": [
+    "all"
+   ]
+  },
+  {
+   "key": "supplies",
+   "ar": "للتوريدات",
+   "en": "Supplies",
+   "categories": [
+    "all"
+   ]
+  },
+  {
+   "key": "office",
+   "ar": "للمستلزمات المكتبية",
+   "en": "Office Supplies",
+   "categories": [
+    "stationery"
+   ]
+  },
+  {
+   "key": "electronics",
+   "ar": "للأجهزة الإلكترونية",
+   "en": "Electronics",
+   "categories": [
+    "electronics"
+   ]
+  },
+  {
+   "key": "cleaning",
+   "ar": "لمواد النظافة",
+   "en": "Cleaning Supplies",
+   "categories": [
+    "cleaning"
+   ]
+  },
+  {
+   "key": "packaging",
+   "ar": "للتعبئة والتغليف",
+   "en": "Packaging",
+   "categories": [
+    "packaging"
+   ]
+  },
+  {
+   "key": "building",
+   "ar": "لمواد البناء",
+   "en": "Building Materials",
+   "categories": [
+    "building"
+   ]
+  },
+  {
+   "key": "spareparts",
+   "ar": "لقطع الغيار",
+   "en": "Spare Parts",
+   "categories": [
+    "spare_parts"
+   ]
+  },
+  {
+   "key": "services",
+   "ar": "للخدمات الفنية",
+   "en": "Technical Services",
+   "categories": [
+    "services"
+   ]
+  }
+ ],
+ "buyer_types": [
+  {
+   "key": "company",
+   "ar": "شركة {b} للصناعات",
+   "en": "{b} Industries Co."
+  },
+  {
+   "key": "school",
+   "ar": "مدرسة {b} الخاصة",
+   "en": "{b} Private School"
+  },
+  {
+   "key": "clinic",
+   "ar": "مركز {b} الطبي",
+   "en": "{b} Medical Center"
+  },
+  {
+   "key": "hotel",
+   "ar": "فندق {b}",
+   "en": "{b} Hotel"
+  },
+  {
+   "key": "factory",
+   "ar": "مصنع {b}",
+   "en": "{b} Factory"
+  },
+  {
+   "key": "restaurant",
+   "ar": "مطعم {b}",
+   "en": "{b} Restaurant"
+  },
+  {
+   "key": "contractor",
+   "ar": "شركة {b} للمقاولات",
+   "en": "{b} Contracting Co."
+  }
+ ],
+ "vendor_brands": {
+  "dev": [
+   {
+    "ar": "النور",
+    "en": "Al Noor"
+   },
+   {
+    "ar": "الأمل",
+    "en": "Al Amal"
+   },
+   {
+    "ar": "الفجر",
+    "en": "Al Fajr"
+   },
+   {
+    "ar": "السلام",
+    "en": "El Salam"
+   },
+   {
+    "ar": "الواحة",
+    "en": "Al Waha"
+   },
+   {
+    "ar": "المنار",
+    "en": "Al Manar"
+   },
+   {
+    "ar": "الريان",
+    "en": "Al Rayyan"
+   },
+   {
+    "ar": "الأصالة",
+    "en": "Al Asala"
+   },
+   {
+    "ar": "الوفاء",
+    "en": "Al Wafaa"
+   },
+   {
+    "ar": "الصفوة",
+    "en": "Al Safwa"
+   },
+   {
+    "ar": "الأفق",
+    "en": "Al Ofuq"
+   },
+   {
+    "ar": "الرواد",
+    "en": "Al Rowad"
+   },
+   {
+    "ar": "الأمانة",
+    "en": "Al Amana"
+   },
+   {
+    "ar": "الشروق",
+    "en": "El Shorouk"
+   },
+   {
+    "ar": "الهدى",
+    "en": "Al Hoda"
+   },
+   {
+    "ar": "البدر",
+    "en": "Al Badr"
+   },
+   {
+    "ar": "الزهراء",
+    "en": "Al Zahraa"
+   },
+   {
+    "ar": "المستقبل",
+    "en": "Al Mostaqbal"
+   },
+   {
+    "ar": "الإخلاص",
+    "en": "Al Ikhlas"
+   },
+   {
+    "ar": "التقدم",
+    "en": "Al Taqadom"
+   },
+   {
+    "ar": "الإبداع",
+    "en": "Al Ebdaa"
+   },
+   {
+    "ar": "الياسمين",
+    "en": "Al Yasmin"
+   },
+   {
+    "ar": "الزيتون",
+    "en": "Al Zaytoun"
+   },
+   {
+    "ar": "النخيل",
+    "en": "Al Nakheel"
+   },
+   {
+    "ar": "الصقر",
+    "en": "Al Saqr"
+   },
+   {
+    "ar": "النسر",
+    "en": "Al Nesr"
+   },
+   {
+    "ar": "الغزال",
+    "en": "Al Ghazal"
+   },
+   {
+    "ar": "اللؤلؤة",
+    "en": "Al Loulouaa"
+   },
+   {
+    "ar": "الماسة",
+    "en": "Al Massa"
+   },
+   {
+    "ar": "الفيروز",
+    "en": "Al Fairouz"
+   },
+   {
+    "ar": "الياقوت",
+    "en": "Al Yaqout"
+   },
+   {
+    "ar": "الزمرد",
+    "en": "Al Zumurrud"
+   },
+   {
+    "ar": "السنابل",
+    "en": "Al Sanabel"
+   },
+   {
+    "ar": "الينابيع",
+    "en": "Al Yanabee"
+   },
+   {
+    "ar": "الروابي",
+    "en": "Al Rawabi"
+   },
+   {
+    "ar": "المروج",
+    "en": "Al Moruj"
+   }
+  ],
+  "heldout": [
+   {
+    "ar": "الحكمة",
+    "en": "Al Hikma"
+   },
+   {
+    "ar": "الرشاد",
+    "en": "Al Rashad"
+   },
+   {
+    "ar": "الصفا",
+    "en": "El Safa"
+   },
+   {
+    "ar": "الوسام",
+    "en": "Al Wesam"
+   },
+   {
+    "ar": "الضياء",
+    "en": "Al Diaa"
+   },
+   {
+    "ar": "البشائر",
+    "en": "Al Bashaer"
+   },
+   {
+    "ar": "الجوهرة",
+    "en": "Al Gawhara"
+   },
+   {
+    "ar": "النهضة",
+    "en": "Al Nahda"
+   },
+   {
+    "ar": "الإنجاز",
+    "en": "Al Engaz"
+   },
+   {
+    "ar": "الرؤية",
+    "en": "Al Roya"
+   },
+   {
+    "ar": "المسار",
+    "en": "Al Masar"
+   },
+   {
+    "ar": "الأصيل",
+    "en": "Al Aseel"
+   },
+   {
+    "ar": "الفارس",
+    "en": "Al Fares"
+   },
+   {
+    "ar": "السحاب",
+    "en": "Al Sahab"
+   }
+  ]
+ },
+ "buyer_brands": {
+  "dev": [
+   {
+    "ar": "الفردوس",
+    "en": "Al Ferdous"
+   },
+   {
+    "ar": "الأندلس",
+    "en": "Al Andalus"
+   },
+   {
+    "ar": "الوادي",
+    "en": "El Wadi"
+   },
+   {
+    "ar": "الشاطئ",
+    "en": "El Shaty"
+   },
+   {
+    "ar": "الدلتا",
+    "en": "El Delta"
+   },
+   {
+    "ar": "الكروان",
+    "en": "El Karawan"
+   },
+   {
+    "ar": "الحصاد",
+    "en": "El Hasad"
+   },
+   {
+    "ar": "الرحاب",
+    "en": "El Rehab"
+   },
+   {
+    "ar": "الورود",
+    "en": "El Wuroud"
+   },
+   {
+    "ar": "الفيروزة",
+    "en": "El Fayrouza"
+   },
+   {
+    "ar": "الصباح",
+    "en": "El Sabah"
+   },
+   {
+    "ar": "المسرة",
+    "en": "El Masarra"
+   },
+   {
+    "ar": "الربوة",
+    "en": "El Rabwa"
+   },
+   {
+    "ar": "العروبة",
+    "en": "El Orouba"
+   },
+   {
+    "ar": "الكوثر",
+    "en": "El Kawthar"
+   },
+   {
+    "ar": "الأيام",
+    "en": "El Ayam"
+   },
+   {
+    "ar": "الغد",
+    "en": "El Ghad"
+   },
+   {
+    "ar": "الأجيال",
+    "en": "El Agyal"
+   },
+   {
+    "ar": "المحبة",
+    "en": "El Mahabba"
+   },
+   {
+    "ar": "الإعمار",
+    "en": "El Eamar"
+   }
+  ],
+  "heldout": [
+   {
+    "ar": "النخبة",
+    "en": "El Nokhba"
+   },
+   {
+    "ar": "الرحمة",
+    "en": "El Rahma"
+   },
+   {
+    "ar": "الميثاق",
+    "en": "El Mithaq"
+   },
+   {
+    "ar": "الوعد",
+    "en": "El Waad"
+   },
+   {
+    "ar": "الصدارة",
+    "en": "El Seyada"
+   },
+   {
+    "ar": "الأساس",
+    "en": "El Asas"
+   },
+   {
+    "ar": "الريادة",
+    "en": "El Reyada"
+   },
+   {
+    "ar": "المنهل",
+    "en": "El Manhal"
+   }
+  ]
+ }
+}
