@@ -3,7 +3,7 @@ __pycache__/
 *.pyc
 .env
 .ipynb_checkpoints/
-data/
+/data/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
