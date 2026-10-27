@@ -86,7 +86,15 @@ class _Emitter:
         self.words: list[ExpectedWord] = []
         self.page = 0
 
-    def phrase(self, text: str, role: Role, kind: tuple | None = None) -> tuple[str, list[str]]:
+    def phrase(
+        self, text: str, role: Role, kind: tuple | None = None, isolate: str | None = None
+    ) -> tuple[str, list[str]]:
+        """Emit the words of ``text``; ``isolate`` wraps them in a bidi isolate.
+
+        ``"ltr"`` keeps identifiers, numbers and numeric dates in written order inside a
+        right-to-left page; ``"auto"`` lets names, addresses and descriptions take the
+        direction of their own first strong character, so trailing punctuation stays put.
+        """
         spans, ids = [], []
         for token in text.split():
             word_id = f"w{len(self.words):04d}"
@@ -95,7 +103,12 @@ class _Emitter:
             )
             spans.append(f'<span class="w" data-id="{word_id}">{html.escape(token)}</span>')
             ids.append(word_id)
-        return " ".join(spans), ids
+        markup = " ".join(spans)
+        if isolate == "ltr":
+            markup = f'<bdi dir="ltr">{markup}</bdi>'
+        elif isolate == "auto":
+            markup = f"<bdi>{markup}</bdi>"
+        return markup, ids
 
 
 def _css(template: TemplateSpec, direction: str, font_uri: str) -> str:
@@ -170,19 +183,27 @@ def build_document_html(
     def label(key: str) -> str:
         return f'<span class="lbl">{emit.phrase(labels[key], "label")[0]}</span>'
 
-    def value(name: str | None, canonical: str, surface: str, role: Role = "value") -> str:
+    def value(
+        name: str | None,
+        canonical: str,
+        surface: str,
+        role: Role = "value",
+        isolate: str = "auto",
+    ) -> str:
         annotated = name is not None and name in vocabulary
         kind = ("field", name) if annotated else None
-        markup, ids = emit.phrase(surface, role if annotated else "other", kind)
+        markup, ids = emit.phrase(surface, role if annotated else "other", kind, isolate)
         if annotated:
             fields[name] = FieldSurface(canonical, surface, tuple(ids))
         return markup
 
     def date_value(name: str | None, when) -> str:
-        return value(name, when.isoformat(), format_date(when, style, rng))
+        isolate = "auto" if style.date_format == "textual" else "ltr"
+        return value(name, when.isoformat(), format_date(when, style, rng), isolate=isolate)
 
     def amount_value(name: str | None, amount) -> str:
-        return value(name, canonical_amount(amount), format_amount(amount, style, rng))
+        surface = format_amount(amount, style, rng)
+        return value(name, canonical_amount(amount), surface, isolate="ltr")
 
     def party(entity, name_field: str | None, address_field: str | None) -> tuple[str, str]:
         name = value(name_field, entity.name, entity.name)
@@ -216,7 +237,8 @@ def build_document_html(
 
     # ---- meta pairs (label first, then value: logical reading order) ----------------------
     def id_value(name: str, canonical: str) -> str:
-        return value(name, canonical, format_identifier(canonical, style, rng))
+        surface = format_identifier(canonical, style, rng)
+        return value(name, canonical, surface, isolate="ltr")
 
     meta: list[tuple[str, str]] = []
 
@@ -251,9 +273,9 @@ def build_document_html(
     other_label_html = label(other_label)
     other_name, other_address = party(other, *other_fields)
     pages[0].append(
-        f'<section class="party" data-block="parties">{other_label_html} '
-        f'<span class="name">{other_name}</span> '
-        f'<span class="addr">{other_address}</span></section>'
+        f'<section class="party" data-block="parties"><div>{other_label_html} '
+        f'<span class="name">{other_name}</span></div>'
+        f'<div class="addr">{other_address}</div></section>'
     )
 
     # ---- table -------------------------------------------------------------------------------
@@ -360,13 +382,15 @@ def build_document_html(
 
 
 def _cell(emit, cells, row_number, column, line: DocLine, style, rng) -> str:
+    isolate = "auto" if column in ("description", "unit") else "ltr"
+
     def cell_value(canonical: str, surface: str) -> str:
-        markup, ids = emit.phrase(surface, "value", ("cell", row_number, column))
+        markup, ids = emit.phrase(surface, "value", ("cell", row_number, column), isolate)
         cells[column] = FieldSurface(canonical, surface, tuple(ids))
         return markup
 
     if column == "no":
-        return emit.phrase(apply_digits(str(row_number + 1), style, rng), "other")[0]
+        return emit.phrase(apply_digits(str(row_number + 1), style, rng), "other", None, "ltr")[0]
     if column == "sku":
         if line.sku is None:
             return ""
