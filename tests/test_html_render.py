@@ -313,3 +313,115 @@ def test_doc_line_model_is_unchanged_by_rendering(samples):
     build_document_html(doc, REGISTRY[0], FONT_URI, 0)
     assert doc.model_dump() == before
     assert isinstance(doc.lines[0], DocLine)
+
+
+# ------------------------------------------------------------ bidirectional isolation
+
+
+class Isolates(HTMLParser):
+    """Records, for every word span, the bidi isolate (``bdi``) that encloses it."""
+
+    def __init__(self):
+        super().__init__()
+        self.rows = []  # (word id, bdi index or None, bdi dir attribute or None)
+        self._stack = []
+        self._count = 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "bdi":
+            self._stack.append((self._count, a.get("dir")))
+            self._count += 1
+        if tag == "span" and a.get("class") == "w":
+            index, direction = self._stack[-1] if self._stack else (None, None)
+            self.rows.append((a["data-id"], index, direction))
+
+    def handle_endtag(self, tag):
+        if tag == "bdi":
+            self._stack.pop()
+
+
+def isolates(plan):
+    parser = Isolates()
+    parser.feed(plan.html)
+    return {word_id: (index, direction) for word_id, index, direction in parser.rows}
+
+
+LTR_FIELDS = {"invoice_number", "po_number", "delivery_number", "subtotal", "tax_total", "total"}
+AUTO_FIELDS = {"vendor_name", "vendor_address", "buyer_name", "buyer_address", "currency"}
+LTR_COLUMNS = {"sku", "quantity", "quantity_delivered", "unit_price", "line_total", "tax_rate"}
+AUTO_COLUMNS = {"description", "unit"}
+
+
+def test_identifiers_and_numbers_are_isolated_left_to_right(samples):
+    for doc, _, plan in all_plans(samples):
+        wrap = isolates(plan)
+        for word in plan.words:
+            if word.kind is None:
+                continue
+            if word.kind[0] == "field":
+                name = word.kind[1]
+                numeric_date = name.endswith("date") and doc.date_format != "textual"
+                if name in LTR_FIELDS or numeric_date:
+                    assert wrap[word.id][1] is not None and wrap[word.id][1] == "ltr", (
+                        doc.doc_id,
+                        name,
+                    )
+                if name in AUTO_FIELDS or (name.endswith("date") and doc.date_format == "textual"):
+                    assert wrap[word.id][0] is not None and wrap[word.id][1] is None, (
+                        doc.doc_id,
+                        name,
+                    )
+            else:
+                column = word.kind[2]
+                if column in LTR_COLUMNS:
+                    assert wrap[word.id][1] == "ltr", (doc.doc_id, column)
+                if column in AUTO_COLUMNS:
+                    assert wrap[word.id][0] is not None and wrap[word.id][1] is None
+
+
+def test_all_words_of_one_value_share_one_isolate(samples):
+    for _, _, plan in all_plans(samples):
+        wrap = isolates(plan)
+        for f in plan.fields.values():
+            assert len({wrap[i][0] for i in f.word_ids}) == 1
+        for row in plan.rows:
+            for f in row.cells.values():
+                assert len({wrap[i][0] for i in f.word_ids}) == 1
+
+
+def test_labels_are_not_isolated(samples):
+    for _, _, plan in all_plans(samples):
+        wrap = isolates(plan)
+        for word in plan.words:
+            if word.role == "label":
+                assert wrap[word.id] == (None, None)
+
+
+def test_a_name_ending_in_a_full_stop_stays_in_one_isolate_inside_an_arabic_page(samples):
+    doc = next(
+        d
+        for s in samples
+        for d in s.documents.values()
+        if d.label_language == "ar" and d.doc_type == "invoice"
+    )
+    vendor = doc.vendor.model_copy(update={"name": "Al Mostaqbal Supplies Est.", "language": "en"})
+    plan = build_document_html(doc.model_copy(update={"vendor": vendor}), REGISTRY[0], FONT_URI, 0)
+    name = plan.fields["vendor_name"]
+    wrap = isolates(plan)
+    assert [w.text for w in plan.words if w.id in name.word_ids] == [
+        "Al",
+        "Mostaqbal",
+        "Supplies",
+        "Est.",
+    ]
+    assert len({wrap[i] for i in name.word_ids}) == 1 and wrap[name.word_ids[0]][0] is not None
+
+
+def test_buyer_name_and_address_are_on_separate_lines(samples):
+    for _doc, _, plan in all_plans(samples):
+        match = re.search(r'<section class="party" data-block="parties">(.*?)</section>', plan.html)
+        assert match
+        block = match.group(1)
+        assert block.startswith("<div>") and '<div class="addr">' in block
+        assert block.count("<div") == 2
