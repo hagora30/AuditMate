@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import re
+import unicodedata
 from dataclasses import replace
 from pathlib import Path
 
@@ -18,6 +20,7 @@ from auditmate.generator.dataset import (
     subset_for,
     templates_digest,
 )
+from auditmate.generator.html_render import build_document_html
 from auditmate.generator.render import RenderError
 from auditmate.generator.sampler import SamplerConfig, sample_transaction
 from auditmate.generator.templates import get_template, templates_for
@@ -560,3 +563,57 @@ def test_arabic_in_a_rejection_reason_is_stored_as_utf8(
     _, out, _ = run(tmp_path, make_pools, make_renderer, fonts_dir, count=1, renderer=renderer)
     text = (out / "manifest.json").read_text(encoding="utf-8")
     assert "خط غير محمل" in text and "\\u06" not in text
+
+
+def test_a_wrapped_word_is_a_geometry_rejection_even_without_any_overlap(
+    tmp_path, make_pools, make_renderer, fonts_dir
+):
+    def wrap_one(plan, geometry):
+        if "d000001" not in plan.doc_id:
+            return geometry
+        words = list(geometry.words)
+        words[2] = replace(words[2], lines=2)
+        return replace(geometry, words=tuple(words))
+
+    report, out, _ = run(
+        tmp_path,
+        make_pools,
+        make_renderer,
+        fonts_dir,
+        count=3,
+        renderer=make_renderer(mutate=wrap_one),
+    )
+    assert [(r.transaction_id, r.gate) for r in report.rejected] == [("txn_d000001", "geometry")]
+    assert "WRAPPED_WORD" in report.rejected[0].reasons[0]
+    assert len(report.accepted) == 2
+    assert files_of(out, "d000001") == []
+
+
+def _pages(make_pools, count):
+    config = SamplerConfig(master_seed=SEED)
+    for index in range(count):
+        sampled = sample_transaction(index, config, make_pools())
+        templates = assign_document_templates(sampled, SEED)
+        for ref in sampled.transaction.documents:
+            yield build_document_html(
+                sampled.documents[ref.doc_id], templates[ref.doc_id], "file:///fonts", SEED
+            )
+
+
+def test_left_to_right_isolates_are_forced_to_written_order_so_the_image_matches_the_text(
+    make_pools,
+):
+    # Without the override, hyphen-separated Arabic-Indic groups ("GRN-٢٠٢٦-٠٠٠٠٥-١") are
+    # displayed in reverse group order, so the picture and the annotation would disagree.
+    plan = next(_pages(make_pools, 1))
+    assert 'bdi[dir="ltr"] { unicode-bidi: isolate-override }' in plan.html
+
+
+def test_no_left_to_right_isolate_contains_an_arabic_letter_so_the_override_is_safe(make_pools):
+    checked = 0
+    for plan in _pages(make_pools, 25):
+        for content in re.findall(r'<bdi dir="ltr">(.*?)</bdi>', plan.html):
+            text = re.sub(r"<[^>]+>", "", content)
+            checked += 1
+            assert not [c for c in text if unicodedata.bidirectional(c) in {"AL", "R"}], text
+    assert checked > 200
