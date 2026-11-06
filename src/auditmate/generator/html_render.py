@@ -130,6 +130,7 @@ body {{ font-family: 'DocFont', sans-serif; font-size: 15px; color: #111; direct
 .kv {{ display: inline-block; margin-inline-end: 22px; margin-bottom: 4px }}
 .lbl {{ font-weight: 700 }}
 .w {{ white-space: nowrap }}
+bdi[dir="ltr"] {{ unicode-bidi: isolate-override }}
 .party {{ margin: 8px 0 14px }}
 table.lines {{ width: 100%; border-collapse: collapse; margin: 10px 0 }}
 table.lines th, table.lines td {{ padding: 7px 8px; text-align: start }}
