@@ -30,6 +30,7 @@ class WordBox:
     x1: int
     y1: int
     block: str | None = None
+    lines: int = 1  # visual line boxes the word occupies; more than one means it wrapped
 
     @property
     def width(self) -> int:
@@ -100,6 +101,7 @@ def parse_geometry(raw: Mapping[str, Any]) -> Geometry:
                 x1=_up(float(w["x1"])),
                 y1=_up(float(w["y1"])),
                 block=w.get("block"),
+                lines=int(w["lines"]),
             )
             for w in raw["words"]
         )
@@ -199,6 +201,8 @@ def check_geometry(
                     "PAGE_MISMATCH", word_id, f"on page {box.page}, expected {wanted[word_id].page}"
                 )
             )
+        if box.lines > 1:
+            issues.append(GeometryIssue("WRAPPED_WORD", word_id, f"{box.lines} lines"))
         if box.width <= 0 or box.height <= 0:
             issues.append(GeometryIssue("EMPTY_BOX", word_id, f"{box.bbox}"))
             continue
