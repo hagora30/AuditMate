@@ -35,6 +35,7 @@ def report(pages: int = 1, words=None) -> dict:
                 "id": word_id,
                 "page": page,
                 "block": "header",
+                "lines": 1,
                 "x0": 10.0 + 60 * i,
                 "y0": 20.0,
                 "x1": 60.0 + 60 * i,
@@ -272,7 +273,36 @@ def test_png_size_rejects_other_files(tmp_path, content):
 
 
 def test_the_measuring_script_reports_every_key_that_parse_geometry_reads():
-    for key in ("pages", "words", "id", "page", "block", "x0", "y0", "x1", "y1", "width", "height"):
+    for key in (
+        "pages",
+        "words",
+        "id",
+        "page",
+        "block",
+        "lines",
+        "x0",
+        "y0",
+        "x1",
+        "y1",
+        "width",
+        "height",
+    ):
         assert key in render._MEASURE_JS
     assert "getBoundingClientRect" in render._MEASURE_JS
+    assert "getClientRects" in render._MEASURE_JS
     assert "'.w'" in render._MEASURE_JS and "'.page'" in render._MEASURE_JS
+
+
+def test_the_line_count_of_each_word_is_passed_through_to_the_geometry(tmp_path):
+    measured = report()
+    measured["words"][1]["lines"] = 2
+    result = render_with_page(FakePage(measured=measured), FakePlan(), tmp_path)
+    assert [w.lines for w in result.geometry.words] == [1, 2]
+
+
+def test_a_report_from_a_script_without_line_counts_is_rejected(tmp_path):
+    measured = report()
+    for word in measured["words"]:
+        del word["lines"]
+    with pytest.raises(ValueError, match="malformed geometry report"):
+        render_with_page(FakePage(measured=measured), FakePlan(), tmp_path)
