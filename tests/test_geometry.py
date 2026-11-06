@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import random
 from dataclasses import dataclass, replace
+
 import pytest
 
 from auditmate.generator.geometry import (
