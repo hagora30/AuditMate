@@ -25,10 +25,20 @@ _MEASURE_JS = """() => {
     page.querySelectorAll('.w').forEach(span => {
       const box = span.getBoundingClientRect();
       const block = span.closest('[data-block]');
+      let lines = 0;
+      let bottom = -Infinity;
+      [...span.getClientRects()]
+        .filter(rect => rect.width > 0 && rect.height > 0)
+        .sort((a, b) => a.top - b.top)
+        .forEach(rect => {
+          if (lines === 0 || rect.top + rect.height / 2 >= bottom) lines += 1;
+          bottom = Math.max(bottom, rect.bottom);
+        });
       report.words.push({
         id: span.dataset.id,
         page: index,
         block: block ? block.dataset.block : null,
+        lines: lines,
         x0: box.left - frame.left,
         y0: box.top - frame.top,
         x1: box.right - frame.left,
