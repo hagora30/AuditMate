@@ -1,8 +1,7 @@
 from __future__ import annotations
 
 import random
-from dataclasses import dataclass
-
+from dataclasses import dataclass, replace
 import pytest
 
 from auditmate.generator.geometry import (
@@ -40,7 +39,16 @@ def raw(words, pages=({"width": 794, "height": 1123},)):
 
 
 def raw_word(word_id="w0000", x0=10.0, y0=20.0, x1=50.0, y1=40.0, page=0, **extra):
-    return {"id": word_id, "page": page, "x0": x0, "y0": y0, "x1": x1, "y1": y1, **extra}
+    return {
+        "id": word_id,
+        "page": page,
+        "lines": 1,
+        "x0": x0,
+        "y0": y0,
+        "x1": x1,
+        "y1": y1,
+        **extra,
+    }
 
 
 # ---- parse_geometry ---------------------------------------------------------------------
@@ -71,6 +79,11 @@ def test_float_noise_above_a_whole_pixel_does_not_widen_the_box(css):
     assert word.x1 == round(css * 200 / 96)
 
 
+def test_the_line_count_is_kept_and_defaults_to_one_on_a_plain_box():
+    assert parse_geometry(raw([raw_word(lines=2)])).words[0].lines == 2
+    assert WordBox("w", 0, 1, 1, 5, 5).lines == 1
+
+
 def test_block_and_page_are_kept():
     word = parse_geometry(
         raw([raw_word(page=1, block="table")], pages=[{"width": 794, "height": 1123}] * 2)
@@ -86,14 +99,13 @@ def test_block_and_page_are_kept():
         {"pages": [{"width": 794}], "words": []},
         raw([{"id": "w0", "page": 0, "x0": 1, "y0": 1, "x1": 2}]),
         raw([raw_word(x0="left")]),
+        raw([{"id": "w0", "page": 0, "x0": 1, "y0": 1, "x1": 2, "y1": 2}]),  # no line count
+        raw([raw_word(lines="two")]),
     ],
 )
 def test_a_malformed_report_is_rejected(report):
     with pytest.raises(ValueError, match="malformed geometry report"):
         parse_geometry(report)
-
-
-# ---- group_lines ------------------------------------------------------------------------
 
 
 def test_words_on_one_row_share_a_line_and_rows_are_numbered_top_to_bottom():
@@ -262,3 +274,23 @@ def test_overlap_is_found_between_non_adjacent_boxes_in_x_order():
     boxes = [wide, *small, inside]
     issues = check_geometry([Expected(b.id) for b in boxes], geometry(*boxes))
     assert [i.path for i in issues] == ["wide,inside"]
+
+
+def test_a_word_that_wrapped_onto_two_lines_is_reported_even_when_nothing_overlaps_it():
+    wrapped = replace(box("w0", 10, 10, 200, 110), lines=2)
+    issues = check_geometry([Expected("w0")], geometry(wrapped))
+    assert codes(issues) == ["WRAPPED_WORD"]
+    assert issues[0].path == "w0" and issues[0].message == "2 lines"
+
+
+@pytest.mark.parametrize("lines", [0, 1])
+def test_a_word_on_a_single_line_is_not_reported_as_wrapped(lines):
+    assert (
+        check_geometry([Expected("w0")], geometry(replace(box("w0", 10, 10, 60, 40), lines=lines)))
+        == []
+    )
+
+
+def test_a_wrapped_word_does_not_hide_other_defects_of_the_same_word():
+    bad = replace(box("w0", -5, 10, 60, 40), lines=3)
+    assert codes(check_geometry([Expected("w0")], geometry(bad))) == ["OVERFLOW", "WRAPPED_WORD"]
