@@ -3,7 +3,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -29,6 +29,7 @@ from auditmate.transaction import (
     transaction_class,
 )
 from auditmate.transaction_validator import validate_transaction
+from tests.test_surface import rng
 
 LANGUAGE_CONFIGS = ("ar", "en", "mixed-content")
 MECHANISMS = (
@@ -39,6 +40,7 @@ MECHANISMS = (
     "description_variant",
     "vendor_script_variant",
 )
+MAX_LONG_LINES = 40
 _QUANTITY_CHOICES = (1, 1, 2, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 25, 30, 40, 50)
 _MAX_QUANTITY = {"month": 12, "year": 3, "day": 10, "trip": 10, "visit": 12, "service": 5}
 _DECIMAL_MAX_QUANTITY = {"ton": 30, "m3": 40}
@@ -82,6 +84,14 @@ class SamplerConfig(BaseModel):
             8: 0.02,
         }
     )
+    # Long documents: with this probability a transaction gets a long item list (from
+    # ``long_line_count_weights``) and a vendor of a general sector, whose catalogue is big
+    # enough. Zero keeps the sampler's random stream, and so every output, unchanged.
+    long_document_probability: float = Field(default=0.0, ge=0, le=1)
+    long_line_count_weights: dict[int, float] = Field(
+        default_factory=lambda: {11: 0.20, 12: 0.20, 14: 0.20, 16: 0.15, 18: 0.15, 20: 0.10}
+    )
+
     max_shipments: int = Field(default=3, ge=2, le=5)
     sku_omission_probability: float = Field(default=0.1, ge=0, le=1)
     ie_item_probability: float = Field(default=0.3, ge=0, le=1)
@@ -145,6 +155,14 @@ class SamplerConfig(BaseModel):
         if self.po_date_end <= self.po_date_start:
             raise ValueError("po_date_end must be after po_date_start")
         return self
+
+    @field_validator("long_line_count_weights")
+    @classmethod
+    def _long_lines(cls, value: dict[int, float]) -> dict[int, float]:
+        cls._check_weights("long_line_count_weights", value)
+        if min(value) < 1 or max(value) > MAX_LONG_LINES:
+            raise ValueError(f"long_line_count_weights: counts must be 1..{MAX_LONG_LINES}")
+        return value
 
 
 @dataclass(frozen=True)
@@ -229,12 +247,14 @@ def _draw_price_egp(rng: random.Random, low: Decimal, high: Decimal) -> Decimal:
     return Decimal(rng.randint(int(low * 2), int(high * 2))) / 2
 
 
-def _choose_items(rng, pools: Pools, vendor: Entity, config: SamplerConfig, currency: str):
+def _choose_items(
+    rng, pools: Pools, vendor: Entity, config: SamplerConfig, currency: str, line_weights: dict
+):
     sector = next(s for s in pools.sectors if s.key == vendor.sector)
     general = "all" in sector.categories
     candidates = [p for p in pools.products if general or p.category in sector.categories]
     groceries = list(pools.grocery) if general else []
-    count = _pick(rng, config.line_count_weights)
+    count = _pick(rng, line_weights)
     items: list[_Item] = []
     for number in range(1, count + 1):
         key = f"item_{number:02d}"
@@ -329,8 +349,14 @@ def sample_transaction(
         label_language = entity_language = base
     other = "en" if entity_language == "ar" else "ar"
 
-    vendor, buyer = compose_vendor(rng, pools), compose_buyer(rng, pools)
-    items = _choose_items(rng, pools, vendor, config, currency)
+    long_document = (
+        config.long_document_probability > 0 and rng.random() < config.long_document_probability
+    )
+    general = tuple(s for s in pools.sectors if "all" in s.categories)
+    vendor_pools = replace(pools, sectors=general) if long_document and general else pools
+    vendor, buyer = compose_vendor(rng, vendor_pools), compose_buyer(rng, pools)
+    line_weights = config.long_line_count_weights if long_document else config.line_count_weights
+    items = _choose_items(rng, pools, vendor, config, currency, line_weights)
 
     # ---- scenario: clean or legitimate differences only -------------------------------
     legitimate = rng.random() < config.legitimate_share
