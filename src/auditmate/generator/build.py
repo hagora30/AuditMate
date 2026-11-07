@@ -23,6 +23,12 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--count", type=_positive, default=20, help="transactions to build")
     parser.add_argument("--seed", type=int, default=2026, help="master seed")
     parser.add_argument("--start-index", type=_non_negative, default=0)
+    parser.add_argument(
+        "--long-share",
+        type=_share,
+        default=0.15,
+        help="share of transactions with long item lists, which give multi-page documents",
+    )
     parser.add_argument("--out", type=Path, default=Path("data/dataset"))
     parser.add_argument("--fonts", type=Path, default=Path("assets/fonts"))
     parser.add_argument(
@@ -39,6 +45,13 @@ def _positive(text: str) -> int:
     value = int(text)
     if value < 1:
         raise argparse.ArgumentTypeError("must be at least 1")
+    return value
+
+
+def _share(text: str) -> float:
+    value = float(text)
+    if not 0 <= value <= 1:
+        raise argparse.ArgumentTypeError("must be between 0 and 1")
     return value
 
 
@@ -104,8 +117,7 @@ def main(
     if ie_dir is None:
         print(f"note: no ie_{args.split}.json in {args.ie_dir}; grocery items are not used")
     pools: Pools = load_pools(args.split, ie_dir)
-    config = SamplerConfig(master_seed=args.seed)
-
+    config = SamplerConfig(master_seed=args.seed, long_document_probability=args.long_share)
     with renderer_factory() as renderer:
         report = build_dataset(
             config,
