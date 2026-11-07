@@ -78,6 +78,7 @@ def argv(tmp_path: Path, *extra: str, fonts: Path | None = None) -> list[str]:
 
 def test_the_defaults_match_the_documented_command():
     args = parse_args([])
+    assert args.long_share == 0.15
     assert (args.split, args.count, args.seed, args.start_index) == ("dev", 20, 2026, 0)
     assert args.out == Path("data/dataset") and args.fonts == Path("assets/fonts")
     assert args.ie_dir == Path("data/pools") and args.allow_rejections is False
@@ -85,16 +86,26 @@ def test_the_defaults_match_the_documented_command():
 
 def test_every_option_can_be_set():
     args = parse_args(
-        ["--split", "heldout", "--count", "5", "--seed", "9", "--start-index", "3",
+        ["--split", "heldout","--long-share", "0.4", "--count", "5", "--seed", "9", "--start-index", "3",
          "--out", "o", "--fonts", "f", "--ie-dir", "i", "--allow-rejections"]
     )  # fmt: skip
+    assert args.long_share == 0.4
     assert (args.split, args.count, args.seed, args.start_index) == ("heldout", 5, 9, 3)
     assert (args.out, args.fonts, args.ie_dir) == (Path("o"), Path("f"), Path("i"))
     assert args.allow_rejections is True
 
 
 @pytest.mark.parametrize(
-    "bad", [["--split", "test"], ["--count", "0"], ["--count", "x"], ["--start-index", "-1"]]
+    "bad",
+    [
+        ["--split", "test"],
+        ["--long-share", "1.5"],
+        ["--long-share", "-0.1"],
+        ["--long-share", "x"],
+        ["--count", "0"],
+        ["--count", "x"],
+        ["--start-index", "-1"],
+    ],
 )
 def test_invalid_arguments_exit_with_status_2(bad):
     with pytest.raises(SystemExit) as stop:
@@ -303,3 +314,20 @@ def test_separation_issues_with_arabic_text_are_printed_as_ascii(
     assert main(argv(tmp_path), renderer_factory=lambda: Session(make_renderer())) == 1
     output = capsys.readouterr().out
     assert output.isascii() and "\\u0645" in output
+
+
+@pytest.mark.parametrize(
+    ("extra", "expected"),
+    [([], 0.15), (["--long-share", "0.3"], 0.3), (["--long-share", "0"], 0.0)],
+)
+def test_the_long_document_share_reaches_the_sampler_and_the_manifest(
+    tmp_path, make_renderer, pools_loader, extra, expected
+):
+    code = main(
+        argv(tmp_path, "--count", "2", *extra), renderer_factory=lambda: Session(make_renderer())
+    )
+    record = json.loads((tmp_path / "out" / "manifest.json").read_text(encoding="utf-8"))["runs"][
+        "dev"
+    ]
+    assert code == 0
+    assert record["config"]["long_document_probability"] == expected
