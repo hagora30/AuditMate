@@ -55,9 +55,6 @@ def doc_ids_of(report_txn, out: Path) -> list[str]:
     return [e.doc_id for e in report_txn.entries]
 
 
-# ---- deterministic choices ----------------------------------------------------------------
-
-
 def test_the_held_out_split_is_always_test_unseen():
     assert {subset_for(f"txn_h{i}", "heldout", SEED) for i in range(50)} == {"test_unseen"}
 
@@ -111,9 +108,6 @@ def test_template_assignment_varies_across_transactions_and_seeds(make_pools):
         for i in range(30)
     }
     assert len(seen) > 3
-
-
-# ---- a full run through the real pipeline ---------------------------------------------------
 
 
 def test_every_transaction_is_accepted_and_every_file_is_written(
@@ -211,7 +205,7 @@ def test_the_held_out_split_uses_only_held_out_templates_and_goes_to_test_unseen
     report, _, _ = run(tmp_path, make_pools, make_renderer, fonts_dir, split="heldout", count=15)
     assert {t.subset for t in report.accepted} == {"test_unseen"}
     ids = {e.template_id for t in report.accepted for e in t.entries}
-    assert ids <= {"T5", "T6"}
+    assert ids <= {"T5", "T6", "T8"}
 
 
 def test_the_dev_split_never_uses_held_out_templates_or_fonts(
@@ -219,7 +213,7 @@ def test_the_dev_split_never_uses_held_out_templates_or_fonts(
 ):
     report, _, _ = run(tmp_path, make_pools, make_renderer, fonts_dir, count=40)
     entries = [e for t in report.accepted for e in t.entries]
-    assert not {e.template_id for e in entries} & {"T5", "T6"}
+    assert not {e.template_id for e in entries} & {"T5", "T6", "T8"}
     assert "Cairo" not in {e.font_id for e in entries}
 
 
@@ -430,9 +424,6 @@ def test_removing_a_transactions_files_leaves_other_transactions_alone(
     assert (out / "transactions" / f"{second.transaction_id}.json").exists()
 
 
-# ---- separation, digests, fonts -----------------------------------------------------------------
-
-
 def entry(subset="train", txn="t1", template="T1", font="Amiri", pool="pool_dev"):
     return {
         "split": subset,
@@ -482,7 +473,7 @@ def test_separation_violations_are_reported(documents, expected):
 
 
 def test_the_held_out_template_ids_are_what_the_registry_says():
-    assert {t.template_id for t in templates_for("heldout")} == {"T5", "T6"}
+    assert {t.template_id for t in templates_for("heldout")} == {"T5", "T6", "T8"}
     assert get_template("T5").split == "heldout"
 
 
