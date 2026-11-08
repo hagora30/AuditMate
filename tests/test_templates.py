@@ -1,6 +1,6 @@
 import random
 from pathlib import Path
-
+import itertools
 import pytest
 
 from auditmate.generator.templates import (
@@ -17,11 +17,11 @@ from auditmate.generator.templates import (
 FONTS = Path(__file__).resolve().parents[1] / "assets" / "fonts"
 
 
-def test_registry_has_six_templates_four_development_two_held_out():
-    assert [t.template_id for t in REGISTRY] == ["T1", "T2", "T3", "T4", "T5", "T6"]
-    assert [t.template_id for t in templates_for("dev")] == ["T1", "T2", "T3", "T4"]
-    assert [t.template_id for t in templates_for("heldout")] == ["T5", "T6"]
-    assert len({t.template_id for t in REGISTRY}) == 6
+def test_registry_has_eight_templates_five_development_three_held_out():
+    assert [t.template_id for t in REGISTRY] == ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8"]
+    assert [t.template_id for t in templates_for("dev")] == ["T1", "T2", "T3", "T4", "T7"]
+    assert [t.template_id for t in templates_for("heldout")] == ["T5", "T6", "T8"]
+    assert len({t.template_id for t in REGISTRY}) == 8
 
 
 def test_every_held_out_template_differs_from_every_development_template():
@@ -60,7 +60,10 @@ def test_axes_cover_each_option_across_development_templates():
 
 
 def test_assignment_stays_inside_the_split_and_is_deterministic():
-    for split, expected in (("dev", {"T1", "T2", "T3", "T4"}), ("heldout", {"T5", "T6"})):
+    for split, expected in (
+        ("dev", {"T1", "T2", "T3", "T4", "T7"}),
+        ("heldout", {"T5", "T6", "T8"}),
+    ):
         seen = set()
         for seed in range(100):
             po, vendor = assign_templates(random.Random(seed), split)
@@ -86,3 +89,26 @@ def test_every_template_font_has_regular_and_bold_files_with_licence():
         for style in ("Regular", "Bold"):
             assert (FONTS / family / f"{family}-{style}.ttf").is_file()
         assert (FONTS / family / "OFL.txt").is_file()
+
+
+def test_no_two_templates_share_a_layout():
+    for a, b in itertools.combinations(REGISTRY, 2):
+        assert layout_distance(a, b) >= 1, (a.template_id, b.template_id)
+
+
+def test_held_out_layouts_differ_on_at_least_three_axes_from_every_development_layout():
+    for held in templates_for("heldout"):
+        for dev in templates_for("dev"):
+            assert layout_distance(held, dev) >= 3, (held.template_id, dev.template_id)
+
+
+def test_held_out_templates_keep_a_control_group_with_a_seen_font():
+    held = templates_for("heldout")
+    seen_font = [t.template_id for t in held if t.font not in HELD_OUT_FONTS]
+    unseen_font = [t.template_id for t in held if t.font in HELD_OUT_FONTS]
+    assert len(seen_font) >= 2 and len(unseen_font) >= 1
+
+
+def test_first_page_capacity_is_eight_rows_with_a_stamp_and_ten_without():
+    for t in REGISTRY:
+        assert t.rows_first == (8 if t.stamp else 10), t.template_id
