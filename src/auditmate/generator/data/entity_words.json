@@ -329,6 +329,70 @@
    {
     "ar": "السحاب",
     "en": "Al Sahab"
+   },
+   {
+    "ar": "التوحيد",
+    "en": "Al Tawheed"
+   },
+   {
+    "ar": "الكرم",
+    "en": "Al Karam"
+   },
+   {
+    "ar": "الإتقان",
+    "en": "Al Etqan"
+   },
+   {
+    "ar": "الجودة",
+    "en": "Al Gawda"
+   },
+   {
+    "ar": "البرج",
+    "en": "Al Borg"
+   },
+   {
+    "ar": "القمة",
+    "en": "Al Qimma"
+   },
+   {
+    "ar": "الشمس",
+    "en": "Al Shams"
+   },
+   {
+    "ar": "القمر",
+    "en": "Al Qamar"
+   },
+   {
+    "ar": "النجاح",
+    "en": "Al Najah"
+   },
+   {
+    "ar": "التحدي",
+    "en": "Al Tahadi"
+   },
+   {
+    "ar": "الشاهين",
+    "en": "Al Shaheen"
+   },
+   {
+    "ar": "السلطان",
+    "en": "Al Sultan"
+   },
+   {
+    "ar": "الزعيم",
+    "en": "Al Zaeem"
+   },
+   {
+    "ar": "البيان",
+    "en": "Al Bayan"
+   },
+   {
+    "ar": "الميزان",
+    "en": "Al Mizan"
+   },
+   {
+    "ar": "الحياة",
+    "en": "Al Hayat"
    }
   ]
  },
@@ -447,6 +511,54 @@
    {
     "ar": "المنهل",
     "en": "El Manhal"
+   },
+   {
+    "ar": "المروة",
+    "en": "El Marwa"
+   },
+   {
+    "ar": "القلعة",
+    "en": "El Qalaa"
+   },
+   {
+    "ar": "المملكة",
+    "en": "El Mamlaka"
+   },
+   {
+    "ar": "الوفاق",
+    "en": "El Wefaq"
+   },
+   {
+    "ar": "المقصد",
+    "en": "El Maqsad"
+   },
+   {
+    "ar": "الهدف",
+    "en": "El Hadaf"
+   },
+   {
+    "ar": "الساحل",
+    "en": "El Sahel"
+   },
+   {
+    "ar": "الجبل",
+    "en": "El Gabal"
+   },
+   {
+    "ar": "البركة",
+    "en": "El Baraka"
+   },
+   {
+    "ar": "السكينة",
+    "en": "El Sakina"
+   },
+   {
+    "ar": "التوفيق",
+    "en": "El Tawfeeq"
+   },
+   {
+    "ar": "الراية",
+    "en": "El Raya"
    }
   ]
  }
