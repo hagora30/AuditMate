@@ -479,6 +479,99 @@
       60
      ],
      "models": []
+    },
+    {
+     "id": "STA-26",
+     "ar": "بطاقات فهرسة",
+     "en": "Index cards",
+     "unit": "pack",
+     "price_egp": [
+      10,
+      40
+     ],
+     "models": [
+      "A6",
+      "A5"
+     ]
+    },
+    {
+     "id": "STA-27",
+     "ar": "مشابك معدنية كبيرة",
+     "en": "Binder clips",
+     "unit": "box",
+     "price_egp": [
+      12,
+      45
+     ],
+     "models": [
+      "32 mm",
+      "51 mm"
+     ]
+    },
+    {
+     "id": "STA-28",
+     "ar": "شريط تصحيح",
+     "en": "Correction tape",
+     "unit": "piece",
+     "price_egp": [
+      10,
+      35
+     ],
+     "models": []
+    },
+    {
+     "id": "STA-29",
+     "ar": "صمغ قلم",
+     "en": "Glue stick",
+     "unit": "piece",
+     "price_egp": [
+      6,
+      25
+     ],
+     "models": [
+      "21 g",
+      "40 g"
+     ]
+    },
+    {
+     "id": "STA-30",
+     "ar": "حافظة أوراق بمشبك",
+     "en": "Clipboard",
+     "unit": "piece",
+     "price_egp": [
+      15,
+      60
+     ],
+     "models": [
+      "A4"
+     ]
+    },
+    {
+     "id": "STA-31",
+     "ar": "منظم مكتب",
+     "en": "Desk organizer",
+     "unit": "piece",
+     "price_egp": [
+      60,
+      250
+     ],
+     "models": [
+      "3 compartments"
+     ]
+    },
+    {
+     "id": "STA-32",
+     "ar": "أغلفة تغليف حراري",
+     "en": "Laminating pouches",
+     "unit": "pack",
+     "price_egp": [
+      60,
+      220
+     ],
+     "models": [
+      "A4",
+      "A3"
+     ]
     }
    ]
   },
@@ -823,6 +916,97 @@
      "models": [
       "Handheld"
      ]
+    },
+    {
+     "id": "ELE-26",
+     "ar": "حامل لابتوب",
+     "en": "Laptop stand",
+     "unit": "piece",
+     "price_egp": [
+      150,
+      900
+     ],
+     "models": [
+      "Adjustable"
+     ]
+    },
+    {
+     "id": "ELE-27",
+     "ar": "سماعة بلوتوث",
+     "en": "Bluetooth speaker",
+     "unit": "piece",
+     "price_egp": [
+      250,
+      2500
+     ],
+     "models": [
+      "Portable",
+      "Waterproof"
+     ]
+    },
+    {
+     "id": "ELE-28",
+     "ar": "حماية من تقلبات الكهرباء",
+     "en": "Surge protector",
+     "unit": "piece",
+     "price_egp": [
+      120,
+      600
+     ],
+     "models": [
+      "6 outlets"
+     ]
+    },
+    {
+     "id": "ELE-29",
+     "ar": "كارت ذاكرة",
+     "en": "Memory card",
+     "unit": "piece",
+     "price_egp": [
+      100,
+      700
+     ],
+     "models": [
+      "64 GB",
+      "128 GB"
+     ]
+    },
+    {
+     "id": "ELE-30",
+     "ar": "محطة توصيل",
+     "en": "Docking station",
+     "unit": "piece",
+     "price_egp": [
+      900,
+      5500
+     ],
+     "models": [
+      "USB-C"
+     ]
+    },
+    {
+     "id": "ELE-31",
+     "ar": "طابعة ملصقات",
+     "en": "Label printer",
+     "unit": "piece",
+     "price_egp": [
+      1800,
+      6500
+     ],
+     "models": [
+      "Thermal"
+     ]
+    },
+    {
+     "id": "ELE-32",
+     "ar": "مؤشر عرض لاسلكي",
+     "en": "Wireless presenter",
+     "unit": "piece",
+     "price_egp": [
+      150,
+      900
+     ],
+     "models": []
     }
    ]
   },
@@ -1162,6 +1346,96 @@
      ],
      "models": [
       "60 cm"
+     ]
+    },
+    {
+     "id": "CLN-26",
+     "ar": "منعم أقمشة",
+     "en": "Fabric softener",
+     "unit": "bottle",
+     "price_egp": [
+      30,
+      140
+     ],
+     "models": [
+      "1 L",
+      "2 L"
+     ]
+    },
+    {
+     "id": "CLN-27",
+     "ar": "فرشاة مرحاض",
+     "en": "Toilet brush",
+     "unit": "piece",
+     "price_egp": [
+      20,
+      90
+     ],
+     "models": []
+    },
+    {
+     "id": "CLN-28",
+     "ar": "قماشة تنظيف نوافذ",
+     "en": "Window cleaning cloth",
+     "unit": "pack",
+     "price_egp": [
+      25,
+      100
+     ],
+     "models": [
+      "3 pieces"
+     ]
+    },
+    {
+     "id": "CLN-29",
+     "ar": "مناديل مطهرة",
+     "en": "Disinfectant wipes",
+     "unit": "pack",
+     "price_egp": [
+      25,
+      90
+     ],
+     "models": [
+      "100 wipes"
+     ]
+    },
+    {
+     "id": "CLN-30",
+     "ar": "ليف سلك",
+     "en": "Steel wool pads",
+     "unit": "pack",
+     "price_egp": [
+      10,
+      45
+     ],
+     "models": [
+      "10 pieces"
+     ]
+    },
+    {
+     "id": "CLN-31",
+     "ar": "منظف سجاد",
+     "en": "Carpet cleaner",
+     "unit": "bottle",
+     "price_egp": [
+      50,
+      220
+     ],
+     "models": [
+      "750 ml"
+     ]
+    },
+    {
+     "id": "CLN-32",
+     "ar": "سطل ممسحة",
+     "en": "Mop bucket",
+     "unit": "piece",
+     "price_egp": [
+      150,
+      600
+     ],
+     "models": [
+      "20 L"
      ]
     }
    ]
@@ -1503,6 +1777,100 @@
      "models": [
       "100x150 mm"
      ]
+    },
+    {
+     "id": "PKG-26",
+     "ar": "ألواح كرتون مضلع",
+     "en": "Corrugated sheets",
+     "unit": "pack",
+     "price_egp": [
+      90,
+      380
+     ],
+     "models": [
+      "80x120 cm"
+     ]
+    },
+    {
+     "id": "PKG-27",
+     "ar": "ظروف مبطنة",
+     "en": "Padded envelopes",
+     "unit": "pack",
+     "price_egp": [
+      60,
+      260
+     ],
+     "models": [
+      "A4",
+      "A5"
+     ]
+    },
+    {
+     "id": "PKG-28",
+     "ar": "صواني ألومنيوم",
+     "en": "Foil trays",
+     "unit": "pack",
+     "price_egp": [
+      40,
+      180
+     ],
+     "models": [
+      "Medium",
+      "Large"
+     ]
+    },
+    {
+     "id": "PKG-29",
+     "ar": "حماية زوايا كرتون",
+     "en": "Corner protectors",
+     "unit": "pack",
+     "price_egp": [
+      30,
+      130
+     ],
+     "models": [
+      "50 mm"
+     ]
+    },
+    {
+     "id": "PKG-30",
+     "ar": "صناديق بلاستيك",
+     "en": "Plastic crates",
+     "unit": "piece",
+     "price_egp": [
+      60,
+      280
+     ],
+     "models": [
+      "40 L",
+      "60 L"
+     ]
+    },
+    {
+     "id": "PKG-31",
+     "ar": "أغطية زجاجات",
+     "en": "Bottle caps",
+     "unit": "pack",
+     "price_egp": [
+      20,
+      120
+     ],
+     "models": [
+      "28 mm"
+     ]
+    },
+    {
+     "id": "PKG-32",
+     "ar": "شكاير خيش",
+     "en": "Jute sacks",
+     "unit": "pack",
+     "price_egp": [
+      80,
+      400
+     ],
+     "models": [
+      "50 kg"
+     ]
     }
    ]
   },
@@ -1839,6 +2207,101 @@
      ],
      "models": [
       "10 m2"
+     ]
+    },
+    {
+     "id": "BLD-26",
+     "ar": "معجون حوائط",
+     "en": "Wall putty",
+     "unit": "bag",
+     "price_egp": [
+      150,
+      380
+     ],
+     "models": [
+      "25 kg"
+     ]
+    },
+    {
+     "id": "BLD-27",
+     "ar": "مواسير كهرباء",
+     "en": "Electrical conduit",
+     "unit": "pipe",
+     "price_egp": [
+      18,
+      90
+     ],
+     "models": [
+      "20 mm",
+      "25 mm"
+     ]
+    },
+    {
+     "id": "BLD-28",
+     "ar": "رولات دهان",
+     "en": "Paint rollers",
+     "unit": "pack",
+     "price_egp": [
+      30,
+      160
+     ],
+     "models": [
+      "9 inch"
+     ]
+    },
+    {
+     "id": "BLD-29",
+     "ar": "سيليكون عازل",
+     "en": "Silicone sealant",
+     "unit": "piece",
+     "price_egp": [
+      40,
+      160
+     ],
+     "models": [
+      "Clear",
+      "White"
+     ]
+    },
+    {
+     "id": "BLD-30",
+     "ar": "إضاءة سقف",
+     "en": "Ceiling lights",
+     "unit": "piece",
+     "price_egp": [
+      120,
+      900
+     ],
+     "models": [
+      "Round",
+      "Square"
+     ]
+    },
+    {
+     "id": "BLD-31",
+     "ar": "ألواح خشب أبلكاش",
+     "en": "Plywood sheets",
+     "unit": "sheet",
+     "price_egp": [
+      400,
+      1600
+     ],
+     "models": [
+      "12 mm",
+      "18 mm"
+     ]
+    },
+    {
+     "id": "BLD-32",
+     "ar": "بلاط رخام",
+     "en": "Marble tiles",
+     "unit": "m2",
+     "price_egp": [
+      600,
+      2500
+     ],
+     "models": [
+      "60x60 cm"
      ]
     }
    ]
@@ -2187,6 +2650,98 @@
      "models": [
       "Type J"
      ]
+    },
+    {
+     "id": "SPR-26",
+     "ar": "دينامو شحن",
+     "en": "Alternator",
+     "unit": "piece",
+     "price_egp": [
+      1500,
+      7000
+     ],
+     "models": [
+      "Type K"
+     ]
+    },
+    {
+     "id": "SPR-27",
+     "ar": "مارش",
+     "en": "Starter motor",
+     "unit": "piece",
+     "price_egp": [
+      1200,
+      5500
+     ],
+     "models": [
+      "Type L"
+     ]
+    },
+    {
+     "id": "SPR-28",
+     "ar": "أقراص فرامل",
+     "en": "Brake discs",
+     "unit": "pair",
+     "price_egp": [
+      700,
+      3200
+     ],
+     "models": [
+      "Front",
+      "Rear"
+     ]
+    },
+    {
+     "id": "SPR-29",
+     "ar": "رومان بلي عجلة",
+     "en": "Wheel bearing",
+     "unit": "piece",
+     "price_egp": [
+      150,
+      900
+     ],
+     "models": [
+      "Type M"
+     ]
+    },
+    {
+     "id": "SPR-30",
+     "ar": "ترموستات",
+     "en": "Thermostat",
+     "unit": "piece",
+     "price_egp": [
+      80,
+      450
+     ],
+     "models": [
+      "Type N"
+     ]
+    },
+    {
+     "id": "SPR-31",
+     "ar": "كويل",
+     "en": "Ignition coil",
+     "unit": "piece",
+     "price_egp": [
+      250,
+      1400
+     ],
+     "models": [
+      "Type P"
+     ]
+    },
+    {
+     "id": "SPR-32",
+     "ar": "سير مكيف",
+     "en": "Drive belt",
+     "unit": "piece",
+     "price_egp": [
+      100,
+      600
+     ],
+     "models": [
+      "Type Q"
+     ]
     }
    ]
   },
@@ -2489,6 +3044,85 @@
      "price_egp": [
       1500,
       7000
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-26",
+     "ar": "تجديد رخص برامج",
+     "en": "Software licence renewal",
+     "unit": "year",
+     "price_egp": [
+      1500,
+      15000
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-27",
+     "ar": "صيانة سيارات",
+     "en": "Vehicle maintenance",
+     "unit": "visit",
+     "price_egp": [
+      300,
+      3500
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-28",
+     "ar": "فحص أنظمة الإطفاء",
+     "en": "Fire safety inspection",
+     "unit": "visit",
+     "price_egp": [
+      500,
+      3000
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-29",
+     "ar": "خدمة نسخ احتياطي للبيانات",
+     "en": "Data backup service",
+     "unit": "month",
+     "price_egp": [
+      400,
+      4000
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-30",
+     "ar": "خدمة توصيل سريع",
+     "en": "Courier service",
+     "unit": "trip",
+     "price_egp": [
+      60,
+      800
+     ],
+     "models": [
+      "Local"
+     ]
+    },
+    {
+     "id": "SRV-31",
+     "ar": "ترجمة فورية",
+     "en": "Interpreting service",
+     "unit": "hour",
+     "price_egp": [
+      400,
+      1800
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-32",
+     "ar": "تنظيف خزانات المياه",
+     "en": "Water tank cleaning",
+     "unit": "visit",
+     "price_egp": [
+      800,
+      4000
      ],
      "models": []
     }
