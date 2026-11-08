@@ -85,6 +85,22 @@ REGISTRY: tuple[TemplateSpec, ...] = (
         "list",
         10,
     ),
+    TemplateSpec(
+        "T7", "dev", "Amiri", "center", "zebra", "end", "standard", True, True, "table", 8
+    ),
+    TemplateSpec(
+        "T8",
+        "heldout",
+        "NotoSansArabic",
+        "start",
+        "unruled",
+        "inline",
+        "standard",
+        False,
+        True,
+        "list",
+        8,
+    ),
 )
 
 
