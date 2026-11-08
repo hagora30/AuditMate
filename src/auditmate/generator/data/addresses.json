@@ -298,6 +298,78 @@
     "en": "Edfu",
     "governorate_ar": "أسوان",
     "governorate_en": "Aswan"
+   },
+   {
+    "ar": "الزمالك",
+    "en": "Zamalek",
+    "governorate_ar": "القاهرة",
+    "governorate_en": "Cairo"
+   },
+   {
+    "ar": "جاردن سيتي",
+    "en": "Garden City",
+    "governorate_ar": "القاهرة",
+    "governorate_en": "Cairo"
+   },
+   {
+    "ar": "المقطم",
+    "en": "Mokattam",
+    "governorate_ar": "القاهرة",
+    "governorate_en": "Cairo"
+   },
+   {
+    "ar": "حلوان",
+    "en": "Helwan",
+    "governorate_ar": "القاهرة",
+    "governorate_en": "Cairo"
+   },
+   {
+    "ar": "العجوزة",
+    "en": "Agouza",
+    "governorate_ar": "الجيزة",
+    "governorate_en": "Giza"
+   },
+   {
+    "ar": "إمبابة",
+    "en": "Imbaba",
+    "governorate_ar": "الجيزة",
+    "governorate_en": "Giza"
+   },
+   {
+    "ar": "سيدي بشر",
+    "en": "Sidi Bishr",
+    "governorate_ar": "الإسكندرية",
+    "governorate_en": "Alexandria"
+   },
+   {
+    "ar": "المنتزه",
+    "en": "Montaza",
+    "governorate_ar": "الإسكندرية",
+    "governorate_en": "Alexandria"
+   },
+   {
+    "ar": "بلقاس",
+    "en": "Belqas",
+    "governorate_ar": "الدقهلية",
+    "governorate_en": "Dakahlia"
+   },
+   {
+    "ar": "فاقوس",
+    "en": "Faqous",
+    "governorate_ar": "الشرقية",
+    "governorate_en": "Sharqia"
+   },
+   {
+    "ar": "العبور",
+    "en": "Obour City",
+    "governorate_ar": "القليوبية",
+    "governorate_en": "Qalyubia"
+   },
+   {
+    "ar": "زفتى",
+    "en": "Zefta",
+    "governorate_ar": "الغربية",
+    "governorate_en": "Gharbia"
    }
   ]
  },
@@ -456,6 +528,46 @@
    {
     "ar": "الفتح",
     "en": "El Fath"
+   },
+   {
+    "ar": "طلعت حرب",
+    "en": "Talaat Harb"
+   },
+   {
+    "ar": "القصر العيني",
+    "en": "Qasr El Aini"
+   },
+   {
+    "ar": "شامبليون",
+    "en": "Champollion"
+   },
+   {
+    "ar": "عبد الخالق ثروت",
+    "en": "Abdel Khalek Tharwat"
+   },
+   {
+    "ar": "محمود بسيوني",
+    "en": "Mahmoud Bassiouny"
+   },
+   {
+    "ar": "محمد فريد",
+    "en": "Mohamed Farid"
+   },
+   {
+    "ar": "سعد زغلول",
+    "en": "Saad Zaghloul"
+   },
+   {
+    "ar": "عرابي",
+    "en": "Orabi"
+   },
+   {
+    "ar": "المعز",
+    "en": "El Moez"
+   },
+   {
+    "ar": "ليبيا",
+    "en": "Libya"
    }
   ]
  }
