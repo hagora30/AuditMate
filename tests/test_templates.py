@@ -1,6 +1,7 @@
+import itertools
 import random
 from pathlib import Path
-import itertools
+
 import pytest
 
 from auditmate.generator.templates import (
