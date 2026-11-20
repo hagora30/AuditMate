@@ -7,8 +7,8 @@ name = "auditmate"
 version = "0.1.0"
 description = "ML-powered agentic financial document auditing system"
 readme = "README.md"
-requires-python = ">=3.10"
-dependencies = ["pydantic>=2"]
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2", "pillow>=12.1", "numpy>=2.4"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
