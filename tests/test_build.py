@@ -86,9 +86,26 @@ def test_the_defaults_match_the_documented_command():
 
 def test_every_option_can_be_set():
     args = parse_args(
-        ["--split", "heldout","--long-share", "0.4", "--count", "5", "--seed", "9", "--start-index", "3",
-         "--out", "o", "--fonts", "f", "--ie-dir", "i", "--allow-rejections"]
-    )  # fmt: skip
+        [
+            "--split",
+            "heldout",
+            "--long-share",
+            "0.4",
+            "--count",
+            "5",
+            "--seed",
+            "9",
+            "--start-index",
+            "3",
+            "--out",
+            "o",
+            "--fonts",
+            "f",
+            "--ie-dir",
+            "i",
+            "--allow-rejections",
+        ]
+    )
     assert args.long_share == 0.4
     assert (args.split, args.count, args.seed, args.start_index) == ("heldout", 5, 9, 3)
     assert (args.out, args.fonts, args.ie_dir) == (Path("o"), Path("f"), Path("i"))
