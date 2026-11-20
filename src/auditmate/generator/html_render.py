@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 import html
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal
 
 from auditmate.annotation import HEADER_FIELDS
@@ -14,6 +14,7 @@ from auditmate.generator.surface import (
     apply_digits,
     canonical_amount,
     canonical_quantity,
+    document_groups_thousands,
     format_amount,
     format_currency,
     format_date,
@@ -176,7 +177,13 @@ def build_document_html(
 ) -> RenderPlan:
     labels = LABELS[content.label_language]
     direction = "rtl" if content.label_language == "ar" else "ltr"
-    style = _style_of(content)
+    base_style = _style_of(content)
+    style = replace(
+        base_style,
+        group_thousands=document_groups_thousands(
+            master_seed, content.doc_id, base_style.group_thousands_probability
+        ),
+    )
     rng = surface_rng(master_seed, content.doc_id)
     emit = _Emitter()
     vocabulary = HEADER_FIELDS[content.doc_type]
