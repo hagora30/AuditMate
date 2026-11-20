@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import random
 from dataclasses import dataclass
 from decimal import Decimal
@@ -45,6 +46,7 @@ class SurfaceStyle:
     date_format: DateFormat
     language: Language
     group_thousands_probability: float = 0.7
+    group_thousands: bool | None = None
 
 
 def to_arabic_digits(text: str) -> str:
@@ -79,13 +81,26 @@ def _group(integer_part: str, separator: str) -> str:
     return separator.join([integer_part, *reversed(groups)])
 
 
+def _group_this_number(style: SurfaceStyle, rng: random.Random) -> bool:
+    if style.group_thousands is not None:
+        return style.group_thousands
+    return rng.random() < style.group_thousands_probability
+
+
+def document_groups_thousands(master_seed: int, doc_id: str, probability: float) -> bool:
+    """One grouping decision per document. It comes from a hash, not from the surface random
+    stream, so the document's other random choices do not depend on it."""
+    digest = hashlib.sha256(f"{master_seed}:grouping:{doc_id}".encode()).digest()
+    return int.from_bytes(digest[:8], "big") / 2**64 < probability
+
+
 def format_number(
     value: Decimal, style: SurfaceStyle, rng: random.Random, *, group: bool = True
 ) -> str:
     """Write a non-negative decimal with the style's separators and digits."""
     integer_part, _, fraction = format(value, "f").partition(".")
     decimal_separator, thousands_separator = _separators(style.number_format)
-    if group and len(integer_part) > 3 and rng.random() < style.group_thousands_probability:
+    if group and len(integer_part) > 3 and _group_this_number(style, rng):
         integer_part = _group(integer_part, thousands_separator)
     arabic = _use_arabic_digits(style, rng)
 
