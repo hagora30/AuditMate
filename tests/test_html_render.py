@@ -9,7 +9,11 @@ from auditmate.generator.content import DocLine
 from auditmate.generator.html_render import PAGE_HEIGHT, PAGE_WIDTH, build_document_html
 from auditmate.generator.pools import load_pools
 from auditmate.generator.sampler import SamplerConfig, sample_transaction
-from auditmate.generator.surface import canonical_amount, canonical_quantity
+from auditmate.generator.surface import (
+    canonical_amount,
+    canonical_quantity,
+    document_groups_thousands,
+)
 from auditmate.generator.templates import REGISTRY, assign_templates, get_template, templates_for
 from auditmate.validator import compare_values
 
@@ -425,3 +429,57 @@ def test_buyer_name_and_address_are_on_separate_lines(samples):
         block = match.group(1)
         assert block.startswith("<div>") and '<div class="addr">' in block
         assert block.count("<div") == 2
+
+
+# ------------------------------------------------------ thousands grouping per document
+
+SEPARATOR = {"dot_decimal": ",", "comma_decimal": ".", "arabic_marks": "\u066c"}
+GROUPABLE_FIELDS = {"subtotal", "tax_total", "total"}
+GROUPABLE_COLUMNS = {"unit_price", "line_total"}
+
+
+def large_amount_flags(doc, plan):
+    """For every amount of 1000 or more: whether its surface carries a thousands mark."""
+    separator = SEPARATOR[doc.number_format]
+    found = [f for name, f in plan.fields.items() if name in GROUPABLE_FIELDS]
+    found += [f for r in plan.rows for column, f in r.cells.items() if column in GROUPABLE_COLUMNS]
+    return [separator in f.surface for f in found if len(f.value.split(".")[0]) >= 4]
+
+
+def test_thousands_grouping_is_consistent_within_each_document(samples):
+    checked = 0
+    for doc, _, plan in all_plans(samples):
+        flags = large_amount_flags(doc, plan)
+        if len(flags) >= 2:
+            checked += 1
+            assert len(set(flags)) == 1, (doc.doc_id, flags)
+    assert checked > 40
+
+
+def test_documents_differ_in_grouping_with_the_configured_share(samples):
+    firsts = [
+        flags[0] for doc, _, plan in all_plans(samples) if (flags := large_amount_flags(doc, plan))
+    ]
+    assert len(firsts) > 40
+    assert 0.5 < sum(firsts) / len(firsts) < 0.9
+
+
+def test_the_plan_reports_the_documents_grouping_decision(samples):
+    for doc, _, plan in all_plans(samples):
+        probability = plan.style.group_thousands_probability
+        assert plan.style.group_thousands is document_groups_thousands(5, doc.doc_id, probability)
+
+
+def test_the_grouping_decision_depends_on_the_seed_and_both_outcomes_occur(samples):
+    doc = next(
+        d
+        for s in samples
+        for d in s.documents.values()
+        if d.doc_type == "invoice" and d.total >= 1000
+    )
+    outcomes = set()
+    for seed in range(30):
+        flags = large_amount_flags(doc, build_document_html(doc, REGISTRY[0], FONT_URI, seed))
+        assert len(set(flags)) == 1
+        outcomes.add(flags[0])
+    assert outcomes == {True, False}
