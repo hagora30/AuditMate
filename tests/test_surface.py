@@ -8,6 +8,7 @@ from auditmate.generator.surface import (
     SurfaceStyle,
     canonical_amount,
     canonical_quantity,
+    document_groups_thousands,
     format_amount,
     format_currency,
     format_date,
@@ -138,8 +139,6 @@ def test_word_script(text, script):
     assert word_script(text) == script
 
 
-# ---------------------------------------------------------------- round trips
-
 AMOUNTS = [
     "0.01",
     "0.50",
@@ -218,3 +217,85 @@ def test_identifiers_and_currencies_read_back(digits):
         for code in ["EGP", "USD", "EUR", "SAR", "AED"]:
             surface = format_currency(code, st, r)
             assert currency_code(surface) == code, surface
+
+
+# ------------------------------------------------------ one grouping decision per document
+
+SEPARATOR = {"dot_decimal": ",", "comma_decimal": ".", "arabic_marks": "\u066c"}
+
+
+def fixed_style(group_thousands, digits="western", number="dot_decimal", probability=0.7):
+    return SurfaceStyle(
+        digits, number, "dmy", "en",
+        group_thousands_probability=probability, group_thousands=group_thousands,
+    )  # fmt: skip
+
+
+def test_grouping_stays_a_per_number_decision_when_nothing_is_fixed():
+    assert SurfaceStyle("western", "dot_decimal", "dmy", "en").group_thousands is None
+    outputs = {format_amount(Decimal("12345.00"), style(group=0.5), rng(i)) for i in range(60)}
+    assert outputs == {"12,345.00", "12345.00"}
+
+
+@pytest.mark.parametrize(
+    ("fixed", "probability", "expected"), [(True, 0.0, "12,345.00"), (False, 1.0, "12345.00")]
+)
+def test_a_fixed_decision_overrides_the_probability(fixed, probability, expected):
+    st = fixed_style(fixed, probability=probability)
+    assert {format_amount(Decimal("12345.00"), st, rng(i)) for i in range(40)} == {expected}
+
+
+def test_a_fixed_decision_draws_nothing_from_the_random_stream():
+    fixed, r = fixed_style(True), rng(5)
+    before = r.getstate()
+    format_amount(Decimal("12345.00"), fixed, r)
+    assert r.getstate() == before
+    free = rng(5)
+    format_amount(Decimal("12345.00"), style(group=0.5), free)
+    assert free.getstate() != before
+
+
+@pytest.mark.parametrize("fixed", [True, False])
+def test_a_fixed_decision_never_touches_small_amounts_quantities_or_percentages(fixed):
+    st = fixed_style(fixed)
+    assert format_amount(Decimal("999.50"), st, rng()) == "999.50"
+    assert format_quantity(Decimal("1500"), st, rng()) == "1500"
+    assert format_percent(Decimal("14"), st, rng()) == "14%"
+
+
+@pytest.mark.parametrize("fixed", [True, False])
+@pytest.mark.parametrize("digits", DIGITS)
+@pytest.mark.parametrize("number", NUMBERS)
+def test_every_amount_follows_a_fixed_decision_and_still_reads_back(fixed, digits, number):
+    st = fixed_style(fixed, digits, number)
+    r = rng(1)
+    for text in AMOUNTS:
+        value = Decimal(text)
+        surface = format_amount(value, st, r)
+        assert (
+            compare_values("amount", canonical_amount(value), surface, number_format=number)
+            == "match"
+        )
+        if value >= 1000:
+            assert (SEPARATOR[number] in surface) == fixed, surface
+
+
+def test_the_document_decision_is_deterministic_and_depends_on_seed_and_document():
+    ids = [f"inv_{i}" for i in range(200)]
+    first = [document_groups_thousands(7, i, 0.7) for i in ids]
+    assert first == [document_groups_thousands(7, i, 0.7) for i in ids]
+    assert first != [document_groups_thousands(8, i, 0.7) for i in ids]
+    assert first != [document_groups_thousands(7, i + "x", 0.7) for i in ids]
+
+
+def test_the_document_decision_follows_the_probability():
+    n = 6000
+    grouped = sum(document_groups_thousands(3, f"doc{i}", 0.7) for i in range(n)) / n
+    assert grouped == pytest.approx(0.7, abs=0.03)
+    assert not any(document_groups_thousands(1, f"d{i}", 0.0) for i in range(500))
+    assert all(document_groups_thousands(1, f"d{i}", 1.0) for i in range(500))
+
+
+def test_pinned_document_decisions_guard_the_hash():
+    decisions = [document_groups_thousands(2026, f"inv_d{i:06d}", 0.7) for i in range(8)]
+    assert decisions == [True, True, False, True, True, False, True, True]
