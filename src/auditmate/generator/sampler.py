@@ -29,7 +29,6 @@ from auditmate.transaction import (
     transaction_class,
 )
 from auditmate.transaction_validator import validate_transaction
-from tests.test_surface import rng
 
 LANGUAGE_CONFIGS = ("ar", "en", "mixed-content")
 MECHANISMS = (
