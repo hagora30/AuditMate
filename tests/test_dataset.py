@@ -20,11 +20,13 @@ from auditmate.generator.dataset import (
     subset_for,
     templates_digest,
 )
+from auditmate.generator.degradation import choose_document_level
+from auditmate.generator.degrade_spec import DegradationConfig
 from auditmate.generator.html_render import build_document_html
 from auditmate.generator.render import RenderError
 from auditmate.generator.sampler import SamplerConfig, sample_transaction
 from auditmate.generator.templates import get_template, templates_for
-from auditmate.transaction import Transaction
+from auditmate.transaction import Discrepancy, Transaction
 from auditmate.transaction_validator import validate_transaction
 from auditmate.validator import Issue, validate_annotation
 
@@ -34,6 +36,12 @@ SEED = 7
 def run(tmp_path, make_pools, make_renderer, fonts_dir, *, split="dev", count=8, seed=SEED, **kw):
     renderer = kw.pop("renderer", None) or make_renderer()
     out = kw.pop("out", tmp_path / "out")
+    degradation_config = kw.pop(
+        "degradation_config",
+        DegradationConfig(
+            level_weights={"clean": 1.0, "mild": 0.0, "moderate": 0.0, "severe": 0.0}
+        ),
+    )
     report = build_dataset(
         SamplerConfig(master_seed=seed),
         make_pools(split, kw.pop("tag", "a")),
@@ -42,6 +50,7 @@ def run(tmp_path, make_pools, make_renderer, fonts_dir, *, split="dev", count=8,
         fonts_dir=fonts_dir,
         browser_version="fake-1",
         count=count,
+        degradation_config=degradation_config,
         **kw,
     )
     return report, out, renderer
@@ -57,6 +66,40 @@ def doc_ids_of(report_txn, out: Path) -> list[str]:
 
 def test_the_held_out_split_is_always_test_unseen():
     assert {subset_for(f"txn_h{i}", "heldout", SEED) for i in range(50)} == {"test_unseen"}
+
+
+def test_dataset_rejects_sampler_discrepancies_before_the_injection_stage(
+    tmp_path, make_pools, make_renderer, fonts_dir, monkeypatch
+):
+    pools = make_pools()
+    config = SamplerConfig(master_seed=SEED)
+    sampled = dataset.sample_transaction(0, config, pools)
+    invoice = next(ref for ref in sampled.transaction.documents if ref.doc_type == "invoice")
+    discrepancy = Discrepancy(
+        id="d1",
+        type="price_differs_from_po",
+        document=invoice.doc_id,
+        location="fields.total",
+        true_value="10.00",
+        document_value="11.00",
+    )
+    invalid = replace(
+        sampled,
+        transaction=sampled.transaction.model_copy(update={"discrepancies": [discrepancy]}),
+    )
+    monkeypatch.setattr(dataset, "sample_transaction", lambda *args, **kwargs: invalid)
+
+    with pytest.raises(ValueError, match="sampler output failed content checks: DISCREPANCY"):
+        build_dataset(
+            config,
+            pools,
+            renderer=make_renderer(),
+            out_dir=tmp_path / "out",
+            fonts_dir=fonts_dir,
+            browser_version="fake-1",
+            count=1,
+            discrepancy_share=0.0,
+        )
 
 
 def test_dev_subsets_follow_an_80_10_10_split_by_transaction_hash():
@@ -123,6 +166,7 @@ def test_every_transaction_is_accepted_and_every_file_is_written(
             assert (out / "html" / f"{entry.doc_id}.html").exists()
             assert (out / "pdf" / f"{entry.doc_id}.pdf").exists()
             assert list((out / "images").glob(f"{entry.doc_id}_p*.png"))
+            assert (out / "degradation" / f"{entry.doc_id}.json").exists()
 
 
 def test_the_stored_files_load_and_pass_the_validators_again(
@@ -164,7 +208,7 @@ def test_a_run_is_reproducible_and_the_seed_matters(tmp_path, make_pools, make_r
             p.relative_to(root).as_posix(): p.read_bytes()
             for p in sorted(root.rglob("*"))
             if p.is_file()
-            and p.parent.name in {"annotations", "transactions"}
+            and p.parent.name in {"annotations", "transactions", "degradation"}
             or p.name == "splits.json"
         }
 
@@ -232,7 +276,124 @@ def test_the_manifest_records_what_is_needed_to_reproduce_the_run(
     assert run_record["rejected"] == []
     assert sum(run_record["subsets"].values()) == 6
     assert set(run_record["subsets"]) == {"train", "validation", "test_seen"}
+    degradation = run_record["degradation"]
+    assert degradation["config_digest"]
+    assert degradation["versions"]["pillow"] and degradation["versions"]["numpy"]
+    assert set(degradation["sidecars"]) == {
+        entry.doc_id for transaction in report.accepted for entry in transaction.entries
+    }
+    assert degradation["stats"]["transaction_rejection_rate"] == 0
+    for doc_id, link in degradation["sidecars"].items():
+        assert link["path"] == f"degradation/{doc_id}.json"
+        assert (out / link["path"]).exists()
+        assert len(link["sha256"]) == 64
     assert report.accepted[0].transaction_id == "txn_d000003"
+
+
+def test_levels_are_assigned_per_document_and_saved_in_annotations_and_sidecars(
+    tmp_path, make_pools, make_renderer, fonts_dir
+):
+    config = DegradationConfig()
+    report, out, _ = run(
+        tmp_path,
+        make_pools,
+        make_renderer,
+        fonts_dir,
+        count=4,
+        degradation_config=config,
+    )
+    for transaction in report.accepted:
+        for entry in transaction.entries:
+            expected = choose_document_level(config, SEED, entry.doc_id)
+            annotation = json.loads(
+                (out / "annotations" / f"{entry.doc_id}.json").read_text(encoding="utf-8")
+            )
+            sidecar = json.loads(
+                (out / "degradation" / f"{entry.doc_id}.json").read_text(encoding="utf-8")
+            )
+            assert annotation["meta"]["degradation_level"] == expected
+            assert sidecar["level"] == expected
+            assert sidecar["master_seed"] == SEED
+
+
+def test_a_moderate_dataset_build_degrades_rasters_but_keeps_clean_pdfs(
+    tmp_path, make_pools, make_renderer, fonts_dir
+):
+    renderer = make_renderer()
+    render = renderer.render
+    clean_hashes = {}
+
+    def remember_clean(plan, out_dir):
+        result = render(plan, out_dir)
+        clean_hashes[plan.doc_id] = [path.read_bytes() for path in result.image_paths]
+        return result
+
+    renderer.render = remember_clean
+    moderate_only = DegradationConfig(
+        level_weights={"clean": 0.0, "mild": 0.0, "moderate": 1.0, "severe": 0.0}
+    )
+    report, out, _ = run(
+        tmp_path,
+        make_pools,
+        make_renderer,
+        fonts_dir,
+        count=1,
+        renderer=renderer,
+        degradation_config=moderate_only,
+    )
+
+    assert report.rejected == ()
+    for entry in report.accepted[0].entries:
+        sidecar = json.loads(
+            (out / "degradation" / f"{entry.doc_id}.json").read_text(encoding="utf-8")
+        )
+        assert sidecar["level"] == "moderate"
+        assert sidecar["metrics"]["c_box_min"] >= 0.98
+        assert (out / "pdf" / f"{entry.doc_id}.pdf").read_bytes() == b"%PDF-1.7"
+        scanned = (out / "images" / f"{entry.doc_id}_p0.png").read_bytes()
+        assert scanned != clean_hashes[entry.doc_id][0]
+
+
+def test_a_degradation_gate_failure_rejects_the_transaction_and_cleans_sidecars(
+    tmp_path, make_pools, make_renderer, fonts_dir
+):
+    renderer = make_renderer()
+    render = renderer.render
+
+    def blank_text(plan, out_dir):
+        result = render(plan, out_dir)
+        from PIL import Image
+
+        for path in result.image_paths:
+            size = result.geometry.pages[0]
+            Image.new("RGB", (size.width, size.height), "white").save(path, format="PNG")
+        return result
+
+    renderer.render = blank_text
+    clean_only = DegradationConfig(
+        level_weights={"clean": 1.0, "mild": 0.0, "moderate": 0.0, "severe": 0.0}
+    )
+    report, out, _ = run(
+        tmp_path,
+        make_pools,
+        make_renderer,
+        fonts_dir,
+        count=1,
+        renderer=renderer,
+        degradation_config=clean_only,
+    )
+
+    assert len(report.rejected) == 1
+    assert report.rejected[0].gate == "degradation"
+    assert "original text-ink mask is empty" in report.rejected[0].reasons[0]
+    assert not list((out / "degradation").glob("*.json"))
+    stats = report.degradation_summary["by_level"]["clean"]
+    assert stats["transactions_assigned"] == 1
+    assert stats["transactions_rejected"] == 1
+    assert stats["transaction_rejection_rate"] == 1
+    assert stats["documents_assigned"] == stats["documents_rejected"] >= 3
+    assert stats["documents_accepted"] == 0
+    assert stats["pages_attempted_in_rejected_transactions"] == 1
 
 
 def test_the_dev_and_held_out_runs_share_one_dataset_without_overwriting_each_other(
