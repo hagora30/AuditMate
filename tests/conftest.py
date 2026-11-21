@@ -5,6 +5,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
+from PIL import Image, ImageDraw
 
 from auditmate.generator.geometry import Geometry, PageSize, WordBox
 from auditmate.generator.pools import (
@@ -20,7 +21,7 @@ from auditmate.generator.pools import (
 )
 from auditmate.generator.render import RenderResult
 
-PAGE = PageSize(1654, 2340)
+PAGE = PageSize(800, 1123)  # low-resolution A4 surrogate for fast fake-browser integration tests
 
 
 def toy_pools(split: str = "dev", tag: str = "a") -> Pools:
@@ -59,9 +60,9 @@ def grid_geometry(plan) -> Geometry:
     for word in plan.words:
         n = counters.get(word.page, 0)
         counters[word.page] = n + 1
-        x, y = 50 + 75 * (n % 20), 50 + 40 * (n // 20)
-        assert y + 30 <= PAGE.height, "toy page is full"
-        words.append(WordBox(word.id, word.page, x, y, x + 70, y + 30))
+        x, y = 20 + 38 * (n % 20), 30 + 35 * (n // 20)
+        assert y + 24 <= PAGE.height, "toy page is full"
+        words.append(WordBox(word.id, word.page, x, y, x + 34, y + 24))
     return Geometry(pages=(PAGE,) * plan.pages, words=tuple(words))
 
 
@@ -88,15 +89,22 @@ class FakeRenderer:
         html_path.write_text(plan.html, encoding="utf-8")
         pdf_path = root / "pdf" / f"{plan.doc_id}.pdf"
         pdf_path.write_bytes(b"%PDF-1.7")
+        geometry = grid_geometry(plan)
         images = []
         for index in range(plan.pages):
             image = root / "images" / f"{plan.doc_id}_p{index}.png"
-            image.write_bytes(b"png")
+            page = Image.new("RGB", (PAGE.width, PAGE.height), "white")
+            draw = ImageDraw.Draw(page)
+            for word in geometry.words:
+                if word.page == index:
+                    draw.rectangle(
+                        (word.x0 + 2, word.y0 + 2, word.x1 - 2, word.y1 - 2), fill="black"
+                    )
+            page.save(image, format="PNG")
             images.append(image)
         self.rendered.append(plan.doc_id)
         if self.fail is not None and (error := self.fail(plan)) is not None:
             raise error
-        geometry = grid_geometry(plan)
         if self.mutate is not None:
             geometry = self.mutate(plan, geometry)
         return RenderResult(geometry, html_path, tuple(images), pdf_path)
