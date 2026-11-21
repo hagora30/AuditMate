@@ -38,6 +38,12 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help="folder with ie_dev.json / ie_heldout.json; grocery items are skipped if absent",
     )
     parser.add_argument("--allow-rejections", action="store_true")
+    parser.add_argument(
+        "--discrepancy-share",
+        type=_share,
+        default=0.4,
+        help="transaction share receiving post-sampling reconciliation discrepancies",
+    )
     return parser.parse_args(argv)
 
 
@@ -89,6 +95,32 @@ def format_report(report: BuildReport, out_dir: Path) -> list[str]:
         subsets[transaction.subset] = subsets.get(transaction.subset, 0) + 1
     if subsets:
         lines.append("subsets: " + ", ".join(f"{k}={v}" for k, v in sorted(subsets.items())))
+    if report.degradation_summary is not None:
+        summary = report.degradation_summary
+        lines.append(
+            "transaction rejection rate: "
+            f"{summary['transactions_rejected']}/{summary['transactions_requested']} "
+            f"({summary['transaction_rejection_rate']:.2%})"
+        )
+        for level, stats in summary["by_level"].items():
+            if stats["documents_assigned"]:
+                lines.append(
+                    f"degradation {level}: transactions rejected "
+                    f"{stats['transactions_rejected']}/{stats['transactions_assigned']}; "
+                    f"documents accepted {stats['documents_accepted']}/"
+                    f"{stats['documents_assigned']}; pages accepted {stats['pages_accepted']}"
+                    f"; pages in rejected transactions attempted "
+                    f"{stats['pages_attempted_in_rejected_transactions']}"
+                )
+    injection = report.discrepancy_summary
+    if injection is not None:
+        counts = ", ".join(
+            f"{kind}={number}" for kind, number in injection["counts_by_type"].items() if number
+        )
+        lines.append(
+            f"discrepancies: {injection['injected_transactions']} transactions; "
+            f"share={injection['share']:.2%}" + (f"; {counts}" if counts else "")
+        )
     for rejection in report.rejected:
         lines.append(f"REJECTED {rejection.transaction_id} at gate {rejection.gate}")
         lines.extend(f"    {console_safe(reason)}" for reason in rejection.reasons)
@@ -128,6 +160,7 @@ def main(
             browser_version=renderer.browser_version,
             count=args.count,
             start_index=args.start_index,
+            discrepancy_share=args.discrepancy_share,
         )
 
     print("\n".join(format_report(report, args.out)))
