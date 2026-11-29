@@ -1,0 +1,3132 @@
+{
+ "version": "1",
+ "note": "Fictional product catalogue for synthetic documents. Names are generic descriptions; model strings are generic. Prices are illustrative EGP ranges used only to draw plausible synthetic amounts and are not market data. Development and held-out items are disjoint.",
+ "units": {
+  "piece": {
+   "ar": "قطعة",
+   "en": "piece",
+   "integer": true
+  },
+  "box": {
+   "ar": "علبة",
+   "en": "box",
+   "integer": true
+  },
+  "ream": {
+   "ar": "رزمة",
+   "en": "ream",
+   "integer": true
+  },
+  "pack": {
+   "ar": "عبوة",
+   "en": "pack",
+   "integer": true
+  },
+  "roll": {
+   "ar": "لفة",
+   "en": "roll",
+   "integer": true
+  },
+  "set": {
+   "ar": "طقم",
+   "en": "set",
+   "integer": true
+  },
+  "pair": {
+   "ar": "زوج",
+   "en": "pair",
+   "integer": true
+  },
+  "bottle": {
+   "ar": "زجاجة",
+   "en": "bottle",
+   "integer": true
+  },
+  "bag": {
+   "ar": "كيس",
+   "en": "bag",
+   "integer": true
+  },
+  "gallon": {
+   "ar": "جالون",
+   "en": "gallon",
+   "integer": true
+  },
+  "sheet": {
+   "ar": "لوح",
+   "en": "sheet",
+   "integer": true
+  },
+  "pipe": {
+   "ar": "ماسورة",
+   "en": "pipe",
+   "integer": true
+  },
+  "thousand": {
+   "ar": "ألف",
+   "en": "thousand",
+   "integer": true
+  },
+  "carton": {
+   "ar": "كرتونة",
+   "en": "carton",
+   "integer": true
+  },
+  "meter": {
+   "ar": "متر",
+   "en": "m",
+   "integer": false
+  },
+  "m2": {
+   "ar": "متر مربع",
+   "en": "m2",
+   "integer": false
+  },
+  "m3": {
+   "ar": "متر مكعب",
+   "en": "m3",
+   "integer": false
+  },
+  "kg": {
+   "ar": "كجم",
+   "en": "kg",
+   "integer": false
+  },
+  "ton": {
+   "ar": "طن",
+   "en": "ton",
+   "integer": false
+  },
+  "hour": {
+   "ar": "ساعة",
+   "en": "hour",
+   "integer": true
+  },
+  "visit": {
+   "ar": "زيارة",
+   "en": "visit",
+   "integer": true
+  },
+  "service": {
+   "ar": "خدمة",
+   "en": "service",
+   "integer": true
+  },
+  "month": {
+   "ar": "شهر",
+   "en": "month",
+   "integer": true
+  },
+  "day": {
+   "ar": "يوم",
+   "en": "day",
+   "integer": true
+  },
+  "trip": {
+   "ar": "رحلة",
+   "en": "trip",
+   "integer": true
+  },
+  "page": {
+   "ar": "صفحة",
+   "en": "page",
+   "integer": true
+  },
+  "year": {
+   "ar": "سنة",
+   "en": "year",
+   "integer": true
+  }
+ },
+ "categories": {
+  "stationery": {
+   "dev": [
+    {
+     "id": "STA-01",
+     "ar": "ورق تصوير",
+     "en": "Copy paper",
+     "unit": "ream",
+     "price_egp": [
+      150,
+      260
+     ],
+     "models": [
+      "A4 80g",
+      "A3 80g"
+     ]
+    },
+    {
+     "id": "STA-02",
+     "ar": "قلم حبر جاف",
+     "en": "Ballpoint pen",
+     "unit": "box",
+     "price_egp": [
+      40,
+      90
+     ],
+     "models": [
+      "0.7 mm",
+      "1.0 mm"
+     ]
+    },
+    {
+     "id": "STA-03",
+     "ar": "قلم رصاص",
+     "en": "Pencil",
+     "unit": "box",
+     "price_egp": [
+      30,
+      60
+     ],
+     "models": [
+      "HB",
+      "2B"
+     ]
+    },
+    {
+     "id": "STA-04",
+     "ar": "قلم تحديد فسفوري",
+     "en": "Highlighter",
+     "unit": "set",
+     "price_egp": [
+      35,
+      80
+     ],
+     "models": [
+      "4 colors",
+      "6 colors"
+     ]
+    },
+    {
+     "id": "STA-05",
+     "ar": "دفتر ملاحظات",
+     "en": "Notebook",
+     "unit": "piece",
+     "price_egp": [
+      15,
+      60
+     ],
+     "models": [
+      "A5",
+      "A4"
+     ]
+    },
+    {
+     "id": "STA-06",
+     "ar": "ملف حافظ",
+     "en": "Box file",
+     "unit": "piece",
+     "price_egp": [
+      12,
+      35
+     ],
+     "models": [
+      "A4",
+      "Foolscap"
+     ]
+    },
+    {
+     "id": "STA-07",
+     "ar": "دباسة",
+     "en": "Stapler",
+     "unit": "piece",
+     "price_egp": [
+      40,
+      120
+     ],
+     "models": [
+      "No. 10",
+      "No. 24"
+     ]
+    },
+    {
+     "id": "STA-08",
+     "ar": "دبابيس دباسة",
+     "en": "Staples",
+     "unit": "box",
+     "price_egp": [
+      8,
+      25
+     ],
+     "models": [
+      "24/6",
+      "26/6"
+     ]
+    },
+    {
+     "id": "STA-09",
+     "ar": "مشابك ورق",
+     "en": "Paper clips",
+     "unit": "box",
+     "price_egp": [
+      5,
+      20
+     ],
+     "models": [
+      "28 mm",
+      "50 mm"
+     ]
+    },
+    {
+     "id": "STA-10",
+     "ar": "شريط لاصق",
+     "en": "Adhesive tape",
+     "unit": "roll",
+     "price_egp": [
+      8,
+      30
+     ],
+     "models": [
+      "48 mm",
+      "24 mm"
+     ]
+    },
+    {
+     "id": "STA-11",
+     "ar": "ورق ملاحظات لاصق",
+     "en": "Sticky notes",
+     "unit": "pack",
+     "price_egp": [
+      12,
+      40
+     ],
+     "models": [
+      "76x76 mm",
+      "38x51 mm"
+     ]
+    },
+    {
+     "id": "STA-12",
+     "ar": "خرطوشة حبر طابعة",
+     "en": "Printer ink cartridge",
+     "unit": "piece",
+     "price_egp": [
+      350,
+      1400
+     ],
+     "models": [
+      "Model B-12",
+      "Model C-30"
+     ]
+    },
+    {
+     "id": "STA-13",
+     "ar": "مقص",
+     "en": "Scissors",
+     "unit": "piece",
+     "price_egp": [
+      15,
+      45
+     ],
+     "models": [
+      "21 cm",
+      "25 cm"
+     ]
+    },
+    {
+     "id": "STA-14",
+     "ar": "آلة حاسبة مكتبية",
+     "en": "Desktop calculator",
+     "unit": "piece",
+     "price_egp": [
+      80,
+      250
+     ],
+     "models": [
+      "12 digits",
+      "14 digits"
+     ]
+    },
+    {
+     "id": "STA-15",
+     "ar": "سبورة بيضاء",
+     "en": "Whiteboard",
+     "unit": "piece",
+     "price_egp": [
+      250,
+      900
+     ],
+     "models": [
+      "60x90 cm",
+      "90x120 cm"
+     ]
+    },
+    {
+     "id": "STA-16",
+     "ar": "قلم سبورة",
+     "en": "Whiteboard marker",
+     "unit": "box",
+     "price_egp": [
+      40,
+      110
+     ],
+     "models": [
+      "Black",
+      "Blue"
+     ]
+    },
+    {
+     "id": "STA-17",
+     "ar": "مظاريف مراسلات",
+     "en": "Envelopes",
+     "unit": "box",
+     "price_egp": [
+      30,
+      90
+     ],
+     "models": [
+      "C5",
+      "DL"
+     ]
+    },
+    {
+     "id": "STA-18",
+     "ar": "ختم مطاطي",
+     "en": "Rubber stamp",
+     "unit": "piece",
+     "price_egp": [
+      50,
+      180
+     ],
+     "models": []
+    }
+   ],
+   "heldout": [
+    {
+     "id": "STA-19",
+     "ar": "ورق ملون",
+     "en": "Colored paper",
+     "unit": "ream",
+     "price_egp": [
+      120,
+      300
+     ],
+     "models": [
+      "A4 120g",
+      "A4 160g"
+     ]
+    },
+    {
+     "id": "STA-20",
+     "ar": "مجلد بلاستيك",
+     "en": "Plastic folder",
+     "unit": "piece",
+     "price_egp": [
+      5,
+      25
+     ],
+     "models": [
+      "A4",
+      "A3"
+     ]
+    },
+    {
+     "id": "STA-21",
+     "ar": "ممحاة",
+     "en": "Eraser",
+     "unit": "box",
+     "price_egp": [
+      15,
+      50
+     ],
+     "models": []
+    },
+    {
+     "id": "STA-22",
+     "ar": "براية أقلام",
+     "en": "Pencil sharpener",
+     "unit": "piece",
+     "price_egp": [
+      5,
+      30
+     ],
+     "models": []
+    },
+    {
+     "id": "STA-23",
+     "ar": "فواصل ملفات",
+     "en": "File dividers",
+     "unit": "set",
+     "price_egp": [
+      10,
+      40
+     ],
+     "models": [
+      "A4 10 tabs",
+      "A4 5 tabs"
+     ]
+    },
+    {
+     "id": "STA-24",
+     "ar": "خرامة ورق",
+     "en": "Paper punch",
+     "unit": "piece",
+     "price_egp": [
+      40,
+      150
+     ],
+     "models": [
+      "2 holes"
+     ]
+    },
+    {
+     "id": "STA-25",
+     "ar": "حامل شريط لاصق",
+     "en": "Tape dispenser",
+     "unit": "piece",
+     "price_egp": [
+      15,
+      60
+     ],
+     "models": []
+    },
+    {
+     "id": "STA-26",
+     "ar": "بطاقات فهرسة",
+     "en": "Index cards",
+     "unit": "pack",
+     "price_egp": [
+      10,
+      40
+     ],
+     "models": [
+      "A6",
+      "A5"
+     ]
+    },
+    {
+     "id": "STA-27",
+     "ar": "مشابك معدنية كبيرة",
+     "en": "Binder clips",
+     "unit": "box",
+     "price_egp": [
+      12,
+      45
+     ],
+     "models": [
+      "32 mm",
+      "51 mm"
+     ]
+    },
+    {
+     "id": "STA-28",
+     "ar": "شريط تصحيح",
+     "en": "Correction tape",
+     "unit": "piece",
+     "price_egp": [
+      10,
+      35
+     ],
+     "models": []
+    },
+    {
+     "id": "STA-29",
+     "ar": "صمغ قلم",
+     "en": "Glue stick",
+     "unit": "piece",
+     "price_egp": [
+      6,
+      25
+     ],
+     "models": [
+      "21 g",
+      "40 g"
+     ]
+    },
+    {
+     "id": "STA-30",
+     "ar": "حافظة أوراق بمشبك",
+     "en": "Clipboard",
+     "unit": "piece",
+     "price_egp": [
+      15,
+      60
+     ],
+     "models": [
+      "A4"
+     ]
+    },
+    {
+     "id": "STA-31",
+     "ar": "منظم مكتب",
+     "en": "Desk organizer",
+     "unit": "piece",
+     "price_egp": [
+      60,
+      250
+     ],
+     "models": [
+      "3 compartments"
+     ]
+    },
+    {
+     "id": "STA-32",
+     "ar": "أغلفة تغليف حراري",
+     "en": "Laminating pouches",
+     "unit": "pack",
+     "price_egp": [
+      60,
+      220
+     ],
+     "models": [
+      "A4",
+      "A3"
+     ]
+    }
+   ]
+  },
+  "electronics": {
+   "dev": [
+    {
+     "id": "ELE-01",
+     "ar": "لوحة مفاتيح",
+     "en": "Keyboard",
+     "unit": "piece",
+     "price_egp": [
+      120,
+      600
+     ],
+     "models": [
+      "USB",
+      "Wireless"
+     ]
+    },
+    {
+     "id": "ELE-02",
+     "ar": "فأرة كمبيوتر",
+     "en": "Computer mouse",
+     "unit": "piece",
+     "price_egp": [
+      60,
+      400
+     ],
+     "models": [
+      "USB",
+      "Wireless"
+     ]
+    },
+    {
+     "id": "ELE-03",
+     "ar": "شاشة كمبيوتر",
+     "en": "Monitor",
+     "unit": "piece",
+     "price_egp": [
+      2800,
+      7500
+     ],
+     "models": [
+      "22 inch",
+      "24 inch"
+     ]
+    },
+    {
+     "id": "ELE-04",
+     "ar": "كابل شبكة",
+     "en": "Network cable",
+     "unit": "piece",
+     "price_egp": [
+      40,
+      250
+     ],
+     "models": [
+      "Cat6 3 m",
+      "Cat6 10 m"
+     ]
+    },
+    {
+     "id": "ELE-05",
+     "ar": "فيشة توصيل متعددة",
+     "en": "Power strip",
+     "unit": "piece",
+     "price_egp": [
+      90,
+      350
+     ],
+     "models": [
+      "4 sockets",
+      "6 sockets"
+     ]
+    },
+    {
+     "id": "ELE-06",
+     "ar": "مصدر طاقة احتياطي",
+     "en": "UPS",
+     "unit": "piece",
+     "price_egp": [
+      1500,
+      6500
+     ],
+     "models": [
+      "650 VA",
+      "1000 VA"
+     ]
+    },
+    {
+     "id": "ELE-07",
+     "ar": "طابعة ليزر",
+     "en": "Laser printer",
+     "unit": "piece",
+     "price_egp": [
+      3500,
+      11000
+     ],
+     "models": [
+      "Mono A4"
+     ]
+    },
+    {
+     "id": "ELE-08",
+     "ar": "راوتر لاسلكي",
+     "en": "Wireless router",
+     "unit": "piece",
+     "price_egp": [
+      450,
+      2200
+     ],
+     "models": [
+      "AC1200",
+      "AX1800"
+     ]
+    },
+    {
+     "id": "ELE-09",
+     "ar": "فلاش ميموري",
+     "en": "USB flash drive",
+     "unit": "piece",
+     "price_egp": [
+      120,
+      600
+     ],
+     "models": [
+      "32 GB",
+      "64 GB"
+     ]
+    },
+    {
+     "id": "ELE-10",
+     "ar": "هارد ديسك خارجي",
+     "en": "External hard drive",
+     "unit": "piece",
+     "price_egp": [
+      1800,
+      4500
+     ],
+     "models": [
+      "1 TB",
+      "2 TB"
+     ]
+    },
+    {
+     "id": "ELE-11",
+     "ar": "سماعة رأس",
+     "en": "Headset",
+     "unit": "piece",
+     "price_egp": [
+      150,
+      1200
+     ],
+     "models": [
+      "Wired",
+      "Wireless"
+     ]
+    },
+    {
+     "id": "ELE-12",
+     "ar": "كاميرا ويب",
+     "en": "Webcam",
+     "unit": "piece",
+     "price_egp": [
+      350,
+      1600
+     ],
+     "models": [
+      "720p",
+      "1080p"
+     ]
+    },
+    {
+     "id": "ELE-13",
+     "ar": "بطاريات قابلة للشحن",
+     "en": "Rechargeable batteries",
+     "unit": "pack",
+     "price_egp": [
+      120,
+      450
+     ],
+     "models": [
+      "AA 2000 mAh",
+      "AAA 1000 mAh"
+     ]
+    },
+    {
+     "id": "ELE-14",
+     "ar": "شاحن هاتف",
+     "en": "Phone charger",
+     "unit": "piece",
+     "price_egp": [
+      80,
+      400
+     ],
+     "models": [
+      "20 W",
+      "45 W"
+     ]
+    },
+    {
+     "id": "ELE-15",
+     "ar": "مروحة مكتبية",
+     "en": "Desk fan",
+     "unit": "piece",
+     "price_egp": [
+      250,
+      900
+     ],
+     "models": [
+      "12 inch"
+     ]
+    },
+    {
+     "id": "ELE-16",
+     "ar": "سماعات مكتبية",
+     "en": "Desktop speakers",
+     "unit": "piece",
+     "price_egp": [
+      200,
+      1100
+     ],
+     "models": [
+      "2.0",
+      "2.1"
+     ]
+    },
+    {
+     "id": "ELE-17",
+     "ar": "سويتش شبكة",
+     "en": "Network switch",
+     "unit": "piece",
+     "price_egp": [
+      600,
+      9000
+     ],
+     "models": [
+      "8 ports",
+      "24 ports"
+     ]
+    },
+    {
+     "id": "ELE-18",
+     "ar": "جهاز عرض",
+     "en": "Projector",
+     "unit": "piece",
+     "price_egp": [
+      7000,
+      22000
+     ],
+     "models": [
+      "3000 lumens"
+     ]
+    }
+   ],
+   "heldout": [
+    {
+     "id": "ELE-19",
+     "ar": "ماسح ضوئي",
+     "en": "Scanner",
+     "unit": "piece",
+     "price_egp": [
+      2500,
+      9000
+     ],
+     "models": [
+      "A4"
+     ]
+    },
+    {
+     "id": "ELE-20",
+     "ar": "كابل HDMI",
+     "en": "HDMI cable",
+     "unit": "piece",
+     "price_egp": [
+      50,
+      300
+     ],
+     "models": [
+      "2 m",
+      "5 m"
+     ]
+    },
+    {
+     "id": "ELE-21",
+     "ar": "لوحة رسم رقمية",
+     "en": "Graphics tablet",
+     "unit": "piece",
+     "price_egp": [
+      800,
+      4500
+     ],
+     "models": []
+    },
+    {
+     "id": "ELE-22",
+     "ar": "ميكروفون",
+     "en": "Microphone",
+     "unit": "piece",
+     "price_egp": [
+      200,
+      2500
+     ],
+     "models": [
+      "USB"
+     ]
+    },
+    {
+     "id": "ELE-23",
+     "ar": "بطارية خارجية",
+     "en": "Power bank",
+     "unit": "piece",
+     "price_egp": [
+      250,
+      1100
+     ],
+     "models": [
+      "10000 mAh",
+      "20000 mAh"
+     ]
+    },
+    {
+     "id": "ELE-24",
+     "ar": "حامل شاشة",
+     "en": "Monitor stand",
+     "unit": "piece",
+     "price_egp": [
+      150,
+      800
+     ],
+     "models": []
+    },
+    {
+     "id": "ELE-25",
+     "ar": "قارئ باركود",
+     "en": "Barcode reader",
+     "unit": "piece",
+     "price_egp": [
+      700,
+      3500
+     ],
+     "models": [
+      "Handheld"
+     ]
+    },
+    {
+     "id": "ELE-26",
+     "ar": "حامل لابتوب",
+     "en": "Laptop stand",
+     "unit": "piece",
+     "price_egp": [
+      150,
+      900
+     ],
+     "models": [
+      "Adjustable"
+     ]
+    },
+    {
+     "id": "ELE-27",
+     "ar": "سماعة بلوتوث",
+     "en": "Bluetooth speaker",
+     "unit": "piece",
+     "price_egp": [
+      250,
+      2500
+     ],
+     "models": [
+      "Portable",
+      "Waterproof"
+     ]
+    },
+    {
+     "id": "ELE-28",
+     "ar": "حماية من تقلبات الكهرباء",
+     "en": "Surge protector",
+     "unit": "piece",
+     "price_egp": [
+      120,
+      600
+     ],
+     "models": [
+      "6 outlets"
+     ]
+    },
+    {
+     "id": "ELE-29",
+     "ar": "كارت ذاكرة",
+     "en": "Memory card",
+     "unit": "piece",
+     "price_egp": [
+      100,
+      700
+     ],
+     "models": [
+      "64 GB",
+      "128 GB"
+     ]
+    },
+    {
+     "id": "ELE-30",
+     "ar": "محطة توصيل",
+     "en": "Docking station",
+     "unit": "piece",
+     "price_egp": [
+      900,
+      5500
+     ],
+     "models": [
+      "USB-C"
+     ]
+    },
+    {
+     "id": "ELE-31",
+     "ar": "طابعة ملصقات",
+     "en": "Label printer",
+     "unit": "piece",
+     "price_egp": [
+      1800,
+      6500
+     ],
+     "models": [
+      "Thermal"
+     ]
+    },
+    {
+     "id": "ELE-32",
+     "ar": "مؤشر عرض لاسلكي",
+     "en": "Wireless presenter",
+     "unit": "piece",
+     "price_egp": [
+      150,
+      900
+     ],
+     "models": []
+    }
+   ]
+  },
+  "cleaning": {
+   "dev": [
+    {
+     "id": "CLN-01",
+     "ar": "منظف أرضيات",
+     "en": "Floor cleaner",
+     "unit": "bottle",
+     "price_egp": [
+      25,
+      90
+     ],
+     "models": [
+      "1 L",
+      "5 L"
+     ]
+    },
+    {
+     "id": "CLN-02",
+     "ar": "سائل غسيل أطباق",
+     "en": "Dishwashing liquid",
+     "unit": "bottle",
+     "price_egp": [
+      20,
+      70
+     ],
+     "models": [
+      "750 ml",
+      "1.5 L"
+     ]
+    },
+    {
+     "id": "CLN-03",
+     "ar": "مطهر أسطح",
+     "en": "Surface disinfectant",
+     "unit": "bottle",
+     "price_egp": [
+      30,
+      120
+     ],
+     "models": [
+      "1 L",
+      "5 L"
+     ]
+    },
+    {
+     "id": "CLN-04",
+     "ar": "منظف زجاج",
+     "en": "Glass cleaner",
+     "unit": "bottle",
+     "price_egp": [
+      20,
+      60
+     ],
+     "models": [
+      "500 ml",
+      "750 ml"
+     ]
+    },
+    {
+     "id": "CLN-05",
+     "ar": "مسحوق غسيل",
+     "en": "Laundry powder",
+     "unit": "bag",
+     "price_egp": [
+      60,
+      400
+     ],
+     "models": [
+      "3 kg",
+      "10 kg"
+     ]
+    },
+    {
+     "id": "CLN-06",
+     "ar": "مناديل ورقية",
+     "en": "Paper tissues",
+     "unit": "box",
+     "price_egp": [
+      12,
+      40
+     ],
+     "models": [
+      "150 sheets",
+      "200 sheets"
+     ]
+    },
+    {
+     "id": "CLN-07",
+     "ar": "ورق تواليت",
+     "en": "Toilet paper",
+     "unit": "pack",
+     "price_egp": [
+      40,
+      160
+     ],
+     "models": [
+      "12 rolls",
+      "24 rolls"
+     ]
+    },
+    {
+     "id": "CLN-08",
+     "ar": "أكياس قمامة",
+     "en": "Garbage bags",
+     "unit": "roll",
+     "price_egp": [
+      20,
+      90
+     ],
+     "models": [
+      "Medium",
+      "Large"
+     ]
+    },
+    {
+     "id": "CLN-09",
+     "ar": "قفازات مطاطية",
+     "en": "Rubber gloves",
+     "unit": "pair",
+     "price_egp": [
+      15,
+      50
+     ],
+     "models": [
+      "M",
+      "L"
+     ]
+    },
+    {
+     "id": "CLN-10",
+     "ar": "ممسحة أرضيات",
+     "en": "Floor mop",
+     "unit": "piece",
+     "price_egp": [
+      40,
+      180
+     ],
+     "models": [
+      "Cotton",
+      "Microfiber"
+     ]
+    },
+    {
+     "id": "CLN-11",
+     "ar": "مكنسة",
+     "en": "Broom",
+     "unit": "piece",
+     "price_egp": [
+      25,
+      90
+     ],
+     "models": []
+    },
+    {
+     "id": "CLN-12",
+     "ar": "جاروف قمامة",
+     "en": "Dustpan",
+     "unit": "piece",
+     "price_egp": [
+      15,
+      60
+     ],
+     "models": []
+    },
+    {
+     "id": "CLN-13",
+     "ar": "إسفنج تنظيف",
+     "en": "Cleaning sponge",
+     "unit": "pack",
+     "price_egp": [
+      10,
+      40
+     ],
+     "models": [
+      "Pack of 6"
+     ]
+    },
+    {
+     "id": "CLN-14",
+     "ar": "صابون سائل لليدين",
+     "en": "Liquid hand soap",
+     "unit": "bottle",
+     "price_egp": [
+      25,
+      80
+     ],
+     "models": [
+      "500 ml",
+      "5 L"
+     ]
+    },
+    {
+     "id": "CLN-15",
+     "ar": "معطر جو",
+     "en": "Air freshener",
+     "unit": "piece",
+     "price_egp": [
+      25,
+      90
+     ],
+     "models": [
+      "300 ml"
+     ]
+    },
+    {
+     "id": "CLN-16",
+     "ar": "كلور مبيض",
+     "en": "Bleach",
+     "unit": "gallon",
+     "price_egp": [
+      40,
+      120
+     ],
+     "models": [
+      "4 L"
+     ]
+    },
+    {
+     "id": "CLN-17",
+     "ar": "دلو بلاستيك",
+     "en": "Plastic bucket",
+     "unit": "piece",
+     "price_egp": [
+      30,
+      120
+     ],
+     "models": [
+      "10 L",
+      "20 L"
+     ]
+    },
+    {
+     "id": "CLN-18",
+     "ar": "معقم أيدي",
+     "en": "Hand sanitizer",
+     "unit": "bottle",
+     "price_egp": [
+      30,
+      110
+     ],
+     "models": [
+      "500 ml",
+      "5 L"
+     ]
+    }
+   ],
+   "heldout": [
+    {
+     "id": "CLN-19",
+     "ar": "منظف حمامات",
+     "en": "Bathroom cleaner",
+     "unit": "bottle",
+     "price_egp": [
+      25,
+      90
+     ],
+     "models": [
+      "750 ml"
+     ]
+    },
+    {
+     "id": "CLN-20",
+     "ar": "ماسحة زجاج",
+     "en": "Squeegee",
+     "unit": "piece",
+     "price_egp": [
+      40,
+      150
+     ],
+     "models": [
+      "35 cm"
+     ]
+    },
+    {
+     "id": "CLN-21",
+     "ar": "فوط تنظيف",
+     "en": "Microfiber cloths",
+     "unit": "pack",
+     "price_egp": [
+      40,
+      160
+     ],
+     "models": [
+      "40x40 cm"
+     ]
+    },
+    {
+     "id": "CLN-22",
+     "ar": "مزيل دهون",
+     "en": "Degreaser",
+     "unit": "bottle",
+     "price_egp": [
+      40,
+      140
+     ],
+     "models": [
+      "1 L"
+     ]
+    },
+    {
+     "id": "CLN-23",
+     "ar": "سلة مهملات",
+     "en": "Waste bin",
+     "unit": "piece",
+     "price_egp": [
+      60,
+      400
+     ],
+     "models": [
+      "60 L"
+     ]
+    },
+    {
+     "id": "CLN-24",
+     "ar": "مناديل مبللة",
+     "en": "Wet wipes",
+     "unit": "pack",
+     "price_egp": [
+      15,
+      60
+     ],
+     "models": [
+      "80 wipes"
+     ]
+    },
+    {
+     "id": "CLN-25",
+     "ar": "مكنسة رصيف",
+     "en": "Push broom",
+     "unit": "piece",
+     "price_egp": [
+      120,
+      350
+     ],
+     "models": [
+      "60 cm"
+     ]
+    },
+    {
+     "id": "CLN-26",
+     "ar": "منعم أقمشة",
+     "en": "Fabric softener",
+     "unit": "bottle",
+     "price_egp": [
+      30,
+      140
+     ],
+     "models": [
+      "1 L",
+      "2 L"
+     ]
+    },
+    {
+     "id": "CLN-27",
+     "ar": "فرشاة مرحاض",
+     "en": "Toilet brush",
+     "unit": "piece",
+     "price_egp": [
+      20,
+      90
+     ],
+     "models": []
+    },
+    {
+     "id": "CLN-28",
+     "ar": "قماشة تنظيف نوافذ",
+     "en": "Window cleaning cloth",
+     "unit": "pack",
+     "price_egp": [
+      25,
+      100
+     ],
+     "models": [
+      "3 pieces"
+     ]
+    },
+    {
+     "id": "CLN-29",
+     "ar": "مناديل مطهرة",
+     "en": "Disinfectant wipes",
+     "unit": "pack",
+     "price_egp": [
+      25,
+      90
+     ],
+     "models": [
+      "100 wipes"
+     ]
+    },
+    {
+     "id": "CLN-30",
+     "ar": "ليف سلك",
+     "en": "Steel wool pads",
+     "unit": "pack",
+     "price_egp": [
+      10,
+      45
+     ],
+     "models": [
+      "10 pieces"
+     ]
+    },
+    {
+     "id": "CLN-31",
+     "ar": "منظف سجاد",
+     "en": "Carpet cleaner",
+     "unit": "bottle",
+     "price_egp": [
+      50,
+      220
+     ],
+     "models": [
+      "750 ml"
+     ]
+    },
+    {
+     "id": "CLN-32",
+     "ar": "سطل ممسحة",
+     "en": "Mop bucket",
+     "unit": "piece",
+     "price_egp": [
+      150,
+      600
+     ],
+     "models": [
+      "20 L"
+     ]
+    }
+   ]
+  },
+  "packaging": {
+   "dev": [
+    {
+     "id": "PKG-01",
+     "ar": "صناديق كرتون",
+     "en": "Cardboard boxes",
+     "unit": "piece",
+     "price_egp": [
+      5,
+      40
+     ],
+     "models": [
+      "30x20x20 cm",
+      "50x40x30 cm"
+     ]
+    },
+    {
+     "id": "PKG-02",
+     "ar": "شريط تغليف",
+     "en": "Packing tape",
+     "unit": "roll",
+     "price_egp": [
+      15,
+      45
+     ],
+     "models": [
+      "48 mm x 100 m"
+     ]
+    },
+    {
+     "id": "PKG-03",
+     "ar": "ورق فقاعات",
+     "en": "Bubble wrap",
+     "unit": "roll",
+     "price_egp": [
+      120,
+      420
+     ],
+     "models": [
+      "1 m x 50 m"
+     ]
+    },
+    {
+     "id": "PKG-04",
+     "ar": "ورق كرافت",
+     "en": "Kraft paper",
+     "unit": "roll",
+     "price_egp": [
+      90,
+      300
+     ],
+     "models": [
+      "80 g"
+     ]
+    },
+    {
+     "id": "PKG-05",
+     "ar": "أكياس بلاستيك",
+     "en": "Plastic bags",
+     "unit": "kg",
+     "price_egp": [
+      40,
+      110
+     ],
+     "models": [
+      "Medium",
+      "Large"
+     ]
+    },
+    {
+     "id": "PKG-06",
+     "ar": "أكياس ورقية",
+     "en": "Paper bags",
+     "unit": "pack",
+     "price_egp": [
+      40,
+      200
+     ],
+     "models": [
+      "Medium",
+      "Large"
+     ]
+    },
+    {
+     "id": "PKG-07",
+     "ar": "فيلم تغليف شد",
+     "en": "Stretch film",
+     "unit": "roll",
+     "price_egp": [
+      90,
+      260
+     ],
+     "models": [
+      "500 mm"
+     ]
+    },
+    {
+     "id": "PKG-08",
+     "ar": "علب بلاستيك بغطاء",
+     "en": "Plastic containers with lids",
+     "unit": "pack",
+     "price_egp": [
+      40,
+      220
+     ],
+     "models": [
+      "500 ml",
+      "1 L"
+     ]
+    },
+    {
+     "id": "PKG-09",
+     "ar": "زجاجات بلاستيك",
+     "en": "Plastic bottles",
+     "unit": "pack",
+     "price_egp": [
+      50,
+      260
+     ],
+     "models": [
+      "250 ml",
+      "500 ml"
+     ]
+    },
+    {
+     "id": "PKG-10",
+     "ar": "أكواب ورقية",
+     "en": "Paper cups",
+     "unit": "pack",
+     "price_egp": [
+      25,
+      110
+     ],
+     "models": [
+      "8 oz",
+      "12 oz"
+     ]
+    },
+    {
+     "id": "PKG-11",
+     "ar": "أطباق ورقية",
+     "en": "Paper plates",
+     "unit": "pack",
+     "price_egp": [
+      20,
+      90
+     ],
+     "models": [
+      "18 cm"
+     ]
+    },
+    {
+     "id": "PKG-12",
+     "ar": "أكياس سحاب",
+     "en": "Zip-lock bags",
+     "unit": "pack",
+     "price_egp": [
+      15,
+      70
+     ],
+     "models": [
+      "Small",
+      "Medium"
+     ]
+    },
+    {
+     "id": "PKG-13",
+     "ar": "حشو تغليف",
+     "en": "Packing peanuts",
+     "unit": "bag",
+     "price_egp": [
+      60,
+      220
+     ],
+     "models": [
+      "Large bag"
+     ]
+    },
+    {
+     "id": "PKG-14",
+     "ar": "شريط تقوية",
+     "en": "Strapping band",
+     "unit": "roll",
+     "price_egp": [
+      150,
+      500
+     ],
+     "models": [
+      "12 mm"
+     ]
+    },
+    {
+     "id": "PKG-15",
+     "ar": "ملصقات عناوين",
+     "en": "Address labels",
+     "unit": "roll",
+     "price_egp": [
+      35,
+      140
+     ],
+     "models": [
+      "50x30 mm"
+     ]
+    },
+    {
+     "id": "PKG-16",
+     "ar": "علب هدايا",
+     "en": "Gift boxes",
+     "unit": "piece",
+     "price_egp": [
+      8,
+      60
+     ],
+     "models": [
+      "Small",
+      "Large"
+     ]
+    },
+    {
+     "id": "PKG-17",
+     "ar": "أكياس تفريغ هواء",
+     "en": "Vacuum bags",
+     "unit": "pack",
+     "price_egp": [
+      40,
+      160
+     ],
+     "models": [
+      "50x70 cm"
+     ]
+    },
+    {
+     "id": "PKG-18",
+     "ar": "ورق زبدة",
+     "en": "Baking paper",
+     "unit": "roll",
+     "price_egp": [
+      25,
+      90
+     ],
+     "models": [
+      "30 cm x 50 m"
+     ]
+    }
+   ],
+   "heldout": [
+    {
+     "id": "PKG-19",
+     "ar": "كراتين شحن",
+     "en": "Shipping cartons",
+     "unit": "piece",
+     "price_egp": [
+      12,
+      70
+     ],
+     "models": [
+      "60x40x40 cm"
+     ]
+    },
+    {
+     "id": "PKG-20",
+     "ar": "ورق حرير",
+     "en": "Tissue paper",
+     "unit": "pack",
+     "price_egp": [
+      20,
+      90
+     ],
+     "models": [
+      "50x70 cm"
+     ]
+    },
+    {
+     "id": "PKG-21",
+     "ar": "أكياس قماش",
+     "en": "Cloth bags",
+     "unit": "pack",
+     "price_egp": [
+      60,
+      300
+     ],
+     "models": [
+      "38x42 cm"
+     ]
+    },
+    {
+     "id": "PKG-22",
+     "ar": "علب معدنية",
+     "en": "Metal tins",
+     "unit": "pack",
+     "price_egp": [
+      80,
+      350
+     ],
+     "models": [
+      "250 g",
+      "500 g"
+     ]
+    },
+    {
+     "id": "PKG-23",
+     "ar": "ملصقات تحذيرية",
+     "en": "Fragile labels",
+     "unit": "roll",
+     "price_egp": [
+      30,
+      120
+     ],
+     "models": [
+      "Fragile"
+     ]
+    },
+    {
+     "id": "PKG-24",
+     "ar": "خيط تغليف",
+     "en": "Packing twine",
+     "unit": "roll",
+     "price_egp": [
+      15,
+      60
+     ],
+     "models": [
+      "100 m"
+     ]
+    },
+    {
+     "id": "PKG-25",
+     "ar": "رولات طباعة حرارية",
+     "en": "Thermal label rolls",
+     "unit": "roll",
+     "price_egp": [
+      45,
+      180
+     ],
+     "models": [
+      "100x150 mm"
+     ]
+    },
+    {
+     "id": "PKG-26",
+     "ar": "ألواح كرتون مضلع",
+     "en": "Corrugated sheets",
+     "unit": "pack",
+     "price_egp": [
+      90,
+      380
+     ],
+     "models": [
+      "80x120 cm"
+     ]
+    },
+    {
+     "id": "PKG-27",
+     "ar": "ظروف مبطنة",
+     "en": "Padded envelopes",
+     "unit": "pack",
+     "price_egp": [
+      60,
+      260
+     ],
+     "models": [
+      "A4",
+      "A5"
+     ]
+    },
+    {
+     "id": "PKG-28",
+     "ar": "صواني ألومنيوم",
+     "en": "Foil trays",
+     "unit": "pack",
+     "price_egp": [
+      40,
+      180
+     ],
+     "models": [
+      "Medium",
+      "Large"
+     ]
+    },
+    {
+     "id": "PKG-29",
+     "ar": "حماية زوايا كرتون",
+     "en": "Corner protectors",
+     "unit": "pack",
+     "price_egp": [
+      30,
+      130
+     ],
+     "models": [
+      "50 mm"
+     ]
+    },
+    {
+     "id": "PKG-30",
+     "ar": "صناديق بلاستيك",
+     "en": "Plastic crates",
+     "unit": "piece",
+     "price_egp": [
+      60,
+      280
+     ],
+     "models": [
+      "40 L",
+      "60 L"
+     ]
+    },
+    {
+     "id": "PKG-31",
+     "ar": "أغطية زجاجات",
+     "en": "Bottle caps",
+     "unit": "pack",
+     "price_egp": [
+      20,
+      120
+     ],
+     "models": [
+      "28 mm"
+     ]
+    },
+    {
+     "id": "PKG-32",
+     "ar": "شكاير خيش",
+     "en": "Jute sacks",
+     "unit": "pack",
+     "price_egp": [
+      80,
+      400
+     ],
+     "models": [
+      "50 kg"
+     ]
+    }
+   ]
+  },
+  "building": {
+   "dev": [
+    {
+     "id": "BLD-01",
+     "ar": "أسمنت",
+     "en": "Cement",
+     "unit": "bag",
+     "price_egp": [
+      180,
+      320
+     ],
+     "models": [
+      "50 kg"
+     ]
+    },
+    {
+     "id": "BLD-02",
+     "ar": "حديد تسليح",
+     "en": "Reinforcement steel",
+     "unit": "ton",
+     "price_egp": [
+      28000,
+      48000
+     ],
+     "models": [
+      "12 mm",
+      "16 mm"
+     ]
+    },
+    {
+     "id": "BLD-03",
+     "ar": "رمل بناء",
+     "en": "Building sand",
+     "unit": "m3",
+     "price_egp": [
+      150,
+      400
+     ],
+     "models": []
+    },
+    {
+     "id": "BLD-04",
+     "ar": "زلط",
+     "en": "Gravel",
+     "unit": "m3",
+     "price_egp": [
+      250,
+      600
+     ],
+     "models": []
+    },
+    {
+     "id": "BLD-05",
+     "ar": "طوب أحمر",
+     "en": "Red bricks",
+     "unit": "thousand",
+     "price_egp": [
+      1800,
+      3500
+     ],
+     "models": []
+    },
+    {
+     "id": "BLD-06",
+     "ar": "دهان بلاستيك",
+     "en": "Plastic paint",
+     "unit": "gallon",
+     "price_egp": [
+      300,
+      1100
+     ],
+     "models": [
+      "18 L"
+     ]
+    },
+    {
+     "id": "BLD-07",
+     "ar": "سيراميك أرضيات",
+     "en": "Floor ceramic",
+     "unit": "m2",
+     "price_egp": [
+      150,
+      450
+     ],
+     "models": [
+      "60x60 cm",
+      "40x40 cm"
+     ]
+    },
+    {
+     "id": "BLD-08",
+     "ar": "مواسير بلاستيك",
+     "en": "Plastic pipes",
+     "unit": "pipe",
+     "price_egp": [
+      60,
+      350
+     ],
+     "models": [
+      "110 mm",
+      "75 mm"
+     ]
+    },
+    {
+     "id": "BLD-09",
+     "ar": "أسلاك كهرباء",
+     "en": "Electrical wire",
+     "unit": "roll",
+     "price_egp": [
+      800,
+      3500
+     ],
+     "models": [
+      "2.5 mm",
+      "4 mm"
+     ]
+    },
+    {
+     "id": "BLD-10",
+     "ar": "مفاتيح وبرايز",
+     "en": "Switches and sockets",
+     "unit": "piece",
+     "price_egp": [
+      25,
+      120
+     ],
+     "models": [
+      "Single",
+      "Double"
+     ]
+    },
+    {
+     "id": "BLD-11",
+     "ar": "لمبات ليد",
+     "en": "LED bulbs",
+     "unit": "piece",
+     "price_egp": [
+      25,
+      140
+     ],
+     "models": [
+      "9 W",
+      "15 W"
+     ]
+    },
+    {
+     "id": "BLD-12",
+     "ar": "أبواب خشبية",
+     "en": "Wooden doors",
+     "unit": "piece",
+     "price_egp": [
+      1800,
+      7000
+     ],
+     "models": [
+      "80 cm",
+      "90 cm"
+     ]
+    },
+    {
+     "id": "BLD-13",
+     "ar": "ألواح جبس بورد",
+     "en": "Gypsum boards",
+     "unit": "sheet",
+     "price_egp": [
+      120,
+      260
+     ],
+     "models": [
+      "12.5 mm"
+     ]
+    },
+    {
+     "id": "BLD-14",
+     "ar": "براغي",
+     "en": "Screws",
+     "unit": "box",
+     "price_egp": [
+      40,
+      150
+     ],
+     "models": [
+      "4x40 mm",
+      "5x60 mm"
+     ]
+    },
+    {
+     "id": "BLD-15",
+     "ar": "مسامير",
+     "en": "Nails",
+     "unit": "kg",
+     "price_egp": [
+      40,
+      90
+     ],
+     "models": [
+      "5 cm",
+      "7.5 cm"
+     ]
+    },
+    {
+     "id": "BLD-16",
+     "ar": "سلم ألومنيوم",
+     "en": "Aluminium ladder",
+     "unit": "piece",
+     "price_egp": [
+      600,
+      2500
+     ],
+     "models": [
+      "2 m",
+      "3 m"
+     ]
+    },
+    {
+     "id": "BLD-17",
+     "ar": "عازل مائي",
+     "en": "Waterproofing membrane",
+     "unit": "roll",
+     "price_egp": [
+      900,
+      3000
+     ],
+     "models": [
+      "10 m2"
+     ]
+    },
+    {
+     "id": "BLD-18",
+     "ar": "قفل باب",
+     "en": "Door lock",
+     "unit": "piece",
+     "price_egp": [
+      120,
+      600
+     ],
+     "models": [
+      "Cylinder",
+      "Mortise"
+     ]
+    }
+   ],
+   "heldout": [
+    {
+     "id": "BLD-19",
+     "ar": "صنابير مياه",
+     "en": "Water taps",
+     "unit": "piece",
+     "price_egp": [
+      150,
+      900
+     ],
+     "models": [
+      "Single",
+      "Mixer"
+     ]
+    },
+    {
+     "id": "BLD-20",
+     "ar": "سيراميك حوائط",
+     "en": "Wall ceramic",
+     "unit": "m2",
+     "price_egp": [
+      120,
+      400
+     ],
+     "models": [
+      "30x60 cm"
+     ]
+    },
+    {
+     "id": "BLD-21",
+     "ar": "شبك حديد",
+     "en": "Steel wire mesh",
+     "unit": "sheet",
+     "price_egp": [
+      250,
+      900
+     ],
+     "models": [
+      "2x1 m"
+     ]
+    },
+    {
+     "id": "BLD-22",
+     "ar": "دهان زيتي",
+     "en": "Oil paint",
+     "unit": "gallon",
+     "price_egp": [
+      350,
+      1200
+     ],
+     "models": [
+      "3.5 L"
+     ]
+    },
+    {
+     "id": "BLD-23",
+     "ar": "مفصلات أبواب",
+     "en": "Door hinges",
+     "unit": "pack",
+     "price_egp": [
+      30,
+      160
+     ],
+     "models": [
+      "4 inch"
+     ]
+    },
+    {
+     "id": "BLD-24",
+     "ar": "ألواح خشب MDF",
+     "en": "MDF boards",
+     "unit": "sheet",
+     "price_egp": [
+      350,
+      1100
+     ],
+     "models": [
+      "18 mm"
+     ]
+    },
+    {
+     "id": "BLD-25",
+     "ar": "رولات عزل حراري",
+     "en": "Thermal insulation roll",
+     "unit": "roll",
+     "price_egp": [
+      400,
+      1800
+     ],
+     "models": [
+      "10 m2"
+     ]
+    },
+    {
+     "id": "BLD-26",
+     "ar": "معجون حوائط",
+     "en": "Wall putty",
+     "unit": "bag",
+     "price_egp": [
+      150,
+      380
+     ],
+     "models": [
+      "25 kg"
+     ]
+    },
+    {
+     "id": "BLD-27",
+     "ar": "مواسير كهرباء",
+     "en": "Electrical conduit",
+     "unit": "pipe",
+     "price_egp": [
+      18,
+      90
+     ],
+     "models": [
+      "20 mm",
+      "25 mm"
+     ]
+    },
+    {
+     "id": "BLD-28",
+     "ar": "رولات دهان",
+     "en": "Paint rollers",
+     "unit": "pack",
+     "price_egp": [
+      30,
+      160
+     ],
+     "models": [
+      "9 inch"
+     ]
+    },
+    {
+     "id": "BLD-29",
+     "ar": "سيليكون عازل",
+     "en": "Silicone sealant",
+     "unit": "piece",
+     "price_egp": [
+      40,
+      160
+     ],
+     "models": [
+      "Clear",
+      "White"
+     ]
+    },
+    {
+     "id": "BLD-30",
+     "ar": "إضاءة سقف",
+     "en": "Ceiling lights",
+     "unit": "piece",
+     "price_egp": [
+      120,
+      900
+     ],
+     "models": [
+      "Round",
+      "Square"
+     ]
+    },
+    {
+     "id": "BLD-31",
+     "ar": "ألواح خشب أبلكاش",
+     "en": "Plywood sheets",
+     "unit": "sheet",
+     "price_egp": [
+      400,
+      1600
+     ],
+     "models": [
+      "12 mm",
+      "18 mm"
+     ]
+    },
+    {
+     "id": "BLD-32",
+     "ar": "بلاط رخام",
+     "en": "Marble tiles",
+     "unit": "m2",
+     "price_egp": [
+      600,
+      2500
+     ],
+     "models": [
+      "60x60 cm"
+     ]
+    }
+   ]
+  },
+  "spare_parts": {
+   "dev": [
+    {
+     "id": "SPR-01",
+     "ar": "فلتر زيت",
+     "en": "Oil filter",
+     "unit": "piece",
+     "price_egp": [
+      60,
+      300
+     ],
+     "models": [
+      "Type A",
+      "Type B"
+     ]
+    },
+    {
+     "id": "SPR-02",
+     "ar": "فلتر هواء",
+     "en": "Air filter",
+     "unit": "piece",
+     "price_egp": [
+      80,
+      400
+     ],
+     "models": [
+      "Type A",
+      "Type B"
+     ]
+    },
+    {
+     "id": "SPR-03",
+     "ar": "تيل فرامل",
+     "en": "Brake pads",
+     "unit": "set",
+     "price_egp": [
+      250,
+      1100
+     ],
+     "models": [
+      "Front",
+      "Rear"
+     ]
+    },
+    {
+     "id": "SPR-04",
+     "ar": "زيت محرك",
+     "en": "Engine oil",
+     "unit": "bottle",
+     "price_egp": [
+      250,
+      900
+     ],
+     "models": [
+      "5W-30 4 L",
+      "10W-40 4 L"
+     ]
+    },
+    {
+     "id": "SPR-05",
+     "ar": "شمعات إشعال",
+     "en": "Spark plugs",
+     "unit": "set",
+     "price_egp": [
+      150,
+      700
+     ],
+     "models": [
+      "4 pcs"
+     ]
+    },
+    {
+     "id": "SPR-06",
+     "ar": "بطارية سيارة",
+     "en": "Car battery",
+     "unit": "piece",
+     "price_egp": [
+      1800,
+      4500
+     ],
+     "models": [
+      "60 Ah",
+      "70 Ah"
+     ]
+    },
+    {
+     "id": "SPR-07",
+     "ar": "سير مروحة",
+     "en": "Fan belt",
+     "unit": "piece",
+     "price_egp": [
+      90,
+      450
+     ],
+     "models": [
+      "6PK"
+     ]
+    },
+    {
+     "id": "SPR-08",
+     "ar": "إطار سيارة",
+     "en": "Car tyre",
+     "unit": "piece",
+     "price_egp": [
+      1800,
+      6500
+     ],
+     "models": [
+      "195/65 R15",
+      "205/55 R16"
+     ]
+    },
+    {
+     "id": "SPR-09",
+     "ar": "مساحات زجاج",
+     "en": "Wiper blades",
+     "unit": "pair",
+     "price_egp": [
+      120,
+      550
+     ],
+     "models": [
+      "22 inch",
+      "24 inch"
+     ]
+    },
+    {
+     "id": "SPR-10",
+     "ar": "لمبة أمامية",
+     "en": "Headlight bulb",
+     "unit": "piece",
+     "price_egp": [
+      60,
+      350
+     ],
+     "models": [
+      "H4",
+      "H7"
+     ]
+    },
+    {
+     "id": "SPR-11",
+     "ar": "طلمبة مياه",
+     "en": "Water pump",
+     "unit": "piece",
+     "price_egp": [
+      450,
+      2200
+     ],
+     "models": [
+      "Type C"
+     ]
+    },
+    {
+     "id": "SPR-12",
+     "ar": "رولمان بلي",
+     "en": "Bearing",
+     "unit": "piece",
+     "price_egp": [
+      40,
+      600
+     ],
+     "models": [
+      "6204",
+      "6305"
+     ]
+    },
+    {
+     "id": "SPR-13",
+     "ar": "سير ناقل",
+     "en": "Conveyor belt",
+     "unit": "meter",
+     "price_egp": [
+      300,
+      1400
+     ],
+     "models": [
+      "500 mm",
+      "800 mm"
+     ]
+    },
+    {
+     "id": "SPR-14",
+     "ar": "صمام هيدروليك",
+     "en": "Hydraulic valve",
+     "unit": "piece",
+     "price_egp": [
+      1200,
+      6500
+     ],
+     "models": [
+      "Type D"
+     ]
+    },
+    {
+     "id": "SPR-15",
+     "ar": "خرطوم هيدروليك",
+     "en": "Hydraulic hose",
+     "unit": "meter",
+     "price_egp": [
+      150,
+      700
+     ],
+     "models": [
+      "1/2 inch",
+      "3/4 inch"
+     ]
+    },
+    {
+     "id": "SPR-16",
+     "ar": "ترس",
+     "en": "Gear",
+     "unit": "piece",
+     "price_egp": [
+      250,
+      2500
+     ],
+     "models": [
+      "20 teeth",
+      "32 teeth"
+     ]
+    },
+    {
+     "id": "SPR-17",
+     "ar": "موتور كهربائي",
+     "en": "Electric motor",
+     "unit": "piece",
+     "price_egp": [
+      2500,
+      14000
+     ],
+     "models": [
+      "1.5 kW",
+      "3 kW"
+     ]
+    },
+    {
+     "id": "SPR-18",
+     "ar": "مرشح وقود",
+     "en": "Fuel filter",
+     "unit": "piece",
+     "price_egp": [
+      70,
+      350
+     ],
+     "models": [
+      "Type A",
+      "Type B"
+     ]
+    }
+   ],
+   "heldout": [
+    {
+     "id": "SPR-19",
+     "ar": "رادياتير",
+     "en": "Radiator",
+     "unit": "piece",
+     "price_egp": [
+      1800,
+      6500
+     ],
+     "models": [
+      "Type E"
+     ]
+    },
+    {
+     "id": "SPR-20",
+     "ar": "طلمبة بنزين",
+     "en": "Fuel pump",
+     "unit": "piece",
+     "price_egp": [
+      700,
+      3200
+     ],
+     "models": [
+      "Type F"
+     ]
+    },
+    {
+     "id": "SPR-21",
+     "ar": "مساعد",
+     "en": "Shock absorber",
+     "unit": "piece",
+     "price_egp": [
+      500,
+      2200
+     ],
+     "models": [
+      "Front",
+      "Rear"
+     ]
+    },
+    {
+     "id": "SPR-22",
+     "ar": "طقم دبرياج",
+     "en": "Clutch kit",
+     "unit": "set",
+     "price_egp": [
+      1800,
+      6000
+     ],
+     "models": [
+      "Type G"
+     ]
+    },
+    {
+     "id": "SPR-23",
+     "ar": "حساس أكسجين",
+     "en": "Oxygen sensor",
+     "unit": "piece",
+     "price_egp": [
+      600,
+      2600
+     ],
+     "models": [
+      "Upstream",
+      "Downstream"
+     ]
+    },
+    {
+     "id": "SPR-24",
+     "ar": "جنزير كاتينة",
+     "en": "Timing chain",
+     "unit": "piece",
+     "price_egp": [
+      900,
+      3500
+     ],
+     "models": [
+      "Type H"
+     ]
+    },
+    {
+     "id": "SPR-25",
+     "ar": "طقم جوانات",
+     "en": "Gasket set",
+     "unit": "set",
+     "price_egp": [
+      400,
+      2200
+     ],
+     "models": [
+      "Type J"
+     ]
+    },
+    {
+     "id": "SPR-26",
+     "ar": "دينامو شحن",
+     "en": "Alternator",
+     "unit": "piece",
+     "price_egp": [
+      1500,
+      7000
+     ],
+     "models": [
+      "Type K"
+     ]
+    },
+    {
+     "id": "SPR-27",
+     "ar": "مارش",
+     "en": "Starter motor",
+     "unit": "piece",
+     "price_egp": [
+      1200,
+      5500
+     ],
+     "models": [
+      "Type L"
+     ]
+    },
+    {
+     "id": "SPR-28",
+     "ar": "أقراص فرامل",
+     "en": "Brake discs",
+     "unit": "pair",
+     "price_egp": [
+      700,
+      3200
+     ],
+     "models": [
+      "Front",
+      "Rear"
+     ]
+    },
+    {
+     "id": "SPR-29",
+     "ar": "رومان بلي عجلة",
+     "en": "Wheel bearing",
+     "unit": "piece",
+     "price_egp": [
+      150,
+      900
+     ],
+     "models": [
+      "Type M"
+     ]
+    },
+    {
+     "id": "SPR-30",
+     "ar": "ترموستات",
+     "en": "Thermostat",
+     "unit": "piece",
+     "price_egp": [
+      80,
+      450
+     ],
+     "models": [
+      "Type N"
+     ]
+    },
+    {
+     "id": "SPR-31",
+     "ar": "كويل",
+     "en": "Ignition coil",
+     "unit": "piece",
+     "price_egp": [
+      250,
+      1400
+     ],
+     "models": [
+      "Type P"
+     ]
+    },
+    {
+     "id": "SPR-32",
+     "ar": "سير مكيف",
+     "en": "Drive belt",
+     "unit": "piece",
+     "price_egp": [
+      100,
+      600
+     ],
+     "models": [
+      "Type Q"
+     ]
+    }
+   ]
+  },
+  "services": {
+   "dev": [
+    {
+     "id": "SRV-01",
+     "ar": "خدمة صيانة دورية",
+     "en": "Periodic maintenance service",
+     "unit": "visit",
+     "price_egp": [
+      400,
+      2500
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-02",
+     "ar": "صيانة أجهزة تكييف",
+     "en": "Air-conditioning maintenance",
+     "unit": "visit",
+     "price_egp": [
+      250,
+      1200
+     ],
+     "models": [
+      "Split unit",
+      "Central unit"
+     ]
+    },
+    {
+     "id": "SRV-03",
+     "ar": "خدمة نظافة مكاتب",
+     "en": "Office cleaning service",
+     "unit": "month",
+     "price_egp": [
+      3000,
+      12000
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-04",
+     "ar": "خدمة نقل",
+     "en": "Transport service",
+     "unit": "trip",
+     "price_egp": [
+      500,
+      4000
+     ],
+     "models": [
+      "Van",
+      "Truck"
+     ]
+    },
+    {
+     "id": "SRV-05",
+     "ar": "تركيب كاميرات مراقبة",
+     "en": "CCTV installation",
+     "unit": "service",
+     "price_egp": [
+      1500,
+      9000
+     ],
+     "models": [
+      "4 cameras",
+      "8 cameras"
+     ]
+    },
+    {
+     "id": "SRV-06",
+     "ar": "دعم فني",
+     "en": "Technical support",
+     "unit": "hour",
+     "price_egp": [
+      150,
+      600
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-07",
+     "ar": "خدمات استشارية",
+     "en": "Consulting service",
+     "unit": "hour",
+     "price_egp": [
+      300,
+      1500
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-08",
+     "ar": "تدريب موظفين",
+     "en": "Staff training",
+     "unit": "day",
+     "price_egp": [
+      2000,
+      9000
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-09",
+     "ar": "خدمة طباعة",
+     "en": "Printing service",
+     "unit": "service",
+     "price_egp": [
+      100,
+      2500
+     ],
+     "models": [
+      "Banner",
+      "Brochure"
+     ]
+    },
+    {
+     "id": "SRV-10",
+     "ar": "خدمة تعبئة وتغليف",
+     "en": "Packing service",
+     "unit": "service",
+     "price_egp": [
+      300,
+      3000
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-11",
+     "ar": "خدمة أمن وحراسة",
+     "en": "Security service",
+     "unit": "month",
+     "price_egp": [
+      8000,
+      30000
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-12",
+     "ar": "تصميم هوية بصرية",
+     "en": "Brand identity design",
+     "unit": "service",
+     "price_egp": [
+      1000,
+      6000
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-13",
+     "ar": "ترجمة مستندات",
+     "en": "Document translation",
+     "unit": "page",
+     "price_egp": [
+      80,
+      250
+     ],
+     "models": [
+      "Arabic-English"
+     ]
+    },
+    {
+     "id": "SRV-14",
+     "ar": "تسجيل نطاق إلكتروني",
+     "en": "Domain registration",
+     "unit": "year",
+     "price_egp": [
+      400,
+      1200
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-15",
+     "ar": "استضافة مواقع",
+     "en": "Web hosting",
+     "unit": "year",
+     "price_egp": [
+      900,
+      6000
+     ],
+     "models": [
+      "Basic",
+      "Business"
+     ]
+    },
+    {
+     "id": "SRV-16",
+     "ar": "صيانة مصاعد",
+     "en": "Elevator maintenance",
+     "unit": "visit",
+     "price_egp": [
+      600,
+      2500
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-17",
+     "ar": "مكافحة حشرات",
+     "en": "Pest control",
+     "unit": "visit",
+     "price_egp": [
+      600,
+      3000
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-18",
+     "ar": "خدمة تركيب شبكات",
+     "en": "Network installation",
+     "unit": "service",
+     "price_egp": [
+      1200,
+      8000
+     ],
+     "models": [
+      "Small office",
+      "Medium office"
+     ]
+    }
+   ],
+   "heldout": [
+    {
+     "id": "SRV-19",
+     "ar": "خدمة إصلاح معدات",
+     "en": "Equipment repair",
+     "unit": "service",
+     "price_egp": [
+      400,
+      4500
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-20",
+     "ar": "فحص دوري",
+     "en": "Periodic inspection",
+     "unit": "visit",
+     "price_egp": [
+      350,
+      2500
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-21",
+     "ar": "خدمة شحن",
+     "en": "Freight service",
+     "unit": "trip",
+     "price_egp": [
+      800,
+      9000
+     ],
+     "models": [
+      "Local",
+      "Export"
+     ]
+    },
+    {
+     "id": "SRV-22",
+     "ar": "مسح ضوئي للمستندات",
+     "en": "Document scanning",
+     "unit": "page",
+     "price_egp": [
+      1,
+      8
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-23",
+     "ar": "صيانة شبكات",
+     "en": "Network maintenance",
+     "unit": "visit",
+     "price_egp": [
+      600,
+      3500
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-24",
+     "ar": "تنسيق حدائق",
+     "en": "Landscaping service",
+     "unit": "service",
+     "price_egp": [
+      1500,
+      12000
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-25",
+     "ar": "خدمة تصوير فوتوغرافي",
+     "en": "Photography service",
+     "unit": "day",
+     "price_egp": [
+      1500,
+      7000
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-26",
+     "ar": "تجديد رخص برامج",
+     "en": "Software licence renewal",
+     "unit": "year",
+     "price_egp": [
+      1500,
+      15000
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-27",
+     "ar": "صيانة سيارات",
+     "en": "Vehicle maintenance",
+     "unit": "visit",
+     "price_egp": [
+      300,
+      3500
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-28",
+     "ar": "فحص أنظمة الإطفاء",
+     "en": "Fire safety inspection",
+     "unit": "visit",
+     "price_egp": [
+      500,
+      3000
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-29",
+     "ar": "خدمة نسخ احتياطي للبيانات",
+     "en": "Data backup service",
+     "unit": "month",
+     "price_egp": [
+      400,
+      4000
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-30",
+     "ar": "خدمة توصيل سريع",
+     "en": "Courier service",
+     "unit": "trip",
+     "price_egp": [
+      60,
+      800
+     ],
+     "models": [
+      "Local"
+     ]
+    },
+    {
+     "id": "SRV-31",
+     "ar": "ترجمة فورية",
+     "en": "Interpreting service",
+     "unit": "hour",
+     "price_egp": [
+      400,
+      1800
+     ],
+     "models": []
+    },
+    {
+     "id": "SRV-32",
+     "ar": "تنظيف خزانات المياه",
+     "en": "Water tank cleaning",
+     "unit": "visit",
+     "price_egp": [
+      800,
+      4000
+     ],
+     "models": []
+    }
+   ]
+  }
+ }
+}

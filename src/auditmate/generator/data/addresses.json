@@ -1,0 +1,574 @@
+{
+ "version": "1",
+ "note": "Real Egyptian geography (governorates and districts) combined with generic street names and random building numbers. Addresses are synthetic and do not identify real premises. Streets and districts are disjoint between the development and held-out pools; governorates are shared.",
+ "districts": {
+  "dev": [
+   {
+    "ar": "مدينة نصر",
+    "en": "Nasr City",
+    "governorate_ar": "القاهرة",
+    "governorate_en": "Cairo"
+   },
+   {
+    "ar": "مصر الجديدة",
+    "en": "Heliopolis",
+    "governorate_ar": "القاهرة",
+    "governorate_en": "Cairo"
+   },
+   {
+    "ar": "المعادي",
+    "en": "Maadi",
+    "governorate_ar": "القاهرة",
+    "governorate_en": "Cairo"
+   },
+   {
+    "ar": "شبرا",
+    "en": "Shubra",
+    "governorate_ar": "القاهرة",
+    "governorate_en": "Cairo"
+   },
+   {
+    "ar": "الدقي",
+    "en": "Dokki",
+    "governorate_ar": "الجيزة",
+    "governorate_en": "Giza"
+   },
+   {
+    "ar": "المهندسين",
+    "en": "Mohandessin",
+    "governorate_ar": "الجيزة",
+    "governorate_en": "Giza"
+   },
+   {
+    "ar": "الهرم",
+    "en": "Haram",
+    "governorate_ar": "الجيزة",
+    "governorate_en": "Giza"
+   },
+   {
+    "ar": "فيصل",
+    "en": "Faisal",
+    "governorate_ar": "الجيزة",
+    "governorate_en": "Giza"
+   },
+   {
+    "ar": "6 أكتوبر",
+    "en": "6th of October City",
+    "governorate_ar": "الجيزة",
+    "governorate_en": "Giza"
+   },
+   {
+    "ar": "سموحة",
+    "en": "Smouha",
+    "governorate_ar": "الإسكندرية",
+    "governorate_en": "Alexandria"
+   },
+   {
+    "ar": "ميامي",
+    "en": "Miami",
+    "governorate_ar": "الإسكندرية",
+    "governorate_en": "Alexandria"
+   },
+   {
+    "ar": "سيدي جابر",
+    "en": "Sidi Gaber",
+    "governorate_ar": "الإسكندرية",
+    "governorate_en": "Alexandria"
+   },
+   {
+    "ar": "العجمي",
+    "en": "Agami",
+    "governorate_ar": "الإسكندرية",
+    "governorate_en": "Alexandria"
+   },
+   {
+    "ar": "المنصورة",
+    "en": "Mansoura",
+    "governorate_ar": "الدقهلية",
+    "governorate_en": "Dakahlia"
+   },
+   {
+    "ar": "ميت غمر",
+    "en": "Mit Ghamr",
+    "governorate_ar": "الدقهلية",
+    "governorate_en": "Dakahlia"
+   },
+   {
+    "ar": "طلخا",
+    "en": "Talkha",
+    "governorate_ar": "الدقهلية",
+    "governorate_en": "Dakahlia"
+   },
+   {
+    "ar": "الزقازيق",
+    "en": "Zagazig",
+    "governorate_ar": "الشرقية",
+    "governorate_en": "Sharqia"
+   },
+   {
+    "ar": "العاشر من رمضان",
+    "en": "10th of Ramadan City",
+    "governorate_ar": "الشرقية",
+    "governorate_en": "Sharqia"
+   },
+   {
+    "ar": "بنها",
+    "en": "Banha",
+    "governorate_ar": "القليوبية",
+    "governorate_en": "Qalyubia"
+   },
+   {
+    "ar": "شبرا الخيمة",
+    "en": "Shubra El Kheima",
+    "governorate_ar": "القليوبية",
+    "governorate_en": "Qalyubia"
+   },
+   {
+    "ar": "الخانكة",
+    "en": "Khanka",
+    "governorate_ar": "القليوبية",
+    "governorate_en": "Qalyubia"
+   },
+   {
+    "ar": "طنطا",
+    "en": "Tanta",
+    "governorate_ar": "الغربية",
+    "governorate_en": "Gharbia"
+   },
+   {
+    "ar": "المحلة الكبرى",
+    "en": "El Mahalla El Kubra",
+    "governorate_ar": "الغربية",
+    "governorate_en": "Gharbia"
+   },
+   {
+    "ar": "شبين الكوم",
+    "en": "Shebin El Kom",
+    "governorate_ar": "المنوفية",
+    "governorate_en": "Monufia"
+   },
+   {
+    "ar": "مدينة السادات",
+    "en": "Sadat City",
+    "governorate_ar": "المنوفية",
+    "governorate_en": "Monufia"
+   },
+   {
+    "ar": "دمنهور",
+    "en": "Damanhur",
+    "governorate_ar": "البحيرة",
+    "governorate_en": "Beheira"
+   },
+   {
+    "ar": "دسوق",
+    "en": "Desouk",
+    "governorate_ar": "كفر الشيخ",
+    "governorate_en": "Kafr El Sheikh"
+   },
+   {
+    "ar": "التل الكبير",
+    "en": "Tell El Kebir",
+    "governorate_ar": "الإسماعيلية",
+    "governorate_en": "Ismailia"
+   },
+   {
+    "ar": "فايد",
+    "en": "Fayed",
+    "governorate_ar": "الإسماعيلية",
+    "governorate_en": "Ismailia"
+   },
+   {
+    "ar": "حي الشرق",
+    "en": "El Sharq District",
+    "governorate_ar": "بورسعيد",
+    "governorate_en": "Port Said"
+   },
+   {
+    "ar": "حي الضواحي",
+    "en": "El Dawahy District",
+    "governorate_ar": "بورسعيد",
+    "governorate_en": "Port Said"
+   },
+   {
+    "ar": "حي الأربعين",
+    "en": "El Arbaeen District",
+    "governorate_ar": "السويس",
+    "governorate_en": "Suez"
+   },
+   {
+    "ar": "ملوي",
+    "en": "Mallawi",
+    "governorate_ar": "المنيا",
+    "governorate_en": "Minya"
+   },
+   {
+    "ar": "سمالوط",
+    "en": "Samalut",
+    "governorate_ar": "المنيا",
+    "governorate_en": "Minya"
+   },
+   {
+    "ar": "أبنوب",
+    "en": "Abnub",
+    "governorate_ar": "أسيوط",
+    "governorate_en": "Asyut"
+   },
+   {
+    "ar": "ديروط",
+    "en": "Dairut",
+    "governorate_ar": "أسيوط",
+    "governorate_en": "Asyut"
+   },
+   {
+    "ar": "جرجا",
+    "en": "Girga",
+    "governorate_ar": "سوهاج",
+    "governorate_en": "Sohag"
+   },
+   {
+    "ar": "طهطا",
+    "en": "Tahta",
+    "governorate_ar": "سوهاج",
+    "governorate_en": "Sohag"
+   },
+   {
+    "ar": "كوم أمبو",
+    "en": "Kom Ombo",
+    "governorate_ar": "أسوان",
+    "governorate_en": "Aswan"
+   },
+   {
+    "ar": "أرمنت",
+    "en": "Armant",
+    "governorate_ar": "الأقصر",
+    "governorate_en": "Luxor"
+   },
+   {
+    "ar": "إسنا",
+    "en": "Esna",
+    "governorate_ar": "الأقصر",
+    "governorate_en": "Luxor"
+   }
+  ],
+  "heldout": [
+   {
+    "ar": "التجمع الخامس",
+    "en": "Fifth Settlement",
+    "governorate_ar": "القاهرة",
+    "governorate_en": "Cairo"
+   },
+   {
+    "ar": "وسط البلد",
+    "en": "Downtown",
+    "governorate_ar": "القاهرة",
+    "governorate_en": "Cairo"
+   },
+   {
+    "ar": "الشيخ زايد",
+    "en": "Sheikh Zayed",
+    "governorate_ar": "الجيزة",
+    "governorate_en": "Giza"
+   },
+   {
+    "ar": "محرم بك",
+    "en": "Moharam Bek",
+    "governorate_ar": "الإسكندرية",
+    "governorate_en": "Alexandria"
+   },
+   {
+    "ar": "بلبيس",
+    "en": "Bilbeis",
+    "governorate_ar": "الشرقية",
+    "governorate_en": "Sharqia"
+   },
+   {
+    "ar": "كفر الزيات",
+    "en": "Kafr El Zayat",
+    "governorate_ar": "الغربية",
+    "governorate_en": "Gharbia"
+   },
+   {
+    "ar": "كفر الدوار",
+    "en": "Kafr El Dawar",
+    "governorate_ar": "البحيرة",
+    "governorate_en": "Beheira"
+   },
+   {
+    "ar": "إدفو",
+    "en": "Edfu",
+    "governorate_ar": "أسوان",
+    "governorate_en": "Aswan"
+   },
+   {
+    "ar": "الزمالك",
+    "en": "Zamalek",
+    "governorate_ar": "القاهرة",
+    "governorate_en": "Cairo"
+   },
+   {
+    "ar": "جاردن سيتي",
+    "en": "Garden City",
+    "governorate_ar": "القاهرة",
+    "governorate_en": "Cairo"
+   },
+   {
+    "ar": "المقطم",
+    "en": "Mokattam",
+    "governorate_ar": "القاهرة",
+    "governorate_en": "Cairo"
+   },
+   {
+    "ar": "حلوان",
+    "en": "Helwan",
+    "governorate_ar": "القاهرة",
+    "governorate_en": "Cairo"
+   },
+   {
+    "ar": "العجوزة",
+    "en": "Agouza",
+    "governorate_ar": "الجيزة",
+    "governorate_en": "Giza"
+   },
+   {
+    "ar": "إمبابة",
+    "en": "Imbaba",
+    "governorate_ar": "الجيزة",
+    "governorate_en": "Giza"
+   },
+   {
+    "ar": "سيدي بشر",
+    "en": "Sidi Bishr",
+    "governorate_ar": "الإسكندرية",
+    "governorate_en": "Alexandria"
+   },
+   {
+    "ar": "المنتزه",
+    "en": "Montaza",
+    "governorate_ar": "الإسكندرية",
+    "governorate_en": "Alexandria"
+   },
+   {
+    "ar": "بلقاس",
+    "en": "Belqas",
+    "governorate_ar": "الدقهلية",
+    "governorate_en": "Dakahlia"
+   },
+   {
+    "ar": "فاقوس",
+    "en": "Faqous",
+    "governorate_ar": "الشرقية",
+    "governorate_en": "Sharqia"
+   },
+   {
+    "ar": "العبور",
+    "en": "Obour City",
+    "governorate_ar": "القليوبية",
+    "governorate_en": "Qalyubia"
+   },
+   {
+    "ar": "زفتى",
+    "en": "Zefta",
+    "governorate_ar": "الغربية",
+    "governorate_en": "Gharbia"
+   }
+  ]
+ },
+ "streets": {
+  "dev": [
+   {
+    "ar": "التحرير",
+    "en": "El Tahrir"
+   },
+   {
+    "ar": "الجمهورية",
+    "en": "El Gomhoreya"
+   },
+   {
+    "ar": "النصر",
+    "en": "El Nasr"
+   },
+   {
+    "ar": "الثورة",
+    "en": "El Thawra"
+   },
+   {
+    "ar": "26 يوليو",
+    "en": "26th of July"
+   },
+   {
+    "ar": "الهرم",
+    "en": "El Haram"
+   },
+   {
+    "ar": "فيصل",
+    "en": "Faisal"
+   },
+   {
+    "ar": "الجيش",
+    "en": "El Geish"
+   },
+   {
+    "ar": "البحر",
+    "en": "El Bahr"
+   },
+   {
+    "ar": "الجلاء",
+    "en": "El Galaa"
+   },
+   {
+    "ar": "السلام",
+    "en": "El Salam"
+   },
+   {
+    "ar": "الجامعة",
+    "en": "El Gamaa"
+   },
+   {
+    "ar": "المحطة",
+    "en": "El Mahatta"
+   },
+   {
+    "ar": "الشهداء",
+    "en": "El Shohada"
+   },
+   {
+    "ar": "الحرية",
+    "en": "El Horreya"
+   },
+   {
+    "ar": "بورسعيد",
+    "en": "Port Said"
+   },
+   {
+    "ar": "الأزهر",
+    "en": "El Azhar"
+   },
+   {
+    "ar": "رمسيس",
+    "en": "Ramses"
+   },
+   {
+    "ar": "صلاح سالم",
+    "en": "Salah Salem"
+   },
+   {
+    "ar": "عباس العقاد",
+    "en": "Abbas El Akkad"
+   },
+   {
+    "ar": "مصطفى النحاس",
+    "en": "Mostafa El Nahhas"
+   },
+   {
+    "ar": "الطيران",
+    "en": "El Tayaran"
+   },
+   {
+    "ar": "النيل",
+    "en": "El Nile"
+   },
+   {
+    "ar": "المدارس",
+    "en": "El Madares"
+   },
+   {
+    "ar": "الجمعية",
+    "en": "El Gameya"
+   },
+   {
+    "ar": "الشركات",
+    "en": "El Sharikat"
+   },
+   {
+    "ar": "المصانع",
+    "en": "El Masanee"
+   },
+   {
+    "ar": "الصناعة",
+    "en": "El Sena'a"
+   }
+  ],
+  "heldout": [
+   {
+    "ar": "السودان",
+    "en": "El Sudan"
+   },
+   {
+    "ar": "جامعة الدول العربية",
+    "en": "Gameat El Dowal El Arabeya"
+   },
+   {
+    "ar": "الميرغني",
+    "en": "El Mirghani"
+   },
+   {
+    "ar": "النزهة",
+    "en": "El Nozha"
+   },
+   {
+    "ar": "الأورمان",
+    "en": "El Orman"
+   },
+   {
+    "ar": "9",
+    "en": "Street 9"
+   },
+   {
+    "ar": "التسعين الشمالي",
+    "en": "North 90th"
+   },
+   {
+    "ar": "المشير أحمد إسماعيل",
+    "en": "El Mosheer Ahmed Ismail"
+   },
+   {
+    "ar": "سيزوستريس",
+    "en": "Sesostris"
+   },
+   {
+    "ar": "الفتح",
+    "en": "El Fath"
+   },
+   {
+    "ar": "طلعت حرب",
+    "en": "Talaat Harb"
+   },
+   {
+    "ar": "القصر العيني",
+    "en": "Qasr El Aini"
+   },
+   {
+    "ar": "شامبليون",
+    "en": "Champollion"
+   },
+   {
+    "ar": "عبد الخالق ثروت",
+    "en": "Abdel Khalek Tharwat"
+   },
+   {
+    "ar": "محمود بسيوني",
+    "en": "Mahmoud Bassiouny"
+   },
+   {
+    "ar": "محمد فريد",
+    "en": "Mohamed Farid"
+   },
+   {
+    "ar": "سعد زغلول",
+    "en": "Saad Zaghloul"
+   },
+   {
+    "ar": "عرابي",
+    "en": "Orabi"
+   },
+   {
+    "ar": "المعز",
+    "en": "El Moez"
+   },
+   {
+    "ar": "ليبيا",
+    "en": "Libya"
+   }
+  ]
+ }
+}

@@ -1,0 +1,89 @@
+[PASS] Amiri\Amiri-Bold.ttf
+    family: Amiri / Bold   version: Version 1.002   variable: False
+    copyright field: Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
+    licence field  : 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a '
+    licence URL    : 'https://openfontlicense.org'
+    font says OFL  : True
+    licence files found (font folder and parents): ['Amiri\\OFL.txt']   contains OFL 1.1 text: True
+    glyph coverage : complete for Arabic letters, digits, separators and Latin
+    shaping features declared: ['ccmp', 'fina', 'init', 'liga', 'locl', 'mark', 'medi', 'rlig']
+    sha256: 0cf3c9c5b967adb281a46f17293fe03b1fc05e0538ab4db4a4c2252f45098692
+
+[PASS] Amiri\Amiri-Regular.ttf
+    family: Amiri / Regular   version: Version 1.002   variable: False
+    copyright field: Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
+    licence field  : 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a '
+    licence URL    : 'https://openfontlicense.org'
+    font says OFL  : True
+    licence files found (font folder and parents): ['Amiri\\OFL.txt']   contains OFL 1.1 text: True
+    glyph coverage : complete for Arabic letters, digits, separators and Latin
+    shaping features declared: ['ccmp', 'fina', 'init', 'liga', 'locl', 'mark', 'medi', 'rlig']
+    sha256: d26cd95609ed51b6419e3c7d4a066cb9fac7b73117868622f5b7f03998c68568
+
+[PASS] Cairo\Cairo-Bold.ttf
+    family: Cairo / Bold   version: Version 3.130;gftools[0.9.24]   variable: False
+    copyright field: Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)
+    licence field  : 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a '
+    licence URL    : 'http://scripts.sil.org/OFL'
+    font says OFL  : True
+    licence files found (font folder and parents): ['Cairo\\OFL.txt']   contains OFL 1.1 text: True
+    glyph coverage : complete for Arabic letters, digits, separators and Latin
+    shaping features declared: ['ccmp', 'fina', 'init', 'locl', 'medi', 'rlig']
+    sha256: a0e58d71b85b15902ea87914d8e31a6d22da48ac2db70213dcfd1a7dad3f198a
+
+[PASS] Cairo\Cairo-Regular.ttf
+    family: Cairo / Regular   version: Version 3.130;gftools[0.9.24]   variable: False
+    copyright field: Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)
+    licence field  : 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a '
+    licence URL    : 'http://scripts.sil.org/OFL'
+    font says OFL  : True
+    licence files found (font folder and parents): ['Cairo\\OFL.txt']   contains OFL 1.1 text: True
+    glyph coverage : complete for Arabic letters, digits, separators and Latin
+    shaping features declared: ['ccmp', 'fina', 'init', 'locl', 'medi', 'rlig']
+    sha256: 44786a38e27c58262cbd65341beda4fa4f6c7085ec42e830b35ba1ae37807030
+
+[PASS] NotoNaskhArabic\NotoNaskhArabic-Bold.ttf
+    family: Noto Naskh Arabic / Bold   version: Version 2.021   variable: False
+    copyright field: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+    licence field  : 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a '
+    licence URL    : 'https://openfontlicense.org'
+    font says OFL  : True
+    licence files found (font folder and parents): ['NotoNaskhArabic\\OFL.txt']   contains OFL 1.1 text: True
+    glyph coverage : complete for Arabic letters, digits, separators and Latin
+    shaping features declared: ['ccmp', 'fina', 'init', 'liga', 'locl', 'medi', 'rlig']
+    sha256: 35418f91100645a36e4d72d75866b61c5da14dc5ebbade64db434d2c9e76234c
+
+[PASS] NotoNaskhArabic\NotoNaskhArabic-Regular.ttf
+    family: Noto Naskh Arabic / Regular   version: Version 2.021   variable: False
+    copyright field: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+    licence field  : 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a '
+    licence URL    : 'https://openfontlicense.org'
+    font says OFL  : True
+    licence files found (font folder and parents): ['NotoNaskhArabic\\OFL.txt']   contains OFL 1.1 text: True
+    glyph coverage : complete for Arabic letters, digits, separators and Latin
+    shaping features declared: ['ccmp', 'fina', 'init', 'liga', 'locl', 'medi', 'rlig']
+    sha256: 706b4580c025f6c75ec1c06013e17f00a23ec1780091b77a5a5b339469bda94d
+
+[PASS] NotoSansArabic\NotoSansArabic-Bold.ttf
+    family: Noto Sans Arabic / Bold   version: Version 2.012   variable: False
+    copyright field: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+    licence field  : 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a '
+    licence URL    : 'https://scripts.sil.org/OFL'
+    font says OFL  : True
+    licence files found (font folder and parents): ['NotoSansArabic\\OFL.txt']   contains OFL 1.1 text: True
+    glyph coverage : complete for Arabic letters, digits, separators and Latin
+    shaping features declared: ['ccmp', 'fina', 'init', 'liga', 'locl', 'medi', 'rlig']
+    sha256: a86a704ff8b315082f4859b04c2f8f746f4cefb14553ef10505f143e0d4829d3
+
+[PASS] NotoSansArabic\NotoSansArabic-Regular.ttf
+    family: Noto Sans Arabic / Regular   version: Version 2.012   variable: False
+    copyright field: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+    licence field  : 'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a '
+    licence URL    : 'https://scripts.sil.org/OFL'
+    font says OFL  : True
+    licence files found (font folder and parents): ['NotoSansArabic\\OFL.txt']   contains OFL 1.1 text: True
+    glyph coverage : complete for Arabic letters, digits, separators and Latin
+    shaping features declared: ['ccmp', 'fina', 'init', 'liga', 'locl', 'medi', 'rlig']
+    sha256: 252629ca0e87b6233851249b8cbf7b43445211a8caf199f1b306a19202251508
+
+8 font files checked; licence PASS=8; complete Arabic and Latin coverage=8
