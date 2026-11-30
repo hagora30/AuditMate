@@ -12,6 +12,7 @@ dependencies = ["pydantic>=2", "pillow>=12.1", "numpy>=2.4"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
+ocr = ["pytesseract>=0.3.10", "easyocr>=1.7"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
