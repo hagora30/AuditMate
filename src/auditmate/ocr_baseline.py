@@ -205,6 +205,7 @@ def run_baseline(
                 except Exception as exc:  # recorded and scored as empty output
                     hyp, err = "", f"{type(exc).__name__}: {exc}"
                 seconds[rec.name] += time.perf_counter() - t0
+                failures = {r.name: 0 for r in recognizers}
                 reports[rec.name].add(sample.reference, hyp)
                 writer.writerow(
                     [
@@ -216,6 +217,13 @@ def run_baseline(
                         err,
                     ]
                 )
+                if err:
+                    failures[rec.name] += 1
+                    if failures[rec.name] == n + 1 and n + 1 >= 5:
+                        raise RuntimeError(
+                            f"{rec.name} failed on its first {n + 1} lines; "
+                            f"first error: {err}"
+                        )
             n += 1
             if progress_every and n % progress_every == 0:
                 print(f"{n} lines", file=sys.stderr, flush=True)
@@ -226,6 +234,7 @@ def run_baseline(
         "limit": limit,
         "seconds_per_line": {k: (v / n if n else None) for k, v in seconds.items()},
         "results": {name: rep.as_rows() for name, rep in reports.items()},
+        "failed_lines": failures,
     }
     (out_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
