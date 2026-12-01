@@ -246,16 +246,21 @@ def format_table(reports: dict[str, ScriptReport]) -> str:
     def pct(x: float | None) -> str:
         return "  n/a" if x is None else f"{100 * x:5.1f}"
 
+    width = max([len(n) for n in reports] + [6]) + 2
     out = []
     for view in ("strict", "folded", "ordered"):
         out.append(f"[{view}]  CER%/WER% by script class (reference-derived)")
-        out.append(f"{'engine':<22}{'script':<13}{'lines':>6}{'CER':>7}{'WER':>7}{'exact':>7}")
+        out.append(
+            f"{'engine':<{width}}{'script':<13}{'lines':>6}"
+            f"{'CER':>7}{'WER':>7}{'exact':>7}"
+        )
         for name, rep in reports.items():
             for row in rep.as_rows():
                 if row["view"] == view:
                     out.append(
-                        f"{name:<22}{row['script']!s:<13}{row['lines']:>6}"
-                        f"{pct(row['cer']):>7}{pct(row['wer']):>7}{pct(row['exact_match']):>7}"
+                        f"{name:<{width}}{row['script']!s:<13}{row['lines']:>6}"
+                        f"{pct(row['cer']):>7}{pct(row['wer']):>7}"
+                        f"{pct(row['exact_match']):>7}"
                     )
         out.append("")
     return "\n".join(out)
