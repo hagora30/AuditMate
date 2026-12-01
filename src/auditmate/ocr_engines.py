@@ -81,7 +81,37 @@ class EasyOCRLineRecognizer:
         results = reader.recognize(gray, horizontal_list=[[0, w, 0, h]], free_list=[], detail=0)
         return " ".join(" ".join(results).split())
 
+@dataclass
+class PaddleOCRLineRecognizer:
+    """PaddleOCR recognition-only model applied to the whole crop.
 
+    Uses ``paddleocr.TextRecognition`` (PaddleOCR >= 3), so no text detection
+    runs. The default is the official Arabic PP-OCRv5 mobile recogniser;
+    PP-OCRv6's unified model does not cover Arabic. Weights download on first
+    use. The model's own output order is not assumed: it is scored as returned.
+    """
+
+    model_name: str = "arabic_PP-OCRv5_mobile_rec"
+    device: str = "cpu"
+    name: str = "paddleocr"
+    _model: object | None = None
+
+    def _get_model(self):
+        if self._model is None:
+            from paddleocr import TextRecognition
+
+            self._model = TextRecognition(model_name=self.model_name, device=self.device)
+        return self._model
+
+    def recognize(self, image: Image.Image) -> str:
+        import numpy as np
+
+        gray = np.array(image.convert("L"))
+        bgr = np.stack([gray, gray, gray], axis=-1)  # 3-channel; channel order moot
+        results = list(self._get_model().predict(input=bgr, batch_size=1))
+        return " ".join(" ".join(str(r["rec_text"]) for r in results).split())
+    
+    
 def build_recognizers(names: list[str], **kwargs) -> list[LineRecognizer]:
     """Build engines from names such as ``easyocr``, ``tesseract`` or ``tesseract:ara``.
 
@@ -104,6 +134,17 @@ def build_recognizers(names: list[str], **kwargs) -> list[LineRecognizer]:
             out.append(rec)
         elif base == "easyocr":
             out.append(EasyOCRLineRecognizer(**kwargs.get("easyocr", {})))
+        elif base == "paddleocr":
+            opts = dict(kwargs.get("paddleocr", {}))
+            if lang:  # for paddleocr the suffix is the recognition model name
+                opts["model_name"] = lang
+            rec = PaddleOCRLineRecognizer(**opts)
+            rec.name = f"paddleocr:{rec.model_name}"
+            out.append(rec)
         else:
-            raise ValueError(f"unknown engine {spec!r}; use tesseract[:lang] or easyocr")
+            raise ValueError(
+                f"unknown engine {spec!r}; "
+                "use tesseract[:lang], easyocr or paddleocr[:model]"
+            )
+
     return out
