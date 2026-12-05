@@ -6,11 +6,13 @@ from auditmate.ocr_metrics import score_pairs
 from auditmate.ocr_stats import (
     LineScore,
     bootstrap_ci,
+    bootstrap_mean,
     common_images,
     format_summary,
     load_runs,
     main,
     paired_bootstrap_diff,
+    paired_bootstrap_mean_diff,
     score_line,
     summarise,
 )
@@ -59,12 +61,8 @@ def test_bootstrap_ci_collapses_when_all_lines_identical():
 
 def test_bootstrap_ci_is_reproducible_and_seed_sensitive():
     scores = [_ls(i % 5, 10) for i in range(40)]
-    assert bootstrap_ci(scores, n_boot=200, seed=3) == bootstrap_ci(
-        scores, n_boot=200, seed=3
-    )
-    assert bootstrap_ci(scores, n_boot=200, seed=3) != bootstrap_ci(
-        scores, n_boot=200, seed=4
-    )
+    assert bootstrap_ci(scores, n_boot=200, seed=3) == bootstrap_ci(scores, n_boot=200, seed=3)
+    assert bootstrap_ci(scores, n_boot=200, seed=3) != bootstrap_ci(scores, n_boot=200, seed=4)
 
 
 def test_bootstrap_ci_exact_and_wer_metrics():
@@ -135,8 +133,103 @@ def test_cli_writes_json(tmp_path, capsys):
     path = tmp_path / "lines.csv"
     _write_csv(path, [(f"{i}.jpg", "e1", "abc", "abd") for i in range(35)])
     out = tmp_path / "ci.json"
-    assert (
-        main([str(path), "--view", "strict", "--n-boot", "50", "--json", str(out)]) == 0
-    )
+    assert main([str(path), "--view", "strict", "--n-boot", "50", "--json", str(out)]) == 0
     assert "e1" in capsys.readouterr().out
     assert out.exists() and '"intervals"' in out.read_text(encoding="utf-8")
+
+
+def test_score_line_reference_ltr_only_helps_ordered_view():
+    ref, ltr, hyp = "٢ Door lock ٣٩٢٫٥٠", "٣٩٢٫٥٠ Door lock ٢", "٣٩٢٫٥٠ Door lock ٢"
+    base = score_line(ref, hyp, "ordered")
+    with_ltr = score_line(ref, hyp, "ordered", reference_ltr=ltr)
+    assert with_ltr.char_edits == 0 < base.char_edits
+    strict = score_line(ref, hyp, "strict", reference_ltr=ltr)
+    assert strict.char_edits == score_line(ref, hyp, "strict").char_edits
+
+
+def test_cluster_bootstrap_is_wider_than_line_bootstrap_for_correlated_lines():
+    # 20 documents of 10 lines each; every line in a document has the same CER
+    scores, clusters = [], []
+    for doc in range(20):
+        edits = 0 if doc % 2 == 0 else 8
+        for _ in range(10):
+            scores.append(_ls(edits, 10))
+            clusters.append(f"doc{doc}")
+    p1, lo1, hi1 = bootstrap_ci(scores, "cer", n_boot=400, seed=1)
+    p2, lo2, hi2 = bootstrap_ci(scores, "cer", n_boot=400, seed=1, clusters=clusters)
+    assert p1 == p2 == pytest.approx(0.4)
+    assert (hi2 - lo2) > 2 * (hi1 - lo1)
+
+
+def test_cluster_bootstrap_validates_alignment():
+    with pytest.raises(ValueError, match="align"):
+        bootstrap_ci([_ls(1), _ls(2)], clusters=["a"])
+
+
+def test_paired_cluster_diff_uses_same_documents_for_both_engines():
+    a = [_ls(1, 10) for _ in range(40)]
+    b = [_ls(3, 10) for _ in range(40)]
+    clusters = [f"d{i // 4}" for i in range(40)]
+    diff, lo, hi = paired_bootstrap_diff(a, b, "cer", n_boot=200, clusters=clusters)
+    assert diff == pytest.approx(-0.2) and hi < 0
+
+
+def test_bootstrap_mean_binary_with_clusters_and_pairing():
+    vals = [1, 1, 0, 1, 0, 0, 1, 1]
+    clusters = ["a", "a", "b", "b", "c", "c", "d", "d"]
+    point, lo, hi = bootstrap_mean(vals, n_boot=200, clusters=clusters)
+    assert point == pytest.approx(5 / 8) and lo <= point <= hi
+    diff, lo, hi = paired_bootstrap_mean_diff(vals, [1] * 8, n_boot=200, clusters=clusters)
+    assert diff == pytest.approx(-3 / 8) and hi <= 0
+    with pytest.raises(ValueError, match="equal"):
+        paired_bootstrap_mean_diff([1], [1, 0])
+    with pytest.raises(ValueError, match="no values"):
+        bootstrap_mean([])
+
+
+def test_summarise_cluster_by_and_use_ltr(tmp_path):
+    path = tmp_path / "lines.csv"
+    with path.open("w", newline="", encoding="utf-8-sig") as fh:
+        w = csv.writer(fh)
+        w.writerow(
+            [
+                "image",
+                "script",
+                "engine",
+                "reference",
+                "hypothesis",
+                "error",
+                "doc_id",
+                "reference_ltr",
+            ]
+        )
+        for i in range(40):
+            doc = f"d{i // 5}"
+            ref = f"alpha beta{i:02d}"
+            for engine, hyp in (("e1", f"beta{i:02d} alpha"), ("e2", ref)):
+                w.writerow(
+                    [
+                        f"{doc}#p0#l{i}",
+                        "latin",
+                        engine,
+                        ref,
+                        hyp,
+                        "",
+                        doc,
+                        f"beta{i:02d} alpha",
+                    ]
+                )
+    plain = summarise([path], view="ordered", n_boot=100, baseline="e2", min_lines=10)
+    clustered = summarise(
+        [path],
+        n_boot=100,
+        baseline="e2",
+        min_lines=10,
+        cluster_by="doc_id",
+        use_ltr=True,
+    )
+    assert clustered["clusters"] == 8 and clustered["use_ltr"]
+    assert "8 doc_id clusters" in format_summary(clustered)
+    assert plain["clusters"] is None
+    with pytest.raises(ValueError, match="no column"):
+        summarise([path], n_boot=50, cluster_by="missing_col", min_lines=10)
