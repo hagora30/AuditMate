@@ -221,8 +221,7 @@ def run_baseline(
                     failures[rec.name] += 1
                     if failures[rec.name] == n + 1 and n + 1 >= 5:
                         raise RuntimeError(
-                            f"{rec.name} failed on its first {n + 1} lines; "
-                            f"first error: {err}"
+                            f"{rec.name} failed on its first {n + 1} lines; first error: {err}"
                         )
             n += 1
             if progress_every and n % progress_every == 0:
@@ -250,10 +249,7 @@ def format_table(reports: dict[str, ScriptReport]) -> str:
     out = []
     for view in ("strict", "folded", "ordered"):
         out.append(f"[{view}]  CER%/WER% by script class (reference-derived)")
-        out.append(
-            f"{'engine':<{width}}{'script':<13}{'lines':>6}"
-            f"{'CER':>7}{'WER':>7}{'exact':>7}"
-        )
+        out.append(f"{'engine':<{width}}{'script':<13}{'lines':>6}{'CER':>7}{'WER':>7}{'exact':>7}")
         for name, rep in reports.items():
             for row in rep.as_rows():
                 if row["view"] == view:
