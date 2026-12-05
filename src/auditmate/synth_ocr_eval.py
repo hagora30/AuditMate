@@ -30,6 +30,7 @@ class SynthLine:
     template_id: str
     font_id: str
     reference: str
+    reference_ltr: str
     image: Image.Image
 
 
@@ -50,8 +51,7 @@ def select_docs(
     ids = sorted(
         d
         for d, meta in splits.items()
-        if meta["split"] == split
-        and (levels is None or meta["degradation_level"] in levels)
+        if meta["split"] == split and (levels is None or meta["degradation_level"] in levels)
     )
     if limit_docs is not None and limit_docs < len(ids):
         ids = sorted(random.Random(seed).sample(ids, limit_docs))
@@ -69,9 +69,7 @@ def line_reference(words: list[dict], order: str = "logical") -> str:
     return " ".join(w["text"].strip() for w in ordered if w["text"].strip())
 
 
-def line_box(
-    words: list[dict], size: tuple[int, int], pad: int = 6
-) -> tuple[int, int, int, int]:
+def line_box(words: list[dict], size: tuple[int, int], pad: int = 6) -> tuple[int, int, int, int]:
     """Union of word boxes plus padding, clamped to the page."""
     x0 = min(w["bbox"][0] for w in words) - pad
     y0 = min(w["bbox"][1] for w in words) - pad
@@ -121,14 +119,59 @@ def iter_lines(
                 template_id=meta["template_id"],
                 font_id=meta["font_id"],
                 reference=reference,
+                reference_ltr=line_reference(words, "ltr"),
                 image=crop,
             )
 
 
 CSV_COLUMNS = [
-    "image", "script", "engine", "reference", "hypothesis", "error",
-    "doc_id", "doc_type", "split", "level", "template_id", "font_id",
-]  # fmt: skip
+    "image",
+    "script",
+    "engine",
+    "reference",
+    "hypothesis",
+    "error",
+    "doc_id",
+    "doc_type",
+    "split",
+    "level",
+    "template_id",
+    "font_id",
+]
+LTR_COLUMN = "reference_ltr"
+
+
+def add_ltr_to_csv(root: Path, lines_csv: Path, out_csv: Path) -> int:
+    """Copy ``lines_csv`` adding a ``reference_ltr`` column; no OCR is run.
+
+    The visual left-to-right reference is rebuilt from the annotation for each
+    ``<doc>#p<page>#<line_id>`` key. Returns the number of rows written.
+    """
+    cache: dict[str, dict[tuple[int, str], str]] = {}
+
+    def ltr_for(key: str) -> str:
+        doc_id, page, line_id = key.split("#")
+        if doc_id not in cache:
+            ann = json.loads((root / "annotations" / f"{doc_id}.json").read_text("utf-8"))
+            by_line: dict[tuple[int, str], list[dict]] = defaultdict(list)
+            for word in ann["words"]:
+                by_line[(word["page"], word["line_id"])].append(word)
+            cache[doc_id] = {k: line_reference(v, "ltr") for k, v in by_line.items()}
+        return cache[doc_id][(int(page[1:]), line_id)]
+
+    n = 0
+    with lines_csv.open(newline="", encoding="utf-8-sig") as src:
+        reader = csv.DictReader(src)
+        fields = [*(reader.fieldnames or []), LTR_COLUMN]
+        out_csv.parent.mkdir(parents=True, exist_ok=True)
+        with out_csv.open("w", newline="", encoding="utf-8-sig") as dst:
+            writer = csv.DictWriter(dst, fieldnames=fields)
+            writer.writeheader()
+            for row in reader:
+                row[LTR_COLUMN] = normalize_whitespace(ltr_for(row["image"]))
+                writer.writerow(row)
+                n += 1
+    return n
 
 
 def run_eval(
@@ -143,6 +186,7 @@ def run_eval(
     allow_missing: bool = False,
     progress_every: int = 200,
     max_lines: int | None = None,
+    add_ltr: bool = False,
 ) -> dict[tuple[str, str], ScriptReport]:
     """Recognise every selected line crop; write lines.csv and summary.json."""
     splits = load_splits(root)
@@ -157,10 +201,8 @@ def run_eval(
     csv_path = out_dir / "lines.csv"
     with csv_path.open("w", newline="", encoding="utf-8-sig") as fh:
         writer = csv.writer(fh)
-        writer.writerow(CSV_COLUMNS)
-        for line in iter_lines(
-            root, doc_ids, splits, order, allow_missing=allow_missing
-        ):
+        writer.writerow([*CSV_COLUMNS, LTR_COLUMN] if add_ltr else CSV_COLUMNS)
+        for line in iter_lines(root, doc_ids, splits, order, allow_missing=allow_missing):
             if max_lines is not None and n >= max_lines:
                 break
             ref = normalize_whitespace(line.reference)
@@ -175,17 +217,26 @@ def run_eval(
                     failures[rec.name] += 1
                     if failures[rec.name] == n + 1 and n + 1 >= 5:
                         raise RuntimeError(
-                            f"{rec.name} failed on its first {n + 1} lines; "
-                            f"first error: {err}"
+                            f"{rec.name} failed on its first {n + 1} lines; first error: {err}"
                         )
                 reports[(rec.name, line.level)].add(line.reference, hyp)
-                writer.writerow(
-                    [
-                        line.key, classify_script(ref), rec.name, ref,
-                        normalize_whitespace(hyp), err, line.doc_id, line.doc_type,
-                        line.split, line.level, line.template_id, line.font_id,
-                    ]
-                )  # fmt: skip
+                row = [
+                    line.key,
+                    classify_script(ref),
+                    rec.name,
+                    ref,
+                    normalize_whitespace(hyp),
+                    err,
+                    line.doc_id,
+                    line.doc_type,
+                    line.split,
+                    line.level,
+                    line.template_id,
+                    line.font_id,
+                ]
+                if add_ltr:
+                    row.append(normalize_whitespace(line.reference_ltr))
+                writer.writerow(row)
             n += 1
             if progress_every and n % progress_every == 0:
                 print(f"{n} lines", file=sys.stderr, flush=True)
@@ -197,6 +248,7 @@ def run_eval(
         "limit_docs": limit_docs,
         "seed": seed,
         "reference_order": order,
+        "add_ltr": add_ltr,
         "lines_read": n,
         "max_lines": max_lines,
         "seconds_per_line": {k: (v / n if n else None) for k, v in seconds.items()},
@@ -213,9 +265,7 @@ def run_eval(
     return dict(reports)
 
 
-def format_by_level(
-    reports: dict[tuple[str, str], ScriptReport], view: str = "ordered"
-):
+def format_by_level(reports: dict[tuple[str, str], ScriptReport], view: str = "ordered"):
     def pct(x: float | None) -> str:
         return "  n/a" if x is None else f"{100 * x:5.1f}"
 
@@ -242,7 +292,7 @@ def main(argv: list[str] | None = None) -> int:
         description="Line-crop OCR evaluation on the generated G7 documents.",
     )
     ap.add_argument("root", type=Path, help="dataset folder with splits.json")
-    ap.add_argument("--split", required=True, help="e.g. validation or test_seen")
+    ap.add_argument("--split", default=None, help="e.g. validation or test_seen")
     ap.add_argument("--engines", nargs="+", default=["easyocr"])
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--levels", nargs="+", choices=LEVELS, default=None)
@@ -252,15 +302,43 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--allow-missing", action="store_true")
     ap.add_argument("--max-lines", type=int, default=None, help="smoke runs")
     ap.add_argument(
-        "--view", choices=("strict", "folded", "ordered"), default="ordered"
+        "--add-ltr",
+        action="store_true",
+        help="also write a visual left-to-right reference_ltr column",
     )
+    ap.add_argument(
+        "--add-ltr-to",
+        type=Path,
+        default=None,
+        metavar="LINES_CSV",
+        help="add reference_ltr to an existing lines.csv (no OCR); writes <out>/lines_ltr.csv",
+    )
+    ap.add_argument("--view", choices=("strict", "folded", "ordered"), default="ordered")
     args = ap.parse_args(argv)
+    if args.add_ltr_to is not None:
+        out = args.out / "lines_ltr.csv"
+        n = add_ltr_to_csv(args.root, args.add_ltr_to, out)
+        print(f"wrote {n} rows with reference_ltr to {out}")
+        return 0
+    if not args.split:
+        ap.error("--split is required unless --add-ltr-to is given")
     recs = build_recognizers(args.engines)
     levels = tuple(args.levels) if args.levels else None
+    progress = 25 if args.max_lines else 200
     reports = run_eval(
-        args.root, recs, args.out, args.split, levels, args.limit_docs,
-        args.seed, args.reference_order, args.allow_missing, 200, args.max_lines,
-    )  # fmt: skip
+        args.root,
+        recs,
+        args.out,
+        args.split,
+        levels,
+        args.limit_docs,
+        args.seed,
+        args.reference_order,
+        args.allow_missing,
+        progress,
+        args.max_lines,
+        args.add_ltr,
+    )
     print(format_by_level(reports, args.view))
     return 0
 
