@@ -81,6 +81,7 @@ class EasyOCRLineRecognizer:
         results = reader.recognize(gray, horizontal_list=[[0, w, 0, h]], free_list=[], detail=0)
         return " ".join(" ".join(results).split())
 
+
 @dataclass
 class PaddleOCRLineRecognizer:
     """PaddleOCR recognition-only model applied to the whole crop.
@@ -110,8 +111,8 @@ class PaddleOCRLineRecognizer:
         bgr = np.stack([gray, gray, gray], axis=-1)  # 3-channel; channel order moot
         results = list(self._get_model().predict(input=bgr, batch_size=1))
         return " ".join(" ".join(str(r["rec_text"]) for r in results).split())
-    
-    
+
+
 def build_recognizers(names: list[str], **kwargs) -> list[LineRecognizer]:
     """Build engines from names such as ``easyocr``, ``tesseract`` or ``tesseract:ara``.
 
@@ -143,8 +144,7 @@ def build_recognizers(names: list[str], **kwargs) -> list[LineRecognizer]:
             out.append(rec)
         else:
             raise ValueError(
-                f"unknown engine {spec!r}; "
-                "use tesseract[:lang], easyocr or paddleocr[:model]"
+                f"unknown engine {spec!r}; use tesseract[:lang], easyocr or paddleocr[:model]"
             )
 
     return out
