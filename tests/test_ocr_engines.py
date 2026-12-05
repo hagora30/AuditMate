@@ -3,9 +3,9 @@ from PIL import Image
 
 from auditmate.ocr_engines import (
     EasyOCRLineRecognizer,
+    PaddleOCRLineRecognizer,
     TesseractLineRecognizer,
     build_recognizers,
-    PaddleOCRLineRecognizer,
 )
 
 
@@ -40,6 +40,7 @@ def test_tesseract_scale_suffix_sets_scale_and_name():
     rec = build_recognizers(["tesseract:ara+eng@2"])[0]
     assert rec.scale == 2.0 and rec.lang == "ara+eng"
     assert rec.name == "tesseract:ara+eng@2"
+
 
 def test_build_recognizers_paddleocr_default_and_model_suffix():
     default, custom = build_recognizers(["paddleocr", "paddleocr:en_PP-OCRv5_mobile_rec"])
