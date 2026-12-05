@@ -98,3 +98,22 @@ def test_ordered_view_never_scores_worse_than_folded():
     report = score_pairs([("a b c", "a b d"), ("x y", "q")])
     rows = {(r["view"], r["script"]): r for r in report.as_rows()}
     assert rows[("ordered", "all")]["cer"] <= rows[("folded", "all")]["cer"]
+
+
+def test_fold_text_maps_arabic_separators_and_digits_for_amounts():
+    assert fold_text("١٨٬٠٢٢٫٨٣") == "18,022.83"
+    assert fold_text("١٨٬٠٢٢٫٨٣") == fold_text("18,022.83")
+    # strict view leaves separators untouched so character accuracy stays visible
+    assert normalize_whitespace("١٨٬٠٢٢٫٨٣") == "١٨٬٠٢٢٫٨٣"
+
+
+def test_score_bucket_accepts_alternative_reference_order():
+    b = ScoreBucket()
+    b.add("a b c", "c b a", best_order=True)
+    assert b.char_edits == 0
+    b = ScoreBucket()
+    b.add("x y z", "y x z", alt_refs=("y x z",))  # e.g. visual left-to-right order
+    assert b.char_edits == 0 and b.exact == 1
+    b = ScoreBucket()
+    b.add("x y z", "y x z")
+    assert b.char_edits > 0
