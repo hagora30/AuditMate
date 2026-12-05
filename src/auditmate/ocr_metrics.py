@@ -17,7 +17,9 @@ _TASHKEEL = {chr(c) for c in range(0x064B, 0x0653)} | {"\u0670"}
 _TATWEEL = "\u0640"
 _ALEF_FORMS = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي"})
 _DIGITS = str.maketrans(
-    {chr(0x0660 + i): str(i) for i in range(10)} | {chr(0x06F0 + i): str(i) for i in range(10)}
+    {chr(0x0660 + i): str(i) for i in range(10)}
+    | {chr(0x06F0 + i): str(i) for i in range(10)}
+    | {"\u066b": ".", "\u066c": ","}  # Arabic decimal and thousands separators
 )
 
 
@@ -104,14 +106,27 @@ class ScoreBucket:
     word_total: int = 0
     exact: int = 0
 
-    def add(self, ref: str, hyp: str, best_order: bool = False) -> None:
+    def add(
+        self,
+        ref: str,
+        hyp: str,
+        best_order: bool = False,
+        alt_refs: Sequence[str] = (),
+    ) -> None:
+        """Score one line.
+
+        With ``best_order`` or ``alt_refs`` the closest candidate reference is used:
+        as stored, its token reversal, or an alternative such as the visual
+        left-to-right order.
+        """
         if not ref:
             self.skipped += 1
             return
-        if best_order:
-            rev = " ".join(ref.split(" ")[::-1])
-            if edit_distance(rev, hyp) < edit_distance(ref, hyp):
-                ref = rev
+        if best_order or alt_refs:
+            candidates = [ref, *[a for a in alt_refs if a]]
+            if best_order:
+                candidates.append(" ".join(ref.split(" ")[::-1]))
+            ref = min(candidates, key=lambda c: edit_distance(c, hyp))
         self.lines += 1
         self.char_edits += edit_distance(ref, hyp)
         self.char_total += len(ref)
