@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import atexit
 from dataclasses import dataclass
+from html.parser import HTMLParser
 from typing import Protocol
 
 from PIL import Image
@@ -87,9 +89,11 @@ class PaddleOCRLineRecognizer:
     """PaddleOCR recognition-only model applied to the whole crop.
 
     Uses ``paddleocr.TextRecognition`` (PaddleOCR >= 3), so no text detection
-    runs. The default is the official Arabic PP-OCRv5 mobile recogniser;
-    PP-OCRv6's unified model does not cover Arabic. Weights download on first
-    use. The model's own output order is not assumed: it is scored as returned.
+    runs. The default model is the official Arabic PP-OCRv5 mobile recogniser
+    (Arabic, Persian, Uyghur, Urdu, Pashto, Kurdish, Sindhi, Balochi, English);
+    PP-OCRv6's unified model does not cover Arabic. Model weights download on
+    first use, so the first call needs network access. The model's own output
+    order is not assumed: it is scored as returned.
     """
 
     model_name: str = "arabic_PP-OCRv5_mobile_rec"
@@ -113,12 +117,98 @@ class PaddleOCRLineRecognizer:
         return " ".join(" ".join(str(r["rec_text"]) for r in results).split())
 
 
+class _TextOnly(HTMLParser):
+    """Collect the text of an HTML fragment; block-level tags become single spaces."""
+
+    _BREAKS = {"br", "p", "div", "tr", "td", "th", "li", "h1", "h2", "h3", "h4", "h5", "h6"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self._BREAKS:
+            self.parts.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag in self._BREAKS:
+            self.parts.append(" ")
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+
+def html_to_text(html: str) -> str:
+    """Plain text of Surya's block HTML, whitespace collapsed (math keeps its LaTeX)."""
+    parser = _TextOnly()
+    parser.feed(html)
+    parser.close()
+    return " ".join("".join(parser.parts).split())
+
+
+@dataclass
+class SuryaLineRecognizer:
+    """Surya 2.5 block-mode OCR applied to one crop (prompt ``OCR this block image to HTML``).
+
+    Needs ``pip install surya-ocr`` (best in its own environment) and an inference
+    backend: ``llama-server`` on PATH for CPU, or vllm on an NVIDIA GPU. The manager
+    starts the server on first use and stops it at interpreter exit; set
+    ``SURYA_INFERENCE_URL`` to attach to a server you started yourself. The model is
+    generative, so its output is scored as returned and never assumed digit-exact.
+    ``last_confidence`` holds the mean token probability of the latest call.
+    """
+
+    max_tokens: int = 256
+    name: str = "surya"
+    last_confidence: float | None = None
+    _manager: object | None = None
+
+    def _get_manager(self):
+        if self._manager is None:
+            from surya.inference import SuryaInferenceManager
+
+            self._manager = SuryaInferenceManager()
+            atexit.register(self.close)
+        return self._manager
+
+    def _item(self, image: Image.Image):
+        from surya.inference.schema import PROMPT_TYPE_BLOCK, BatchInputItem
+
+        return BatchInputItem(
+            image=image.convert("RGB"),
+            prompt_type=PROMPT_TYPE_BLOCK,
+            max_tokens=self.max_tokens,
+            request_logprobs=True,
+        )
+
+    def _clean(self, raw: str) -> str:
+        from surya.inference.parsers import clean_block_html
+
+        return clean_block_html(raw)
+
+    def recognize(self, image: Image.Image) -> str:
+        out = self._get_manager().generate([self._item(image)])[0]
+        if out.error:
+            raise RuntimeError("surya generation failed")
+        self.last_confidence = out.mean_token_prob
+        if getattr(out, "finish_reason", None) == "length":
+            raise RuntimeError(f"surya output cut by the {self.max_tokens}-token cap")
+        return html_to_text(self._clean(out.raw))
+
+    def close(self) -> None:
+        """Stop the inference server this recogniser started (safe to call twice)."""
+        manager, self._manager = self._manager, None
+        if manager is not None:
+            manager.stop()
+
+
 def build_recognizers(names: list[str], **kwargs) -> list[LineRecognizer]:
     """Build engines from names such as ``easyocr``, ``tesseract`` or ``tesseract:ara``.
 
     The optional ``:lang`` suffix sets the Tesseract language string, so the
     ``ara`` and ``ara+eng`` models can be compared in one run; ``@2`` after it
-    upsamples the crop 2x first (e.g. ``tesseract:ara+eng@2``).
+    upsamples the crop 2x first (e.g. ``tesseract:ara+eng@2``). For ``paddleocr`` the
+    suffix is the PaddleOCR recognition model name.
     """
     out: list[LineRecognizer] = []
     for spec in names:
@@ -135,6 +225,8 @@ def build_recognizers(names: list[str], **kwargs) -> list[LineRecognizer]:
             out.append(rec)
         elif base == "easyocr":
             out.append(EasyOCRLineRecognizer(**kwargs.get("easyocr", {})))
+        elif base == "surya":
+            out.append(SuryaLineRecognizer(**kwargs.get("surya", {})))
         elif base == "paddleocr":
             opts = dict(kwargs.get("paddleocr", {}))
             if lang:  # for paddleocr the suffix is the recognition model name
@@ -144,7 +236,7 @@ def build_recognizers(names: list[str], **kwargs) -> list[LineRecognizer]:
             out.append(rec)
         else:
             raise ValueError(
-                f"unknown engine {spec!r}; use tesseract[:lang], easyocr or paddleocr[:model]"
+                f"unknown engine {spec!r}; "
+                "use tesseract[:lang], easyocr, paddleocr[:model] or surya"
             )
-
     return out
