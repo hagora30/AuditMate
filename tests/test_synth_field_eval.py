@@ -52,11 +52,7 @@ def _make_dataset(root: Path, docs: int = 6) -> Path:
                 "surface": "SI-٢٠٢٦-٠٠٠١١",
                 "word_ids": ["w000"],
             },
-            "total": {
-                "value": "18022.83",
-                "surface": "١٨٬٠٢٢٫٨٣",
-                "word_ids": ["w001"],
-            },
+            "total": {"value": "18022.83", "surface": "١٨٬٠٢٢٫٨٣", "word_ids": ["w001"]},
             "vendor_name": {
                 "value": "مؤسسة النسر",
                 "surface": "مؤسسة النسر",
@@ -73,14 +69,7 @@ def _make_dataset(root: Path, docs: int = 6) -> Path:
             "doc_type": "invoice",
             "words": words,
             "fields": fields,
-            "pages": [
-                {
-                    "page": 0,
-                    "width": 500,
-                    "height": 300,
-                    "image": f"images/{doc_id}_p0.png",
-                }
-            ],
+            "pages": [{"page": 0, "width": 500, "height": 300, "image": f"images/{doc_id}_p0.png"}],
         }
         (root / "annotations" / f"{doc_id}.json").write_text(json.dumps(ann), encoding="utf-8")
     (root / "splits.json").write_text(json.dumps({"documents": splits}), encoding="utf-8")
@@ -174,25 +163,15 @@ def test_run_field_eval_self_check_flags_unparseable_surface(tmp_path):
 def test_run_field_eval_max_fields_levels_and_empty_selection(tmp_path):
     root = _make_dataset(tmp_path / "data")
     sf.run_field_eval(
-        root,
-        [_perfect()],
-        tmp_path / "o1",
-        "validation",
-        max_fields=4,
-        progress_every=0,
+        root, [_perfect()], tmp_path / "o1", "validation", max_fields=4, progress_every=0
     )
     assert json.loads((tmp_path / "o1" / "summary.json").read_text())["fields_read"] == 4
     sf.run_field_eval(
-        root,
-        [_perfect()],
-        tmp_path / "o2",
-        "validation",
-        levels=("clean",),
-        progress_every=0,
+        root, [_perfect()], tmp_path / "o2", "validation", levels=("clean",), progress_every=0
     )
     assert json.loads((tmp_path / "o2" / "summary.json").read_text())["documents"] == 3
     with pytest.raises(ValueError, match="no documents"):
-        sf.run_field_eval(root, [_perfect()], tmp_path / "o3", "test_seen")
+        sf.run_field_eval(root, [_perfect()], tmp_path / "o3", "no_such_split")
 
 
 def test_run_field_eval_stops_early_when_an_engine_fails(tmp_path):
@@ -261,3 +240,37 @@ def test_cli_run_and_analyze_with_patched_engines(tmp_path, monkeypatch, capsys)
     )
     assert code == 0 and "good" in capsys.readouterr().out
     assert '"intervals"' in out_json.read_text(encoding="utf-8")
+
+
+def test_test_seen_run_is_blocked_without_a_frozen_config(tmp_path):
+    from auditmate.gate_a import FrozenError
+
+    root = _make_dataset(tmp_path / "data")
+    splits = json.loads((root / "splits.json").read_text(encoding="utf-8"))
+    splits["documents"]["inv_d0"]["split"] = "test_seen"
+    (root / "splits.json").write_text(json.dumps(splits), encoding="utf-8")
+    with pytest.raises(FrozenError, match="--frozen-config"):
+        sf.run_field_eval(root, [_perfect()], tmp_path / "o", "test_seen", progress_every=0)
+    assert not (tmp_path / "o" / "fields.csv").exists()
+
+
+def test_hardware_label_is_recorded_in_csv_and_summary(tmp_path):
+    root = _make_dataset(tmp_path / "data", docs=2)
+    sf.run_field_eval(root, [_perfect()], tmp_path / "a", "validation", progress_every=0)
+    sf.run_field_eval(
+        root, [_perfect()], tmp_path / "b", "validation", progress_every=0, hardware="gpu-test"
+    )
+    cpu = list(csv.DictReader((tmp_path / "a" / "fields.csv").open(encoding="utf-8-sig")))
+    gpu = list(csv.DictReader((tmp_path / "b" / "fields.csv").open(encoding="utf-8-sig")))
+    assert {r["hardware"] for r in cpu} == {"cpu"} and {r["hardware"] for r in gpu} == {"gpu-test"}
+    summary = json.loads((tmp_path / "b" / "summary.json").read_text(encoding="utf-8"))
+    assert summary["hardware"] == "gpu-test"
+
+
+def test_cli_passes_the_hardware_label(tmp_path, monkeypatch):
+    root = _make_dataset(tmp_path / "data", docs=2)
+    monkeypatch.setattr(sf, "build_recognizers", lambda names: [_perfect()])
+    out = tmp_path / "o"
+    sf.main(["run", str(root), "--split", "validation", "--out", str(out), "--hardware", "gpu-x"])
+    row = next(csv.DictReader((out / "fields.csv").open(encoding="utf-8-sig")))
+    assert row["hardware"] == "gpu-x"
