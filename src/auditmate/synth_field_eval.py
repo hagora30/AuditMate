@@ -19,6 +19,7 @@ from auditmate.field_canon import (
     length_class,
     surface_match,
 )
+from auditmate.gate_a import TEST_SPLIT, require_frozen
 from auditmate.ocr_engines import LineRecognizer, build_recognizers
 from auditmate.ocr_metrics import normalize_whitespace
 from auditmate.ocr_stats import bootstrap_mean, paired_bootstrap_mean_diff, score_line
@@ -49,6 +50,7 @@ CSV_COLUMNS = [
     "self_check",
     "seconds",
     "error",
+    "hardware",
 ]
 
 
@@ -158,8 +160,18 @@ def run_field_eval(
     allow_missing: bool = False,
     max_fields: int | None = None,
     progress_every: int = 200,
+    frozen_config: Path | None = None,
+    hardware: str = "cpu",
 ) -> Path:
-    """Recognise every selected field crop; write fields.csv and summary.json."""
+    """Recognise every selected field crop; write fields.csv and summary.json.
+
+    A ``test_seen`` run needs ``frozen_config`` and a source tree that still matches
+    the frozen commit (see :mod:`auditmate.gate_a`). ``hardware`` labels the device the
+    timings come from (``cpu`` or e.g. ``gpu-rtx3050``); CPU and other devices are
+    never mixed in one Gate A evaluation.
+    """
+    if split == TEST_SPLIT:
+        require_frozen(frozen_config)
     splits = load_splits(root)
     doc_ids = select_docs(splits, split, levels, limit_docs, seed)
     if not doc_ids:
@@ -224,6 +236,7 @@ def run_field_eval(
                         int(self_ok),
                         f"{dt:.6f}",
                         err,
+                        hardware,
                     ]
                 )
             n += 1
@@ -242,6 +255,7 @@ def run_field_eval(
         "skipped": dict(skipped),
         "failed_fields": failures,
         "warm_up": True,
+        "hardware": hardware,
         "seconds_per_field": {k: (v / n if n else None) for k, v in seconds.items()},
         "self_check_failures": len(self_check_failures),
         "self_check_examples": self_check_failures[:20],
@@ -317,12 +331,7 @@ def analyze_fields(
                 continue
             clusters = [first[k][cluster_by] for k in ks] if cluster_by else None
             for engine, book in runs.items():
-                row = {
-                    "engine": engine,
-                    "grouping": grouping,
-                    "group": group,
-                    "items": len(ks),
-                }
+                row = {"engine": engine, "grouping": grouping, "group": group, "items": len(ks)}
                 for metric in FIELD_METRICS:
                     vals = [float(book[k][metric]) for k in ks]
                     p, lo, hi = bootstrap_mean(vals, n_boot, seed, clusters=clusters)
@@ -385,10 +394,7 @@ def format_field_summary(result: dict) -> str:
                 f"{_pct(r['canonical_reordered']['point']):>9}{r['ms_per_field']:>10.0f}"
             )
     if result["differences"]:
-        out += [
-            "",
-            "paired differences vs baseline (canonical exact, positive = better)",
-        ]
+        out += ["", "paired differences vs baseline (canonical exact, positive = better)"]
         out.append(
             f"{'engine':<{name_w}}{'grouping/group':<34}{'n':>5}  {'d canonical [CI]':<24}excl 0"
         )
@@ -419,13 +425,14 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--seed", type=int, default=0)
     run.add_argument("--allow-missing", action="store_true")
     run.add_argument("--max-fields", type=int, default=None, help="smoke runs")
+    run.add_argument("--frozen-config", type=Path, default=None, help="required for test_seen")
+    run.add_argument(
+        "--hardware", default="cpu", help="device label for timings, e.g. cpu or gpu-name"
+    )
     ana = sub.add_parser("analyze", help="exact-match rates with document-level CIs")
     ana.add_argument("csv", nargs="+", type=Path)
     ana.add_argument(
-        "--group-by",
-        nargs="+",
-        choices=GROUPINGS,
-        default=["all", "field", "length_class"],
+        "--group-by", nargs="+", choices=GROUPINGS, default=["all", "field", "length_class"]
     )
     ana.add_argument("--baseline", default=None)
     ana.add_argument("--n-boot", type=int, default=2000)
@@ -449,6 +456,8 @@ def main(argv: list[str] | None = None) -> int:
             args.allow_missing,
             args.max_fields,
             progress,
+            args.frozen_config,
+            args.hardware,
         )
         print(f"wrote {path}")
         result = analyze_fields([path], min_items=1, n_boot=200)
