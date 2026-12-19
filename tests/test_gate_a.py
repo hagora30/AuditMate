@@ -21,6 +21,7 @@ COLUMNS = [
     "canonical_exact_pp",
 ]
 A, B = "slow_good", "fast_ok"
+PATHS = ("src/a.py", "tests/test_a.py")  # the files a test freeze binds to
 
 
 def _write(path, rows):
@@ -185,7 +186,7 @@ def test_freeze_requires_every_engine_on_the_same_fields(tmp_path, repo):
     partial = [r for r in rows if not (r["engine"] == B and r["doc_id"] in {"d0", "d1"})]
     dev = _write(tmp_path / "partial.csv", partial)
     with pytest.raises(ValueError, match="cover different fields"):
-        gate_a.freeze([dev], tmp_path / "c.json", repo=repo)
+        gate_a.freeze([dev], tmp_path / "c.json", repo=repo, paths=PATHS)
 
 
 def test_freeze_records_router_search_and_hardware(tmp_path, repo):
@@ -194,7 +195,7 @@ def test_freeze_records_router_search_and_hardware(tmp_path, repo):
         "B": {"amount": 0.5, "id": 0.5, "name": 0.5},
     }
     dev = _write(tmp_path / "dev.csv", _grid(accs, SLOW_FAST, hardware="cpu"))
-    cfg = gate_a.freeze([dev], tmp_path / "cfg.json", repo=repo)
+    cfg = gate_a.freeze([dev], tmp_path / "cfg.json", repo=repo, paths=PATHS)
     assert cfg["hardware"] == "cpu" and cfg["router"] == {"amount": "A", "id": "A", "name": "B"}
     search = cfg["router_search"]
     assert search["combinations_tested"] == 8 and len(search["top"]) >= 1
@@ -236,28 +237,31 @@ def test_evaluate_separates_hardware_and_marks_gpu_latency_not_comparable(tmp_pa
 def test_freeze_records_commit_and_refuses_dirty_tree_and_test_rows(tmp_path, repo):
     dev = _write(tmp_path / "dev.csv", _rows())
     out = tmp_path / "cfg.json"
-    cfg = gate_a.freeze([dev], out, repo=repo)
+    cfg = gate_a.freeze([dev], out, repo=repo, paths=PATHS)
     assert cfg["frozen"] and len(cfg["git_commit"]) == 40 and out.exists()
     assert cfg["postprocess"]["sha256"] and cfg["attestations"][A]["licence"] is None
     (repo / "src" / "a.py").write_text("x = 2\n")
     with pytest.raises(gate_a.FrozenError, match="commit your changes"):
-        gate_a.freeze([dev], out, repo=repo)
+        gate_a.freeze([dev], out, repo=repo, paths=PATHS)
     test_rows = _write(tmp_path / "t.csv", _rows(split="test_seen"))
     with pytest.raises(ValueError, match="test split"):
-        gate_a.freeze([test_rows], out, repo=repo, allow_dirty=True)
+        gate_a.freeze([test_rows], out, repo=repo, allow_dirty=True, paths=PATHS)
 
 
-def test_verify_frozen_detects_every_kind_of_drift(tmp_path, repo, monkeypatch):
+def test_verify_frozen_detects_drift_in_frozen_files_only(tmp_path, repo):
     dev = _write(tmp_path / "dev.csv", _rows())
     cfg_path = tmp_path / "cfg.json"
-    gate_a.freeze([dev], cfg_path, repo=repo)
+    cfg = gate_a.freeze([dev], cfg_path, repo=repo, paths=PATHS)
+    assert cfg["frozen_paths"] == list(PATHS) and set(cfg["frozen_sha256"]) == set(PATHS)
     assert gate_a.verify_frozen(cfg_path, repo)["frozen"]
-    # a later commit that touches only other files is fine
+    # later work elsewhere (new modules, other tests, notes) does not invalidate the freeze
+    (repo / "src" / "gate_b_tools.py").write_text("y = 1\n")
+    (repo / "tests" / "test_gate_b_tools.py").write_text("def test_y(): pass\n")
     (repo / "notes.txt").write_text("x")
     _git(repo, "add", "-A")
-    _git(repo, "commit", "-q", "-m", "docs")
+    _git(repo, "commit", "-q", "-m", "gate b work")
     assert gate_a.verify_frozen(cfg_path, repo)["frozen"]
-    # an edit under src/ is caught, committed or not
+    # an edit to a frozen file is caught, committed or not
     (repo / "src" / "a.py").write_text("x = 3\n")
     with pytest.raises(gate_a.FrozenError, match="uncommitted"):
         gate_a.verify_frozen(cfg_path, repo)
@@ -265,9 +269,7 @@ def test_verify_frozen_detects_every_kind_of_drift(tmp_path, repo, monkeypatch):
     _git(repo, "commit", "-q", "-m", "change")
     with pytest.raises(gate_a.FrozenError, match="differ from frozen commit"):
         gate_a.verify_frozen(cfg_path, repo)
-    # untracked new file under tests/ is caught too
-    (repo / "tests" / "test_new.py").write_text("")
-    with pytest.raises(gate_a.FrozenError):
+    with pytest.raises(gate_a.FrozenError, match="changed since the freeze"):
         gate_a.verify_frozen(cfg_path, repo)
     assert gate_a.verify_frozen(cfg_path, repo, allow_dirty=True)["frozen"]
 
@@ -278,7 +280,7 @@ def test_verify_frozen_rejects_missing_unfrozen_and_changed_rules(tmp_path, repo
     with pytest.raises(gate_a.FrozenError, match="does not exist"):
         gate_a.require_frozen(tmp_path / "missing.json")
     cfg_path = tmp_path / "cfg.json"
-    cfg = gate_a.freeze([_write(tmp_path / "d.csv", _rows())], cfg_path, repo=repo)
+    cfg = gate_a.freeze([_write(tmp_path / "d.csv", _rows())], cfg_path, repo=repo, paths=PATHS)
     cfg["frozen"] = False
     cfg_path.write_text(json.dumps(cfg))
     with pytest.raises(gate_a.FrozenError, match="not marked frozen"):
@@ -295,7 +297,9 @@ def test_verify_frozen_rejects_missing_unfrozen_and_changed_rules(tmp_path, repo
 
 
 def _config(tmp_path, repo, attested=True, **crit):
-    cfg = gate_a.freeze([_write(tmp_path / "dev.csv", _rows())], tmp_path / "c.json", repo=repo)
+    cfg = gate_a.freeze(
+        [_write(tmp_path / "dev.csv", _rows())], tmp_path / "c.json", repo=repo, paths=PATHS
+    )
     cfg["criteria"].update(n_boot=150, min_items=10, **crit)
     cfg["baseline"] = A
     cfg["router"] = {"amount": B, "id": A, "name": A}
@@ -377,7 +381,7 @@ def test_cli_freeze_and_evaluate(tmp_path, repo, capsys, monkeypatch):
     monkeypatch.chdir(repo)
     dev = _write(tmp_path / "dev.csv", _rows())
     cfg = tmp_path / "cfg.json"
-    assert gate_a.main(["freeze", str(dev), "--out", str(cfg)]) == 0
+    assert gate_a.main(["freeze", str(dev), "--out", str(cfg), "--paths", *PATHS]) == 0
     assert "baseline" in capsys.readouterr().out
     test = _write(tmp_path / "t.csv", _rows(split="test_seen"))
     rep = tmp_path / "rep.json"
@@ -388,3 +392,39 @@ def test_cli_freeze_and_evaluate(tmp_path, repo, capsys, monkeypatch):
         "provisional",
         "none",
     }
+
+
+def test_freeze_records_attestations_and_rejects_unknown_engines(tmp_path, repo):
+    dev = _write(tmp_path / "dev.csv", _rows())
+    attested = {A: {"licence": True, "windows_install": True}, B: {"licence": True}}
+    cfg = gate_a.freeze([dev], tmp_path / "c.json", repo=repo, paths=PATHS, attestations=attested)
+    assert cfg["attestations"][A] == {"licence": True, "windows_install": True}
+    assert cfg["attestations"][B] == {"licence": True, "windows_install": None}
+    with pytest.raises(ValueError, match="unknown engines"):
+        gate_a.freeze([dev], tmp_path / "d.json", repo=repo, paths=PATHS, attestations={"x": {}})
+
+
+def test_freeze_needs_at_least_one_existing_frozen_file(tmp_path, repo):
+    dev = _write(tmp_path / "dev.csv", _rows())
+    with pytest.raises(gate_a.FrozenError, match="none of the files to freeze"):
+        gate_a.freeze([dev], tmp_path / "c.json", repo=repo)  # the default Gate A set is absent
+
+
+def test_default_frozen_paths_cover_the_evaluation_code_and_exclude_cord_baseline():
+    assert "src/auditmate/gate_a.py" in gate_a.FROZEN_PATHS
+    assert "src/auditmate/field_postprocess.py" in gate_a.FROZEN_PATHS
+    assert "src/auditmate/ocr_baseline.py" not in gate_a.FROZEN_PATHS  # CORU tooling
+    assert all(p.startswith(("src/auditmate/", "tests/")) for p in gate_a.FROZEN_PATHS)
+
+
+def test_cli_freeze_reads_an_attestations_file(tmp_path, repo, monkeypatch):
+    monkeypatch.chdir(repo)
+    dev = _write(tmp_path / "dev.csv", _rows())
+    att = tmp_path / "att.json"
+    att.write_text(json.dumps({A: {"licence": True, "windows_install": True}}))
+    cfg = tmp_path / "cfg.json"
+    code = gate_a.main(
+        ["freeze", str(dev), "--out", str(cfg), "--paths", *PATHS, "--attestations", str(att)]
+    )
+    assert code == 0
+    assert json.loads(cfg.read_text(encoding="utf-8"))["attestations"][A]["licence"] is True
