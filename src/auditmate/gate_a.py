@@ -19,6 +19,28 @@ from auditmate.ocr_stats import bootstrap_mean, paired_bootstrap_mean_diff
 
 ROUTER = "router"
 TEST_SPLIT = "test_seen"
+# Files that define how Gate A results are produced and scored. Only these are bound to the
+# frozen commit, so later work (Gate B training tools, other adapters) does not invalidate it.
+FROZEN_PATHS: tuple[str, ...] = (
+    "src/auditmate/field_canon.py",
+    "src/auditmate/field_postprocess.py",
+    "src/auditmate/gate_a.py",
+    "src/auditmate/ocr_engines.py",
+    "src/auditmate/ocr_metrics.py",
+    "src/auditmate/ocr_stats.py",
+    "src/auditmate/postprocess_eval.py",
+    "src/auditmate/synth_field_eval.py",
+    "src/auditmate/synth_ocr_eval.py",
+    "tests/test_field_canon.py",
+    "tests/test_field_postprocess.py",
+    "tests/test_gate_a.py",
+    "tests/test_ocr_engines.py",
+    "tests/test_ocr_metrics.py",
+    "tests/test_ocr_stats.py",
+    "tests/test_postprocess_eval.py",
+    "tests/test_synth_field_eval.py",
+    "tests/test_synth_ocr_eval.py",
+)
 STATUS = ("pass", "fail", "pending", "reference", "n/a")
 
 
@@ -56,17 +78,17 @@ def _git(repo: Path, *args: str) -> subprocess.CompletedProcess:
         raise FrozenError("git is not available, so the freeze cannot be verified") from exc
 
 
-def _tree_problems(repo: Path, commit: str) -> list[str]:
-    """Why src/ and tests/ do not match ``commit`` (empty list = they match)."""
+def _tree_problems(repo: Path, commit: str, paths: list[str] | tuple[str, ...]) -> list[str]:
+    """Why the frozen ``paths`` do not match ``commit`` (empty list = they match)."""
     problems = []
     if _git(repo, "rev-parse", "--verify", f"{commit}^{{commit}}").returncode != 0:
         return [f"commit {commit} not found"]
     if _git(repo, "merge-base", "--is-ancestor", commit, "HEAD").returncode != 0:
         problems.append(f"HEAD does not descend from frozen commit {commit[:10]}")
-    if _git(repo, "status", "--porcelain", "--", "src", "tests").stdout.strip():
-        problems.append("uncommitted or untracked changes in src/ or tests/")
-    if _git(repo, "diff", "--quiet", commit, "--", "src", "tests").returncode != 0:
-        problems.append(f"src/ or tests/ differ from frozen commit {commit[:10]}")
+    if _git(repo, "status", "--porcelain", "--", *paths).stdout.strip():
+        problems.append("uncommitted or untracked changes in the frozen files")
+    if _git(repo, "diff", "--quiet", commit, "--", *paths).returncode != 0:
+        problems.append(f"frozen files differ from frozen commit {commit[:10]}")
     return problems
 
 
@@ -89,7 +111,12 @@ def verify_frozen(config_path: Path | None, repo: Path | None = None, allow_dirt
     if pp.get("sha256") != _postprocess_sha():
         raise FrozenError("field_postprocess.py changed since the freeze")
     if not allow_dirty:
-        problems = _tree_problems(repo or Path.cwd(), config["git_commit"])
+        root = repo or Path.cwd()
+        problems = _tree_problems(root, config["git_commit"], config["frozen_paths"])
+        for rel, digest in config.get("frozen_sha256", {}).items():
+            path = root / rel
+            if not path.exists() or _sha256(path) != digest:
+                problems.append(f"{rel} changed since the freeze")
         if problems:
             raise FrozenError("; ".join(problems))
     return config
@@ -251,6 +278,7 @@ def freeze(
     repo: Path | None = None,
     allow_dirty: bool = False,
     attestations: dict | None = None,
+    paths: tuple[str, ...] | list[str] | None = None,
 ) -> dict:
     """Pick the router and baseline on development rows and write the frozen config."""
     criteria = criteria or Criteria()
@@ -266,11 +294,17 @@ def freeze(
     commit = head.stdout.strip()
     if head.returncode != 0 and not allow_dirty:
         raise FrozenError("not a git repository: cannot record the frozen commit")
+    frozen_paths = [p for p in (paths or FROZEN_PATHS) if (repo / p).exists()]
+    if not frozen_paths:
+        raise FrozenError(f"none of the files to freeze exist under {repo}")
     if not allow_dirty:
-        problems = _tree_problems(repo, commit)
+        problems = _tree_problems(repo, commit, frozen_paths)
         if problems:
             raise FrozenError("commit your changes before freezing: " + "; ".join(problems))
     engines = sorted(runs)
+    unknown = set(attestations or {}) - set(engines)
+    if unknown:
+        raise ValueError(f"attestations for unknown engines: {sorted(unknown)}")
     config = {
         "frozen": True,
         "created_utc": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -285,9 +319,13 @@ def freeze(
             "rule_version": field_postprocess.RULE_VERSION,
             "sha256": _postprocess_sha(),
         },
+        "frozen_paths": frozen_paths,
+        "frozen_sha256": {p: _sha256(repo / p) for p in frozen_paths},
         "dev_inputs": [{"path": str(p), "sha256": _sha256(p)} for p in dev_paths],
-        "attestations": attestations
-        or {e: {"licence": None, "windows_install": None} for e in engines},
+        "attestations": {
+            e: {"licence": None, "windows_install": None, **(attestations or {}).get(e, {})}
+            for e in engines
+        },
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -589,6 +627,15 @@ def main(argv: list[str] | None = None) -> int:
     fz.add_argument("csv", nargs="+", type=Path, help="fields_pp.csv of the development split")
     fz.add_argument("--out", type=Path, required=True)
     fz.add_argument("--allow-dirty", action="store_true", help="tests only")
+    fz.add_argument(
+        "--attestations",
+        type=Path,
+        default=None,
+        help='JSON {"engine": {"licence": true, "windows_install": true}} recorded in the config',
+    )
+    fz.add_argument(
+        "--paths", nargs="+", default=None, help="files to bind to the freeze (default: Gate A set)"
+    )
     ev = sub.add_parser("evaluate", help="evaluate candidates on frozen config")
     ev.add_argument("csv", nargs="+", type=Path, help="fields_pp.csv of the test split")
     ev.add_argument("--config", type=Path, required=True)
@@ -597,7 +644,16 @@ def main(argv: list[str] | None = None) -> int:
     ev.add_argument("--allow-dirty", action="store_true", help="tests only")
     args = ap.parse_args(argv)
     if args.cmd == "freeze":
-        config = freeze(args.csv, args.out, allow_dirty=args.allow_dirty)
+        attested = (
+            json.loads(args.attestations.read_text(encoding="utf-8")) if args.attestations else None
+        )
+        config = freeze(
+            args.csv,
+            args.out,
+            allow_dirty=args.allow_dirty,
+            attestations=attested,
+            paths=args.paths,
+        )
         search = config["router_search"]
         print(
             json.dumps(
