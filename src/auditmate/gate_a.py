@@ -621,7 +621,8 @@ def format_report(report: dict) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="auditmate.gate_a", description=__doc__.split("\n")[0])
+    description = (__doc__ or "Gate A evaluation and router selection.").split("\n", 1)[0]
+    ap = argparse.ArgumentParser(prog="auditmate.gate_a", description=description)
     sub = ap.add_subparsers(dest="cmd", required=True)
     fz = sub.add_parser("freeze", help="pick router and baseline on development rows")
     fz.add_argument("csv", nargs="+", type=Path, help="fields_pp.csv of the development split")
