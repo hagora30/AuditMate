@@ -429,7 +429,9 @@ def evaluate(
         rows = _candidate_rows(name, runs, router, keys)
         vals = [float(rows[i][c.metric]) for i in pidx]
         base_vals = [float(baseline_rows[i][c.metric]) for i in pidx]
-        point, lo, hi = bootstrap_mean(vals, c.n_boot, c.seed, c.alpha, clusters=clusters_all)
+        primary_point, primary_lo, primary_hi = bootstrap_mean(
+            vals, c.n_boot, c.seed, c.alpha, clusters=clusters_all
+        )
         checks = []
         is_base = name == config["baseline"]
         if is_base:
@@ -540,7 +542,12 @@ def evaluate(
             {
                 "name": name,
                 "engines_used": sorted(used),
-                "primary": {"point": point, "lo": lo, "hi": hi, "items": len(vals)},
+                "primary": {
+                    "point": primary_point,
+                    "lo": primary_lo,
+                    "hi": primary_hi,
+                    "items": len(vals),
+                },
                 "latency": lat,
                 "checks": checks,
                 "secondary": secondary,
