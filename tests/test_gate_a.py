@@ -216,6 +216,27 @@ def test_evaluate_reports_secondary_names_and_never_gates_on_them(tmp_path, repo
     assert "name" in gate_a.format_report(report)
 
 
+def test_evaluate_keeps_primary_scores_separate_from_secondary_scores(tmp_path, repo):
+    cfg = _config(tmp_path, repo)
+    cfg["router"].update(date=A, currency=B)
+    rows = _grid(
+        {
+            A: {"amount": 0.25, "id": 0.5, "date": 0.75, "name": 0.9, "currency": 1.0},
+            B: {"amount": 0.75, "id": 0.75, "date": 0.75, "name": 0.5, "currency": 0.0},
+        },
+        {A: 0.1, B: 0.05},
+        split="validation",
+    )
+    report = gate_a.evaluate(cfg, [_write(tmp_path / "validation.csv", rows)], dev_dry_run=True)
+    candidates = {c["name"]: c for c in report["candidates"]}
+    assert candidates[A]["primary"]["point"] == pytest.approx(0.5)
+    assert candidates[A]["secondary"]["currency"]["point"] == pytest.approx(1.0)
+    assert candidates[B]["primary"]["point"] == pytest.approx(0.75)
+    assert candidates[B]["secondary"]["currency"]["point"] == pytest.approx(0.0)
+    assert candidates[A]["primary"]["lo"] < candidates[A]["primary"]["hi"]
+    assert candidates[A]["primary"]["items"] == 120
+
+
 def test_evaluate_separates_hardware_and_marks_gpu_latency_not_comparable(tmp_path, repo):
     cfg = _config(tmp_path, repo)
     gpu_rows = _rows(split="test_seen")
