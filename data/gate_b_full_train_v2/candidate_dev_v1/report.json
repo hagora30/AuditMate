@@ -1,0 +1,191 @@
+{
+  "split": "train/dev",
+  "metrics": {
+    "pretrained": {
+      "amount": {
+        "n": 331,
+        "correct": 175,
+        "exact": 0.5287009063444109
+      },
+      "currency": {
+        "n": 163,
+        "correct": 96,
+        "exact": 0.588957055214724
+      },
+      "date": {
+        "n": 407,
+        "correct": 229,
+        "exact": 0.5626535626535627
+      },
+      "id": {
+        "n": 469,
+        "correct": 260,
+        "exact": 0.5543710021321961
+      },
+      "name": {
+        "n": 398,
+        "correct": 169,
+        "exact": 0.42462311557788945
+      },
+      "overall": 0.5254524886877828
+    },
+    "full": {
+      "amount": {
+        "n": 331,
+        "correct": 319,
+        "exact": 0.9637462235649547
+      },
+      "currency": {
+        "n": 163,
+        "correct": 161,
+        "exact": 0.9877300613496932
+      },
+      "date": {
+        "n": 407,
+        "correct": 310,
+        "exact": 0.7616707616707616
+      },
+      "id": {
+        "n": 469,
+        "correct": 256,
+        "exact": 0.5458422174840085
+      },
+      "name": {
+        "n": 398,
+        "correct": 225,
+        "exact": 0.5653266331658291
+      },
+      "overall": 0.7188914027149321
+    },
+    "routed": {
+      "amount": {
+        "n": 331,
+        "correct": 319,
+        "exact": 0.9637462235649547
+      },
+      "currency": {
+        "n": 163,
+        "correct": 161,
+        "exact": 0.9877300613496932
+      },
+      "date": {
+        "n": 407,
+        "correct": 310,
+        "exact": 0.7616707616707616
+      },
+      "id": {
+        "n": 469,
+        "correct": 260,
+        "exact": 0.5543710021321961
+      },
+      "name": {
+        "n": 398,
+        "correct": 225,
+        "exact": 0.5653266331658291
+      },
+      "overall": 0.7211538461538461
+    }
+  },
+  "latency": {
+    "pretrained": {
+      "mean_ms": 23.167932354839838,
+      "p95_ms": 30.934700043872
+    },
+    "full": {
+      "mean_ms": 22.98081063531651,
+      "p95_ms": 30.772000085562468
+    },
+    "routed": {
+      "mean_ms": 22.90052506383677,
+      "p95_ms": 30.65289999358356
+    }
+  },
+  "routing_overhead_ms": 0.001275908371553669,
+  "public_replay_differences": {},
+  "amount_errors": 10,
+  "quality_review_curve": [
+    {
+      "detail_below": 0,
+      "flagged": 0,
+      "caught": 0,
+      "accepted": 331,
+      "silent_wrong": 10,
+      "review_fraction": 0.0,
+      "accepted_error_rate": 0.030211480362537766
+    },
+    {
+      "detail_below": 1,
+      "flagged": 4,
+      "caught": 4,
+      "accepted": 327,
+      "silent_wrong": 6,
+      "review_fraction": 0.012084592145015106,
+      "accepted_error_rate": 0.01834862385321101
+    },
+    {
+      "detail_below": 2,
+      "flagged": 24,
+      "caught": 5,
+      "accepted": 307,
+      "silent_wrong": 5,
+      "review_fraction": 0.07250755287009064,
+      "accepted_error_rate": 0.016286644951140065
+    },
+    {
+      "detail_below": 3,
+      "flagged": 69,
+      "caught": 7,
+      "accepted": 262,
+      "silent_wrong": 3,
+      "review_fraction": 0.2084592145015106,
+      "accepted_error_rate": 0.011450381679389313
+    },
+    {
+      "detail_below": 4,
+      "flagged": 120,
+      "caught": 8,
+      "accepted": 211,
+      "silent_wrong": 2,
+      "review_fraction": 0.36253776435045315,
+      "accepted_error_rate": 0.009478672985781991
+    },
+    {
+      "detail_below": 5,
+      "flagged": 188,
+      "caught": 9,
+      "accepted": 143,
+      "silent_wrong": 1,
+      "review_fraction": 0.56797583081571,
+      "accepted_error_rate": 0.006993006993006993
+    },
+    {
+      "detail_below": 6,
+      "flagged": 234,
+      "caught": 9,
+      "accepted": 97,
+      "silent_wrong": 1,
+      "review_fraction": 0.7069486404833837,
+      "accepted_error_rate": 0.010309278350515464
+    },
+    {
+      "detail_below": 8,
+      "flagged": 304,
+      "caught": 10,
+      "accepted": 27,
+      "silent_wrong": 0,
+      "review_fraction": 0.918429003021148,
+      "accepted_error_rate": 0.0
+    },
+    {
+      "detail_below": 10,
+      "flagged": 326,
+      "caught": 10,
+      "accepted": 5,
+      "silent_wrong": 0,
+      "review_fraction": 0.9848942598187311,
+      "accepted_error_rate": 0.0
+    }
+  ],
+  "timing_scope": "single warm pass; shared inference timings plus measured dispatch; excludes I/O and initialization",
+  "status": "development only; no Gate B acceptance"
+}
