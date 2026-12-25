@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "files": {
+    "src/auditmate/reconciliation.py": "78bdcb2400f018353e8790f90948610746fbb82012ee3f5e4a957f6ff528dcf6",
+    "src/auditmate/reconciliation_eval.py": "a83007a46696852b06ac6b1a0066e612ae5eeac9762e095cdec3bda66770ed68",
+    "src/auditmate/reconciliation_frozen.py": "04866b11b04e28a839afaeb1b423ee6f6556613a3f2d498b203fd4bd01ca12c1",
+    "src/auditmate/annotation.py": "4c8c478cc1c737e24b45c44418f6a32d8c1e0eac52cca3b483738b1f1e24819f",
+    "src/auditmate/transaction.py": "fdf7e1af0a7c4cfba7323549ec9eb3593a65492dc63f9db04cc4b01d2e922534",
+    "src/auditmate/text_norm.py": "d5efd1a73b0f663863615dd05119c01aab6e49937912892bad754d6e55649ad6",
+    "docs/reconciliation-benchmark-spec.md": "7240044cb727c1fb9a4001347d323313526d4894a443747dca9b4635092b7243"
+  },
+  "splits_sha256": "f09643b7e5a7f1fd4d477c4b779eb76b71c2e6f321540fbf709e49504c722de3"
+}
