@@ -209,3 +209,56 @@ The investigation agent is evaluated separately: whether its report assigns find
 Timing rules (invoice date against delivery dates); credit notes and returns; discounts;
 multi-currency conversion; tolerance values; composition proportions; whether duplicate
 detection covers near-duplicates; the fallback matching measure.
+
+## 14. Implementation notes
+
+`src/auditmate/reconciliation.py` accepts observed documents, canonical Decimal
+strings and ISO dates, and configured tolerances. It does not consume item truth,
+discrepancies or annotation `line_keys`. The adapter projects fields and cells;
+the evaluator alone reads labels and scores exact finding triples. The evaluator
+passes declared vendor aliases as reference configuration. Operational callers
+must supply independently verified aliases.
+
+SKU matching takes priority. Fallback requires a unique exact normalized
+description with compatible available unit and price. Split rows aggregate by PO
+row. Merged rows require explicit observed quantity allocations to PO rows;
+the annotation schema cannot supply them, so unallocated merges require review.
+The engine's explicit table converts count, mass and volume quantities and unit
+prices. Unknown units only compare to the same unit.
+
+G7 may omit SKU, unit or tax rates. Missing units prevent quantity comparison;
+missing rates prevent tax verification. The generator can change quantity
+without recomputing line totals, so independent arithmetic findings may accompany
+a quantity finding. Some injected extra items reuse a description and lack a SKU;
+these cannot reliably be distinguished from split lines. No label-based suppression
+is applied. These limitations affect recall and review volume.
+
+Run `python -m auditmate.reconciliation_eval ROOT --splits ROOT/splits.json --split
+validation` for canonical Run A. The development CLI permits only train and
+validation. It reports per-type and overall scores, matching, false alarms and
+transaction bootstrap intervals. Run B requires an external normalized extraction
+adapter; it does not run OCR. Keep the held-out split untouched until a separately
+authorized final evaluation.
+
+### Error analysis and freeze
+
+The original taxonomy, tolerances and exact triple scoring remain unchanged.
+`reconciliation_audit.py` inventories development errors and distinguishes
+rule-specific review from silent misses. Reviewed misses still count as false
+negatives for strict recall. A review is not a correct finding. Audit categories
+are triage hypotheses; review the evidence and rationale for individual cases.
+
+G7 omits SKU/unit in compact templates and tax rates when the tax column is
+absent. These are realistic document omissions; request review when a rule
+cannot be verified. Do not impute from truth. G7 quantity injection can leave
+line totals unchanged, and extra-item injection can copy an ordered item. The
+single injected label then omits secondary violations or asserts unobservable
+origin. Do not change G7. A future dataset version should recompute dependent
+amounts and include independently distinguishable extra items, while retaining
+hard ambiguous cases for review. Repeated rows may represent legitimate splits;
+their origin requires evidence beyond repeated text or SKU.
+
+The frozen runner hashes code, this specification and the split manifest. It
+creates a consumed marker before scoring `test_seen`; interruption also consumes
+the attempt. Keep the freeze file and marker together. The development CLI
+cannot select the held-out split. Run B remains a separate future measurement.
