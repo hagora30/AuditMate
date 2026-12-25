@@ -1,0 +1,174 @@
+{
+  "status": "development only; Gate B unaccepted",
+  "selected": {
+    "name_confidence": 0.9,
+    "date_confidence": 0.95,
+    "name_policy": "none",
+    "date_evidence": false
+  },
+  "target_met_on_calibration": false,
+  "grid_size": 490,
+  "capacity_feasible": 18,
+  "scoring": "existing folded exact except numeric amounts; silent wrong / accepted",
+  "baseline": {
+    "calibration": {
+      "n": 731,
+      "reviewed": 124,
+      "accepted": 607,
+      "false_accepts": 92,
+      "false_rejections": 26,
+      "review_fraction": 0.16963064295485636,
+      "silent_error_rate": 0.1515650741350906,
+      "false_rejection_rate": 0.04805914972273567
+    },
+    "check": {
+      "n": 1037,
+      "reviewed": 203,
+      "accepted": 834,
+      "false_accepts": 132,
+      "false_rejections": 34,
+      "review_fraction": 0.19575699132111862,
+      "silent_error_rate": 0.15827338129496402,
+      "false_rejection_rate": 0.04619565217391304
+    }
+  },
+  "candidate": {
+    "calibration": {
+      "n": 731,
+      "reviewed": 130,
+      "accepted": 601,
+      "false_accepts": 91,
+      "false_rejections": 31,
+      "review_fraction": 0.17783857729138167,
+      "silent_error_rate": 0.15141430948419302,
+      "false_rejection_rate": 0.05730129390018484
+    },
+    "check": {
+      "n": 1037,
+      "reviewed": 213,
+      "accepted": 824,
+      "false_accepts": 129,
+      "false_rejections": 41,
+      "review_fraction": 0.20540019286403086,
+      "silent_error_rate": 0.15655339805825244,
+      "false_rejection_rate": 0.05570652173913043
+    }
+  },
+  "diagnostics": {
+    "calibration": {
+      "name": {
+        "n": 166,
+        "wrong": 71,
+        "peer_support_by_correctness": {
+          "support=False,wrong=0": 10,
+          "support=True,wrong=1": 16,
+          "support=True,wrong=0": 85,
+          "support=False,wrong=1": 55
+        },
+        "baseline": {
+          "n": 166,
+          "reviewed": 16,
+          "accepted": 150,
+          "false_accepts": 57,
+          "false_rejections": 2,
+          "review_fraction": 0.0963855421686747,
+          "silent_error_rate": 0.38,
+          "false_rejection_rate": 0.021052631578947368
+        },
+        "candidate": {
+          "n": 166,
+          "reviewed": 16,
+          "accepted": 150,
+          "false_accepts": 57,
+          "false_rejections": 2,
+          "review_fraction": 0.0963855421686747,
+          "silent_error_rate": 0.38,
+          "false_rejection_rate": 0.021052631578947368
+        }
+      },
+      "date": {
+        "n": 170,
+        "wrong": 36,
+        "same_canonical_date_but_folded_wrong": 21,
+        "baseline": {
+          "n": 170,
+          "reviewed": 15,
+          "accepted": 155,
+          "false_accepts": 21,
+          "false_rejections": 0,
+          "review_fraction": 0.08823529411764706,
+          "silent_error_rate": 0.13548387096774195,
+          "false_rejection_rate": 0.0
+        },
+        "candidate": {
+          "n": 170,
+          "reviewed": 21,
+          "accepted": 149,
+          "false_accepts": 20,
+          "false_rejections": 5,
+          "review_fraction": 0.12352941176470589,
+          "silent_error_rate": 0.1342281879194631,
+          "false_rejection_rate": 0.03731343283582089
+        }
+      }
+    },
+    "check": {
+      "name": {
+        "n": 232,
+        "wrong": 102,
+        "peer_support_by_correctness": {
+          "support=True,wrong=1": 20,
+          "support=True,wrong=0": 119,
+          "support=False,wrong=1": 82,
+          "support=False,wrong=0": 11
+        },
+        "baseline": {
+          "n": 232,
+          "reviewed": 20,
+          "accepted": 212,
+          "false_accepts": 87,
+          "false_rejections": 5,
+          "review_fraction": 0.08620689655172414,
+          "silent_error_rate": 0.41037735849056606,
+          "false_rejection_rate": 0.038461538461538464
+        },
+        "candidate": {
+          "n": 232,
+          "reviewed": 20,
+          "accepted": 212,
+          "false_accepts": 87,
+          "false_rejections": 5,
+          "review_fraction": 0.08620689655172414,
+          "silent_error_rate": 0.41037735849056606,
+          "false_rejection_rate": 0.038461538461538464
+        }
+      },
+      "date": {
+        "n": 237,
+        "wrong": 61,
+        "same_canonical_date_but_folded_wrong": 35,
+        "baseline": {
+          "n": 237,
+          "reviewed": 26,
+          "accepted": 211,
+          "false_accepts": 35,
+          "false_rejections": 0,
+          "review_fraction": 0.10970464135021098,
+          "silent_error_rate": 0.16587677725118483,
+          "false_rejection_rate": 0.0
+        },
+        "candidate": {
+          "n": 237,
+          "reviewed": 36,
+          "accepted": 201,
+          "false_accepts": 32,
+          "false_rejections": 7,
+          "review_fraction": 0.1518987341772152,
+          "silent_error_rate": 0.15920398009950248,
+          "false_rejection_rate": 0.03977272727272727
+        }
+      }
+    }
+  },
+  "alternate_model_required": false
+}
