@@ -1,0 +1,95 @@
+{
+  "split": "train/dev",
+  "metrics": {
+    "pretrained": {
+      "amount": {
+        "n": 331,
+        "correct": 175,
+        "exact": 0.5287009063444109
+      },
+      "currency": {
+        "n": 163,
+        "correct": 63,
+        "exact": 0.38650306748466257
+      },
+      "date": {
+        "n": 407,
+        "correct": 229,
+        "exact": 0.5626535626535627
+      },
+      "id": {
+        "n": 469,
+        "correct": 260,
+        "exact": 0.5543710021321961
+      },
+      "name": {
+        "n": 398,
+        "correct": 84,
+        "exact": 0.21105527638190955
+      },
+      "overall": 0.458710407239819
+    },
+    "full": {
+      "amount": {
+        "n": 331,
+        "correct": 319,
+        "exact": 0.9637462235649547
+      },
+      "currency": {
+        "n": 163,
+        "correct": 161,
+        "exact": 0.9877300613496932
+      },
+      "date": {
+        "n": 407,
+        "correct": 310,
+        "exact": 0.7616707616707616
+      },
+      "id": {
+        "n": 469,
+        "correct": 256,
+        "exact": 0.5458422174840085
+      },
+      "name": {
+        "n": 398,
+        "correct": 225,
+        "exact": 0.5653266331658291
+      },
+      "overall": 0.7188914027149321
+    },
+    "routed": {
+      "amount": {
+        "n": 331,
+        "correct": 319,
+        "exact": 0.9637462235649547
+      },
+      "currency": {
+        "n": 163,
+        "correct": 63,
+        "exact": 0.38650306748466257
+      },
+      "date": {
+        "n": 407,
+        "correct": 310,
+        "exact": 0.7616707616707616
+      },
+      "id": {
+        "n": 469,
+        "correct": 260,
+        "exact": 0.5543710021321961
+      },
+      "name": {
+        "n": 398,
+        "correct": 84,
+        "exact": 0.21105527638190955
+      },
+      "overall": 0.5859728506787331
+    }
+  },
+  "public_replay_differences": {
+    "full": 7,
+    "pretrained": 4
+  },
+  "amount_errors": 10,
+  "note": "Logical CTC output used for names and currency only; other fields use saved public output."
+}
