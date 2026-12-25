@@ -1,0 +1,205 @@
+{
+  "frozen": true,
+  "created_utc": "2026-12-24T19:35:09+00:00",
+  "git_commit": "d2c5725e96ba67426f199bcaba7037f15c90c4fd",
+  "criteria": {
+    "primary_kinds": [
+      "amount",
+      "id",
+      "date"
+    ],
+    "secondary_kinds": [
+      "name",
+      "currency"
+    ],
+    "primary_tie_margin": 0.02,
+    "metric": "canonical_exact_pp",
+    "max_mean_latency_ms": 500.0,
+    "max_empty_rate": 0.05,
+    "max_failed_fields": 0,
+    "n_boot": 2000,
+    "alpha": 0.05,
+    "seed": 0,
+    "cluster_by": "doc_id",
+    "min_items": 30,
+    "test_split": "test_seen"
+  },
+  "hardware": "cpu",
+  "baseline": "easyocr",
+  "router": {
+    "amount": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+    "currency": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+    "date": "easyocr",
+    "id": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+    "name": "easyocr"
+  },
+  "router_search": {
+    "router": {
+      "amount": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "currency": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "date": "easyocr",
+      "id": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "name": "easyocr"
+    },
+    "combinations_tested": 243,
+    "feasible": 240,
+    "tied_on_primary": 27,
+    "best_feasible_primary": 0.6632513661202186,
+    "budget_ms": 500.0,
+    "hardware": "cpu",
+    "kinds": [
+      "amount",
+      "currency",
+      "date",
+      "id",
+      "name"
+    ],
+    "engines": [
+      "easyocr",
+      "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "tesseract:ara+eng"
+    ],
+    "top": [
+      {
+        "assignment": {
+          "amount": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+          "currency": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+          "date": "easyocr",
+          "id": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+          "name": "easyocr"
+        },
+        "primary": 0.6632513661202186,
+        "secondary": [
+          0.6819571865443425,
+          0.7024390243902439
+        ],
+        "mean_ms": 307.126309944038
+      },
+      {
+        "assignment": {
+          "amount": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+          "currency": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+          "date": "easyocr",
+          "id": "tesseract:ara+eng",
+          "name": "easyocr"
+        },
+        "primary": 0.6536885245901639,
+        "secondary": [
+          0.6819571865443425,
+          0.7024390243902439
+        ],
+        "mean_ms": 347.41240034438243
+      },
+      {
+        "assignment": {
+          "amount": "easyocr",
+          "currency": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+          "date": "easyocr",
+          "id": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+          "name": "easyocr"
+        },
+        "primary": 0.6495901639344263,
+        "secondary": [
+          0.6819571865443425,
+          0.7024390243902439
+        ],
+        "mean_ms": 369.3813129573829
+      },
+      {
+        "assignment": {
+          "amount": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+          "currency": "easyocr",
+          "date": "easyocr",
+          "id": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+          "name": "easyocr"
+        },
+        "primary": 0.6632513661202186,
+        "secondary": [
+          0.6819571865443425,
+          0.6878048780487804
+        ],
+        "mean_ms": 335.9583826947913
+      },
+      {
+        "assignment": {
+          "amount": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+          "currency": "easyocr",
+          "date": "easyocr",
+          "id": "tesseract:ara+eng",
+          "name": "easyocr"
+        },
+        "primary": 0.6536885245901639,
+        "secondary": [
+          0.6819571865443425,
+          0.6878048780487804
+        ],
+        "mean_ms": 376.2444730951358
+      }
+    ]
+  },
+  "dev_fields": 2323,
+  "postprocess": {
+    "rule_version": "1",
+    "sha256": "0703aded00c31f3b3a50c1e191c0205b9c832ee16894870208598f92831965e9"
+  },
+  "frozen_paths": [
+    "src/auditmate/field_canon.py",
+    "src/auditmate/field_postprocess.py",
+    "src/auditmate/gate_a.py",
+    "src/auditmate/ocr_engines.py",
+    "src/auditmate/ocr_metrics.py",
+    "src/auditmate/ocr_stats.py",
+    "src/auditmate/postprocess_eval.py",
+    "src/auditmate/synth_field_eval.py",
+    "src/auditmate/synth_ocr_eval.py",
+    "tests/test_field_canon.py",
+    "tests/test_field_postprocess.py",
+    "tests/test_gate_a.py",
+    "tests/test_ocr_engines.py",
+    "tests/test_ocr_metrics.py",
+    "tests/test_ocr_stats.py",
+    "tests/test_postprocess_eval.py",
+    "tests/test_synth_field_eval.py",
+    "tests/test_synth_ocr_eval.py"
+  ],
+  "frozen_sha256": {
+    "src/auditmate/field_canon.py": "c68eb8685b86f3afebcf2eda2f2f58cc327605d25e1ff2f1500d925af11d27b6",
+    "src/auditmate/field_postprocess.py": "0703aded00c31f3b3a50c1e191c0205b9c832ee16894870208598f92831965e9",
+    "src/auditmate/gate_a.py": "bab597bf62850a2670a239d62a650d45b2b0e78754b018d02eae7d199104b04c",
+    "src/auditmate/ocr_engines.py": "3930566fd0b195e0c47241164f857a80218b11db872e33174114a2dd50d6bef0",
+    "src/auditmate/ocr_metrics.py": "be57cc56533527237a446467ad0dfb7a000eb989135b84c4682800607c000c20",
+    "src/auditmate/ocr_stats.py": "43aec9a9c7f5df433883f94735fe15875ce231fc4a6c15a8bb9fa4829aacd90f",
+    "src/auditmate/postprocess_eval.py": "c42a23781851c6119e58835b5bac81a4300b63b77ca6ff80806e5aa20cac2da3",
+    "src/auditmate/synth_field_eval.py": "bed173c3ab937fd678c4d86f7887a1cff12de4c45a397e1c3261d879b3a99e7f",
+    "src/auditmate/synth_ocr_eval.py": "6ff441c0bfcea555119fc3046cd572ff61bd8a3b30a4dbf0522dca7809cc5ca6",
+    "tests/test_field_canon.py": "57ec709b317f407405a227dd6733e03c196f3b6ae1d3458676965e313a4442dd",
+    "tests/test_field_postprocess.py": "e3baf594d79b6fb969a20a63bf7888d2fda964dc9b9da4eb6c617c9ea95f37bd",
+    "tests/test_gate_a.py": "18acdd89397e01d803ca3a7e971554795442bfbc93ec8cecb2b6447a25ca4f7c",
+    "tests/test_ocr_engines.py": "42549978ffebac88ab66782883ac7c8bac5cdf9de18741cb24a98d98798fa36f",
+    "tests/test_ocr_metrics.py": "b25b86cc2ef1ddc1b27260f0e7722f749a79ec823853e33b0593ba06acbdb3b6",
+    "tests/test_ocr_stats.py": "96e5d40cb360a16e51778f5981574683f80dbbb3e7f5b21c6326c7a0559d87fd",
+    "tests/test_postprocess_eval.py": "5842995c18db6ba2249fade9060bda57173b8a824cf27a22928e5dc5b2b7d200",
+    "tests/test_synth_field_eval.py": "93cf17c6884968d0471c3d285f85bffed96967f93ca45686c3c8258d375234e0",
+    "tests/test_synth_ocr_eval.py": "c30d961985f414ba6fb639bae7ac75b0a17c91b760827cca926bb5fb038d908e"
+  },
+  "dev_inputs": [
+    {
+      "path": "data\\synth_fields_validation_pp\\fields_pp.csv",
+      "sha256": "d398ffff806e6dda59bfea83acb5cacc2d92a48487f63f28d1c228ecfd08b24f"
+    }
+  ],
+  "attestations": {
+    "easyocr": {
+      "licence": true,
+      "windows_install": true
+    },
+    "paddleocr:arabic_PP-OCRv5_mobile_rec": {
+      "licence": true,
+      "windows_install": true
+    },
+    "tesseract:ara+eng": {
+      "licence": true,
+      "windows_install": true
+    }
+  }
+}
