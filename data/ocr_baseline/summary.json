@@ -1,0 +1,617 @@
+{
+  "source": "data\\raw\\coru\\OCR\\test.zip",
+  "lines_read": 4523,
+  "limit": null,
+  "seconds_per_line": {
+    "tesseract:ara+eng": 0.20050060150337393,
+    "tesseract:ara+eng@3": 0.23529126902496425,
+    "easyocr": 0.4762142684280387
+  },
+  "results": {
+    "tesseract:ara+eng": [
+      {
+        "view": "strict",
+        "script": "arabic",
+        "lines": 1809,
+        "skipped_empty_ref": 0,
+        "cer": 0.8392300460191005,
+        "wer": 1.0098218962807752,
+        "exact_match": 0.002763957987838585,
+        "char_total": 40418,
+        "word_total": 7636
+      },
+      {
+        "view": "strict",
+        "script": "latin",
+        "lines": 1981,
+        "skipped_empty_ref": 0,
+        "cer": 0.5625269396551724,
+        "wer": 0.8044940385203302,
+        "exact_match": 0.12064613831398284,
+        "char_total": 37120,
+        "word_total": 6542
+      },
+      {
+        "view": "strict",
+        "script": "mixed_ar_en",
+        "lines": 258,
+        "skipped_empty_ref": 0,
+        "cer": 0.7921179302045728,
+        "wer": 0.9664758789860998,
+        "exact_match": 0.003875968992248062,
+        "char_total": 6648,
+        "word_total": 1223
+      },
+      {
+        "view": "strict",
+        "script": "numeric",
+        "lines": 472,
+        "skipped_empty_ref": 0,
+        "cer": 0.667005076142132,
+        "wer": 1.0123839009287925,
+        "exact_match": 0.1038135593220339,
+        "char_total": 6895,
+        "word_total": 969
+      },
+      {
+        "view": "strict",
+        "script": "other",
+        "lines": 3,
+        "skipped_empty_ref": 0,
+        "cer": 1.0,
+        "wer": 1.0,
+        "exact_match": 0.0,
+        "char_total": 54,
+        "word_total": 5
+      },
+      {
+        "view": "strict",
+        "script": "all",
+        "lines": 4523,
+        "skipped_empty_ref": 0,
+        "cer": 0.7101552641685411,
+        "wer": 0.9247022900763359,
+        "exact_match": 0.06500110546097723,
+        "char_total": 91135,
+        "word_total": 16375
+      },
+      {
+        "view": "folded",
+        "script": "arabic",
+        "lines": 1809,
+        "skipped_empty_ref": 0,
+        "cer": 0.8369842330635381,
+        "wer": 1.0083813514929283,
+        "exact_match": 0.002763957987838585,
+        "char_total": 40401,
+        "word_total": 7636
+      },
+      {
+        "view": "folded",
+        "script": "latin",
+        "lines": 1981,
+        "skipped_empty_ref": 0,
+        "cer": 0.5622844827586206,
+        "wer": 0.8040354631611129,
+        "exact_match": 0.12064613831398284,
+        "char_total": 37120,
+        "word_total": 6542
+      },
+      {
+        "view": "folded",
+        "script": "mixed_ar_en",
+        "lines": 258,
+        "skipped_empty_ref": 0,
+        "cer": 0.7910447761194029,
+        "wer": 0.9664758789860998,
+        "exact_match": 0.003875968992248062,
+        "char_total": 6633,
+        "word_total": 1223
+      },
+      {
+        "view": "folded",
+        "script": "numeric",
+        "lines": 472,
+        "skipped_empty_ref": 0,
+        "cer": 0.6649746192893401,
+        "wer": 1.0113519091847265,
+        "exact_match": 0.1038135593220339,
+        "char_total": 6895,
+        "word_total": 969
+      },
+      {
+        "view": "folded",
+        "script": "other",
+        "lines": 3,
+        "skipped_empty_ref": 0,
+        "cer": 1.0,
+        "wer": 1.0,
+        "exact_match": 0.0,
+        "char_total": 54,
+        "word_total": 5
+      },
+      {
+        "view": "folded",
+        "script": "all",
+        "lines": 4523,
+        "skipped_empty_ref": 0,
+        "cer": 0.7087911484802916,
+        "wer": 0.9237862595419847,
+        "exact_match": 0.06500110546097723,
+        "char_total": 91103,
+        "word_total": 16375
+      },
+      {
+        "view": "ordered",
+        "script": "arabic",
+        "lines": 1809,
+        "skipped_empty_ref": 0,
+        "cer": 0.693571941288582,
+        "wer": 0.9101623886851755,
+        "exact_match": 0.027086788280818133,
+        "char_total": 40401,
+        "word_total": 7636
+      },
+      {
+        "view": "ordered",
+        "script": "latin",
+        "lines": 1981,
+        "skipped_empty_ref": 0,
+        "cer": 0.5486260775862069,
+        "wer": 0.7948639559767655,
+        "exact_match": 0.12064613831398284,
+        "char_total": 37120,
+        "word_total": 6542
+      },
+      {
+        "view": "ordered",
+        "script": "mixed_ar_en",
+        "lines": 258,
+        "skipped_empty_ref": 0,
+        "cer": 0.7114427860696517,
+        "wer": 0.9255928045789044,
+        "exact_match": 0.011627906976744186,
+        "char_total": 6633,
+        "word_total": 1223
+      },
+      {
+        "view": "ordered",
+        "script": "numeric",
+        "lines": 472,
+        "skipped_empty_ref": 0,
+        "cer": 0.6455402465554749,
+        "wer": 0.9958720330237358,
+        "exact_match": 0.1038135593220339,
+        "char_total": 6895,
+        "word_total": 969
+      },
+      {
+        "view": "ordered",
+        "script": "other",
+        "lines": 3,
+        "skipped_empty_ref": 0,
+        "cer": 1.0,
+        "wer": 1.0,
+        "exact_match": 0.0,
+        "char_total": 54,
+        "word_total": 5
+      },
+      {
+        "view": "ordered",
+        "script": "all",
+        "lines": 4523,
+        "skipped_empty_ref": 0,
+        "cer": 0.6323611736166757,
+        "wer": 0.8703511450381679,
+        "exact_match": 0.07517134645147026,
+        "char_total": 91103,
+        "word_total": 16375
+      }
+    ],
+    "tesseract:ara+eng@3": [
+      {
+        "view": "strict",
+        "script": "arabic",
+        "lines": 1809,
+        "skipped_empty_ref": 0,
+        "cer": 0.8532831906576278,
+        "wer": 1.0110005238344684,
+        "exact_match": 0.003316749585406302,
+        "char_total": 40418,
+        "word_total": 7636
+      },
+      {
+        "view": "strict",
+        "script": "latin",
+        "lines": 1981,
+        "skipped_empty_ref": 0,
+        "cer": 0.5624191810344827,
+        "wer": 0.7965453989605625,
+        "exact_match": 0.12771327612317013,
+        "char_total": 37120,
+        "word_total": 6542
+      },
+      {
+        "view": "strict",
+        "script": "mixed_ar_en",
+        "lines": 258,
+        "skipped_empty_ref": 0,
+        "cer": 0.8082129963898917,
+        "wer": 0.9950940310711366,
+        "exact_match": 0.007751937984496124,
+        "char_total": 6648,
+        "word_total": 1223
+      },
+      {
+        "view": "strict",
+        "script": "numeric",
+        "lines": 472,
+        "skipped_empty_ref": 0,
+        "cer": 0.6458303118201595,
+        "wer": 0.9917440660474717,
+        "exact_match": 0.125,
+        "char_total": 6895,
+        "word_total": 969
+      },
+      {
+        "view": "strict",
+        "script": "other",
+        "lines": 3,
+        "skipped_empty_ref": 0,
+        "cer": 1.0,
+        "wer": 1.0,
+        "exact_match": 0.0,
+        "char_total": 54,
+        "word_total": 5
+      },
+      {
+        "view": "strict",
+        "script": "all",
+        "lines": 4523,
+        "skipped_empty_ref": 0,
+        "cer": 0.7159159488670653,
+        "wer": 0.9229923664122137,
+        "exact_match": 0.07074950254256025,
+        "char_total": 91135,
+        "word_total": 16375
+      },
+      {
+        "view": "folded",
+        "script": "arabic",
+        "lines": 1809,
+        "skipped_empty_ref": 0,
+        "cer": 0.8506472612064058,
+        "wer": 1.0099528548978522,
+        "exact_match": 0.003316749585406302,
+        "char_total": 40401,
+        "word_total": 7636
+      },
+      {
+        "view": "folded",
+        "script": "latin",
+        "lines": 1981,
+        "skipped_empty_ref": 0,
+        "cer": 0.5622575431034482,
+        "wer": 0.7962396820544176,
+        "exact_match": 0.12771327612317013,
+        "char_total": 37120,
+        "word_total": 6542
+      },
+      {
+        "view": "folded",
+        "script": "mixed_ar_en",
+        "lines": 258,
+        "skipped_empty_ref": 0,
+        "cer": 0.8067239559776873,
+        "wer": 0.9950940310711366,
+        "exact_match": 0.007751937984496124,
+        "char_total": 6633,
+        "word_total": 1223
+      },
+      {
+        "view": "folded",
+        "script": "numeric",
+        "lines": 472,
+        "skipped_empty_ref": 0,
+        "cer": 0.6424945612762871,
+        "wer": 0.9876160990712074,
+        "exact_match": 0.125,
+        "char_total": 6895,
+        "word_total": 969
+      },
+      {
+        "view": "folded",
+        "script": "other",
+        "lines": 3,
+        "skipped_empty_ref": 0,
+        "cer": 1.0,
+        "wer": 1.0,
+        "exact_match": 0.0,
+        "char_total": 54,
+        "word_total": 5
+      },
+      {
+        "view": "folded",
+        "script": "all",
+        "lines": 4523,
+        "skipped_empty_ref": 0,
+        "cer": 0.71427944195032,
+        "wer": 0.9221374045801527,
+        "exact_match": 0.07074950254256025,
+        "char_total": 91103,
+        "word_total": 16375
+      },
+      {
+        "view": "ordered",
+        "script": "arabic",
+        "lines": 1809,
+        "skipped_empty_ref": 0,
+        "cer": 0.7005024628103265,
+        "wer": 0.9099004714510215,
+        "exact_match": 0.024322830292979547,
+        "char_total": 40401,
+        "word_total": 7636
+      },
+      {
+        "view": "ordered",
+        "script": "latin",
+        "lines": 1981,
+        "skipped_empty_ref": 0,
+        "cer": 0.5486530172413793,
+        "wer": 0.7889024763069398,
+        "exact_match": 0.12771327612317013,
+        "char_total": 37120,
+        "word_total": 6542
+      },
+      {
+        "view": "ordered",
+        "script": "mixed_ar_en",
+        "lines": 258,
+        "skipped_empty_ref": 0,
+        "cer": 0.7227498869289914,
+        "wer": 0.9542109566639412,
+        "exact_match": 0.015503875968992248,
+        "char_total": 6633,
+        "word_total": 1223
+      },
+      {
+        "view": "ordered",
+        "script": "numeric",
+        "lines": 472,
+        "skipped_empty_ref": 0,
+        "cer": 0.6232052211747643,
+        "wer": 0.9721362229102167,
+        "exact_match": 0.125,
+        "char_total": 6895,
+        "word_total": 969
+      },
+      {
+        "view": "ordered",
+        "script": "other",
+        "lines": 3,
+        "skipped_empty_ref": 0,
+        "cer": 1.0,
+        "wer": 1.0,
+        "exact_match": 0.0,
+        "char_total": 54,
+        "word_total": 5
+      },
+      {
+        "view": "ordered",
+        "script": "all",
+        "lines": 4523,
+        "skipped_empty_ref": 0,
+        "cer": 0.6345784441785671,
+        "wer": 0.8685801526717557,
+        "exact_match": 0.07959319036038028,
+        "char_total": 91103,
+        "word_total": 16375
+      }
+    ],
+    "easyocr": [
+      {
+        "view": "strict",
+        "script": "arabic",
+        "lines": 1809,
+        "skipped_empty_ref": 0,
+        "cer": 0.8030827848978178,
+        "wer": 1.0185961236249346,
+        "exact_match": 0.01105583195135434,
+        "char_total": 40418,
+        "word_total": 7636
+      },
+      {
+        "view": "strict",
+        "script": "latin",
+        "lines": 1981,
+        "skipped_empty_ref": 0,
+        "cer": 0.2652747844827586,
+        "wer": 0.6893916233567716,
+        "exact_match": 0.14285714285714285,
+        "char_total": 37120,
+        "word_total": 6542
+      },
+      {
+        "view": "strict",
+        "script": "mixed_ar_en",
+        "lines": 258,
+        "skipped_empty_ref": 0,
+        "cer": 0.5959687123947052,
+        "wer": 0.8659035159443991,
+        "exact_match": 0.03875968992248062,
+        "char_total": 6648,
+        "word_total": 1223
+      },
+      {
+        "view": "strict",
+        "script": "numeric",
+        "lines": 472,
+        "skipped_empty_ref": 0,
+        "cer": 0.2519216823785352,
+        "wer": 0.8503611971104231,
+        "exact_match": 0.2648305084745763,
+        "char_total": 6895,
+        "word_total": 969
+      },
+      {
+        "view": "strict",
+        "script": "other",
+        "lines": 3,
+        "skipped_empty_ref": 0,
+        "cer": 0.5740740740740741,
+        "wer": 3.0,
+        "exact_match": 0.3333333333333333,
+        "char_total": 54,
+        "word_total": 5
+      },
+      {
+        "view": "strict",
+        "script": "all",
+        "lines": 4523,
+        "skipped_empty_ref": 0,
+        "cer": 0.5270861908158226,
+        "wer": 0.8663206106870229,
+        "exact_match": 0.09705947380057484,
+        "char_total": 91135,
+        "word_total": 16375
+      },
+      {
+        "view": "folded",
+        "script": "arabic",
+        "lines": 1809,
+        "skipped_empty_ref": 0,
+        "cer": 0.7981238088166135,
+        "wer": 1.0168936616029334,
+        "exact_match": 0.01105583195135434,
+        "char_total": 40401,
+        "word_total": 7636
+      },
+      {
+        "view": "folded",
+        "script": "latin",
+        "lines": 1981,
+        "skipped_empty_ref": 0,
+        "cer": 0.2641971982758621,
+        "wer": 0.6893916233567716,
+        "exact_match": 0.14285714285714285,
+        "char_total": 37120,
+        "word_total": 6542
+      },
+      {
+        "view": "folded",
+        "script": "mixed_ar_en",
+        "lines": 258,
+        "skipped_empty_ref": 0,
+        "cer": 0.5926428463741896,
+        "wer": 0.8642681929681112,
+        "exact_match": 0.03875968992248062,
+        "char_total": 6633,
+        "word_total": 1223
+      },
+      {
+        "view": "folded",
+        "script": "numeric",
+        "lines": 472,
+        "skipped_empty_ref": 0,
+        "cer": 0.2472806381435823,
+        "wer": 0.849329205366357,
+        "exact_match": 0.2648305084745763,
+        "char_total": 6895,
+        "word_total": 969
+      },
+      {
+        "view": "folded",
+        "script": "other",
+        "lines": 3,
+        "skipped_empty_ref": 0,
+        "cer": 0.5740740740740741,
+        "wer": 3.0,
+        "exact_match": 0.3333333333333333,
+        "char_total": 54,
+        "word_total": 5
+      },
+      {
+        "view": "folded",
+        "script": "all",
+        "lines": 4523,
+        "skipped_empty_ref": 0,
+        "cer": 0.5237917521925732,
+        "wer": 0.8653435114503817,
+        "exact_match": 0.09705947380057484,
+        "char_total": 91103,
+        "word_total": 16375
+      },
+      {
+        "view": "ordered",
+        "script": "arabic",
+        "lines": 1809,
+        "skipped_empty_ref": 0,
+        "cer": 0.2606618648053266,
+        "wer": 0.6960450497642745,
+        "exact_match": 0.10337202874516307,
+        "char_total": 40401,
+        "word_total": 7636
+      },
+      {
+        "view": "ordered",
+        "script": "latin",
+        "lines": 1981,
+        "skipped_empty_ref": 0,
+        "cer": 0.25961745689655175,
+        "wer": 0.6880158972791195,
+        "exact_match": 0.14285714285714285,
+        "char_total": 37120,
+        "word_total": 6542
+      },
+      {
+        "view": "ordered",
+        "script": "mixed_ar_en",
+        "lines": 258,
+        "skipped_empty_ref": 0,
+        "cer": 0.4076586763153927,
+        "wer": 0.7980376124284546,
+        "exact_match": 0.050387596899224806,
+        "char_total": 6633,
+        "word_total": 1223
+      },
+      {
+        "view": "ordered",
+        "script": "numeric",
+        "lines": 472,
+        "skipped_empty_ref": 0,
+        "cer": 0.2133430021754895,
+        "wer": 0.8080495356037152,
+        "exact_match": 0.2648305084745763,
+        "char_total": 6895,
+        "word_total": 969
+      },
+      {
+        "view": "ordered",
+        "script": "other",
+        "lines": 3,
+        "skipped_empty_ref": 0,
+        "cer": 0.5740740740740741,
+        "wer": 3.0,
+        "exact_match": 0.3333333333333333,
+        "char_total": 54,
+        "word_total": 5
+      },
+      {
+        "view": "ordered",
+        "script": "all",
+        "lines": 4523,
+        "skipped_empty_ref": 0,
+        "cer": 0.26754333007694586,
+        "wer": 0.7077862595419847,
+        "exact_match": 0.13464514702630997,
+        "char_total": 91103,
+        "word_total": 16375
+      }
+    ]
+  },
+  "failed_lines": {
+    "tesseract:ara+eng": 0,
+    "tesseract:ara+eng@3": 0,
+    "easyocr": 0
+  }
+}
