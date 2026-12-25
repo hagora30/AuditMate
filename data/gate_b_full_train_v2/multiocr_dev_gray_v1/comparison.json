@@ -1,0 +1,320 @@
+{
+  "split": "train/dev",
+  "strategies": {
+    "paddle": {
+      "by_kind": {
+        "amount": {
+          "n": 331,
+          "correct": 319,
+          "exact": 0.9637462235649547
+        },
+        "currency": {
+          "n": 163,
+          "correct": 161,
+          "exact": 0.9877300613496932
+        },
+        "date": {
+          "n": 407,
+          "correct": 310,
+          "exact": 0.7616707616707616
+        },
+        "id": {
+          "n": 469,
+          "correct": 260,
+          "exact": 0.5543710021321961
+        },
+        "name": {
+          "n": 398,
+          "correct": 225,
+          "exact": 0.5653266331658291
+        }
+      },
+      "overall_exact": 0.7211538461538461
+    },
+    "easyocr": {
+      "by_kind": {
+        "amount": {
+          "n": 331,
+          "correct": 319,
+          "exact": 0.9637462235649547
+        },
+        "currency": {
+          "n": 163,
+          "correct": 161,
+          "exact": 0.9877300613496932
+        },
+        "date": {
+          "n": 407,
+          "correct": 310,
+          "exact": 0.7616707616707616
+        },
+        "id": {
+          "n": 469,
+          "correct": 260,
+          "exact": 0.5543710021321961
+        },
+        "name": {
+          "n": 398,
+          "correct": 323,
+          "exact": 0.8115577889447236
+        }
+      },
+      "overall_exact": 0.7765837104072398
+    },
+    "surya": {
+      "by_kind": {
+        "amount": {
+          "n": 331,
+          "correct": 319,
+          "exact": 0.9637462235649547
+        },
+        "currency": {
+          "n": 163,
+          "correct": 161,
+          "exact": 0.9877300613496932
+        },
+        "date": {
+          "n": 407,
+          "correct": 310,
+          "exact": 0.7616707616707616
+        },
+        "id": {
+          "n": 469,
+          "correct": 260,
+          "exact": 0.5543710021321961
+        },
+        "name": {
+          "n": 398,
+          "correct": 374,
+          "exact": 0.9396984924623115
+        }
+      },
+      "overall_exact": 0.8054298642533937
+    }
+  },
+  "paired_paddle_surya": {
+    "paddle_0_surya_1": 154,
+    "paddle_1_surya_1": 220,
+    "paddle_0_surya_0": 19,
+    "paddle_1_surya_0": 5
+  },
+  "review": {
+    "calibration": {
+      "paddle": {
+        "n": 731,
+        "accepted": 607,
+        "reviewed": 124,
+        "review_fraction": 0.16963064295485636,
+        "false_accepts": 92,
+        "silent_error_rate": 0.1515650741350906,
+        "silent_errors_per_1000_accepted": 151.5650741350906,
+        "false_rejections": 26,
+        "within_review_budget": true
+      },
+      "surya": {
+        "n": 731,
+        "accepted": 596,
+        "reviewed": 135,
+        "review_fraction": 0.18467852257181944,
+        "false_accepts": 38,
+        "silent_error_rate": 0.06375838926174497,
+        "silent_errors_per_1000_accepted": 63.758389261744966,
+        "false_rejections": 46,
+        "within_review_budget": true
+      },
+      "names": {
+        "paddle": {
+          "n": 166,
+          "accepted": 150,
+          "reviewed": 16,
+          "review_fraction": 0.0963855421686747,
+          "false_accepts": 57,
+          "silent_error_rate": 0.38,
+          "silent_errors_per_1000_accepted": 380.0,
+          "false_rejections": 2,
+          "within_review_budget": true
+        },
+        "surya": {
+          "n": 166,
+          "accepted": 139,
+          "reviewed": 27,
+          "review_fraction": 0.16265060240963855,
+          "false_accepts": 3,
+          "silent_error_rate": 0.02158273381294964,
+          "silent_errors_per_1000_accepted": 21.58273381294964,
+          "false_rejections": 22,
+          "within_review_budget": true
+        }
+      }
+    },
+    "check": {
+      "paddle": {
+        "n": 1037,
+        "accepted": 834,
+        "reviewed": 203,
+        "review_fraction": 0.19575699132111862,
+        "false_accepts": 132,
+        "silent_error_rate": 0.15827338129496402,
+        "silent_errors_per_1000_accepted": 158.27338129496403,
+        "false_rejections": 34,
+        "within_review_budget": true
+      },
+      "surya": {
+        "n": 1037,
+        "accepted": 821,
+        "reviewed": 216,
+        "review_fraction": 0.20829315332690454,
+        "false_accepts": 51,
+        "silent_error_rate": 0.06211936662606577,
+        "silent_errors_per_1000_accepted": 62.119366626065776,
+        "false_rejections": 52,
+        "within_review_budget": false
+      },
+      "names": {
+        "paddle": {
+          "n": 232,
+          "accepted": 212,
+          "reviewed": 20,
+          "review_fraction": 0.08620689655172414,
+          "false_accepts": 87,
+          "silent_error_rate": 0.41037735849056606,
+          "silent_errors_per_1000_accepted": 410.37735849056605,
+          "false_rejections": 5,
+          "within_review_budget": true
+        },
+        "surya": {
+          "n": 232,
+          "accepted": 199,
+          "reviewed": 33,
+          "review_fraction": 0.14224137931034483,
+          "false_accepts": 6,
+          "silent_error_rate": 0.03015075376884422,
+          "silent_errors_per_1000_accepted": 30.150753768844222,
+          "false_rejections": 23,
+          "within_review_budget": true
+        }
+      }
+    }
+  },
+  "surya_name_threshold": 0.95,
+  "calibration_grid": [
+    {
+      "threshold": 0,
+      "n": 731,
+      "accepted": 623,
+      "reviewed": 108,
+      "review_fraction": 0.14774281805745554,
+      "false_accepts": 43,
+      "silent_error_rate": 0.06902086677367576,
+      "silent_errors_per_1000_accepted": 69.02086677367576,
+      "false_rejections": 24,
+      "within_review_budget": true
+    },
+    {
+      "threshold": 0.3,
+      "n": 731,
+      "accepted": 623,
+      "reviewed": 108,
+      "review_fraction": 0.14774281805745554,
+      "false_accepts": 43,
+      "silent_error_rate": 0.06902086677367576,
+      "silent_errors_per_1000_accepted": 69.02086677367576,
+      "false_rejections": 24,
+      "within_review_budget": true
+    },
+    {
+      "threshold": 0.5,
+      "n": 731,
+      "accepted": 623,
+      "reviewed": 108,
+      "review_fraction": 0.14774281805745554,
+      "false_accepts": 43,
+      "silent_error_rate": 0.06902086677367576,
+      "silent_errors_per_1000_accepted": 69.02086677367576,
+      "false_rejections": 24,
+      "within_review_budget": true
+    },
+    {
+      "threshold": 0.7,
+      "n": 731,
+      "accepted": 622,
+      "reviewed": 109,
+      "review_fraction": 0.1491108071135431,
+      "false_accepts": 42,
+      "silent_error_rate": 0.06752411575562701,
+      "silent_errors_per_1000_accepted": 67.52411575562701,
+      "false_rejections": 24,
+      "within_review_budget": true
+    },
+    {
+      "threshold": 0.8,
+      "n": 731,
+      "accepted": 622,
+      "reviewed": 109,
+      "review_fraction": 0.1491108071135431,
+      "false_accepts": 42,
+      "silent_error_rate": 0.06752411575562701,
+      "silent_errors_per_1000_accepted": 67.52411575562701,
+      "false_rejections": 24,
+      "within_review_budget": true
+    },
+    {
+      "threshold": 0.9,
+      "n": 731,
+      "accepted": 620,
+      "reviewed": 111,
+      "review_fraction": 0.1518467852257182,
+      "false_accepts": 40,
+      "silent_error_rate": 0.06451612903225806,
+      "silent_errors_per_1000_accepted": 64.51612903225806,
+      "false_rejections": 24,
+      "within_review_budget": true
+    },
+    {
+      "threshold": 0.95,
+      "n": 731,
+      "accepted": 596,
+      "reviewed": 135,
+      "review_fraction": 0.18467852257181944,
+      "false_accepts": 38,
+      "silent_error_rate": 0.06375838926174497,
+      "silent_errors_per_1000_accepted": 63.758389261744966,
+      "false_rejections": 46,
+      "within_review_budget": true
+    },
+    {
+      "threshold": 0.99,
+      "n": 731,
+      "accepted": 460,
+      "reviewed": 271,
+      "review_fraction": 0.3707250341997264,
+      "false_accepts": 35,
+      "silent_error_rate": 0.07608695652173914,
+      "silent_errors_per_1000_accepted": 76.08695652173913,
+      "false_rejections": 179,
+      "within_review_budget": false
+    }
+  ],
+  "latency_names": {
+    "easyocr": {
+      "all_call_mean_ms": 435.2310095485487,
+      "warm_mean_ms": 407.98438589501495,
+      "p95_ms": 492.45509994216263,
+      "estimated_router_mean_ms": 109.58795527357033,
+      "within_historical_500ms_budget": true
+    },
+    "surya": {
+      "all_call_mean_ms": 1908.4906834101623,
+      "warm_mean_ms": 1899.9095413029213,
+      "p95_ms": 1975.2261000685394,
+      "estimated_router_mean_ms": 445.4398850543094,
+      "within_historical_500ms_budget": true
+    }
+  },
+  "notes": [
+    "Non-name decisions are unchanged; Surya token scores are uncalibrated.",
+    "Threshold selected on calibration only; check is not independent validation.",
+    "Warm time excludes first call. Router estimate uses prior 22.9 ms routed mean for non-name fields; no full router benchmark.",
+    "Gate B remains unaccepted."
+  ]
+}
