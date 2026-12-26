@@ -1,0 +1,3029 @@
+{
+  "fields": 2323,
+  "n_boot": 2000,
+  "seed": 0,
+  "cluster_by": "doc_id",
+  "clusters": 327,
+  "dropped_unshared": {},
+  "min_items": 20,
+  "intervals": [
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "all",
+      "group": "all",
+      "items": 2323,
+      "surface_exact": {
+        "point": 0.5217391304347826,
+        "lo": 0.488750907927074,
+        "hi": 0.5561199937517782
+      },
+      "canonical_exact": {
+        "point": 0.5273353422298752,
+        "lo": 0.494435905367272,
+        "hi": 0.5619752665125768
+      },
+      "canonical_reordered": {
+        "point": 0.5273353422298752,
+        "lo": 0.494435905367272,
+        "hi": 0.5619752665125768
+      },
+      "ms_per_field": 180.56913043478218
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "all",
+      "group": "all",
+      "items": 2323,
+      "surface_exact": {
+        "point": 0.5501506672406371,
+        "lo": 0.5212251812778506,
+        "hi": 0.5801305001759754
+      },
+      "canonical_exact": {
+        "point": 0.5755488592337494,
+        "lo": 0.5488585375467938,
+        "hi": 0.6036279324592967
+      },
+      "canonical_reordered": {
+        "point": 0.5755488592337494,
+        "lo": 0.5488585375467938,
+        "hi": 0.6036279324592967
+      },
+      "ms_per_field": 534.179117950926
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "all",
+      "group": "all",
+      "items": 2323,
+      "surface_exact": {
+        "point": 0.5398191993112355,
+        "lo": 0.5053758831906863,
+        "hi": 0.575042195303556
+      },
+      "canonical_exact": {
+        "point": 0.5471373224278949,
+        "lo": 0.5122946576297287,
+        "hi": 0.5815192373368062
+      },
+      "canonical_reordered": {
+        "point": 0.5471373224278949,
+        "lo": 0.5122946576297287,
+        "hi": 0.5815192373368062
+      },
+      "ms_per_field": 21.80858200602666
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "field",
+      "group": "buyer_name",
+      "items": 327,
+      "surface_exact": {
+        "point": 0.5657492354740061,
+        "lo": 0.5137614678899083,
+        "hi": 0.6146788990825688
+      },
+      "canonical_exact": {
+        "point": 0.5657492354740061,
+        "lo": 0.5137614678899083,
+        "hi": 0.6146788990825688
+      },
+      "canonical_reordered": {
+        "point": 0.5657492354740061,
+        "lo": 0.5137614678899083,
+        "hi": 0.6146788990825688
+      },
+      "ms_per_field": 177.66896024464825
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "field",
+      "group": "buyer_name",
+      "items": 327,
+      "surface_exact": {
+        "point": 0.7308868501529052,
+        "lo": 0.6850152905198776,
+        "hi": 0.7767584097859327
+      },
+      "canonical_exact": {
+        "point": 0.7308868501529052,
+        "lo": 0.6850152905198776,
+        "hi": 0.7767584097859327
+      },
+      "canonical_reordered": {
+        "point": 0.7308868501529052,
+        "lo": 0.6850152905198776,
+        "hi": 0.7767584097859327
+      },
+      "ms_per_field": 605.8062048929662
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "field",
+      "group": "buyer_name",
+      "items": 327,
+      "surface_exact": {
+        "point": 0.581039755351682,
+        "lo": 0.5290519877675841,
+        "hi": 0.636085626911315
+      },
+      "canonical_exact": {
+        "point": 0.581039755351682,
+        "lo": 0.5290519877675841,
+        "hi": 0.636085626911315
+      },
+      "canonical_reordered": {
+        "point": 0.581039755351682,
+        "lo": 0.5290519877675841,
+        "hi": 0.636085626911315
+      },
+      "ms_per_field": 21.74180428134556
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "field",
+      "group": "currency",
+      "items": 205,
+      "surface_exact": {
+        "point": 0.4634146341463415,
+        "lo": 0.3951219512195122,
+        "hi": 0.5317073170731708
+      },
+      "canonical_exact": {
+        "point": 0.4634146341463415,
+        "lo": 0.3951219512195122,
+        "hi": 0.5317073170731708
+      },
+      "canonical_reordered": {
+        "point": 0.4634146341463415,
+        "lo": 0.3951219512195122,
+        "hi": 0.5317073170731708
+      },
+      "ms_per_field": 170.53141951219507
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "field",
+      "group": "currency",
+      "items": 205,
+      "surface_exact": {
+        "point": 0.6390243902439025,
+        "lo": 0.5707317073170731,
+        "hi": 0.7073170731707317
+      },
+      "canonical_exact": {
+        "point": 0.6439024390243903,
+        "lo": 0.5756097560975609,
+        "hi": 0.7074390243902432
+      },
+      "canonical_reordered": {
+        "point": 0.6439024390243903,
+        "lo": 0.5756097560975609,
+        "hi": 0.7074390243902432
+      },
+      "ms_per_field": 347.9229463414636
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "field",
+      "group": "currency",
+      "items": 205,
+      "surface_exact": {
+        "point": 0.6341463414634146,
+        "lo": 0.5658536585365853,
+        "hi": 0.7024390243902439
+      },
+      "canonical_exact": {
+        "point": 0.6439024390243903,
+        "lo": 0.5756097560975609,
+        "hi": 0.7121951219512195
+      },
+      "canonical_reordered": {
+        "point": 0.6439024390243903,
+        "lo": 0.5756097560975609,
+        "hi": 0.7121951219512195
+      },
+      "ms_per_field": 21.20633658536585
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "field",
+      "group": "delivery_date",
+      "items": 122,
+      "surface_exact": {
+        "point": 0.5081967213114754,
+        "lo": 0.4180327868852459,
+        "hi": 0.5901639344262295
+      },
+      "canonical_exact": {
+        "point": 0.5327868852459017,
+        "lo": 0.4426229508196721,
+        "hi": 0.6229508196721312
+      },
+      "canonical_reordered": {
+        "point": 0.5327868852459017,
+        "lo": 0.4426229508196721,
+        "hi": 0.6229508196721312
+      },
+      "ms_per_field": 186.42702459016394
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "field",
+      "group": "delivery_date",
+      "items": 122,
+      "surface_exact": {
+        "point": 0.680327868852459,
+        "lo": 0.5983606557377049,
+        "hi": 0.7622950819672131
+      },
+      "canonical_exact": {
+        "point": 0.7786885245901639,
+        "lo": 0.7049180327868853,
+        "hi": 0.8524590163934426
+      },
+      "canonical_reordered": {
+        "point": 0.7786885245901639,
+        "lo": 0.7049180327868853,
+        "hi": 0.8524590163934426
+      },
+      "ms_per_field": 483.2401557377049
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "field",
+      "group": "delivery_date",
+      "items": 122,
+      "surface_exact": {
+        "point": 0.639344262295082,
+        "lo": 0.5491803278688525,
+        "hi": 0.7213114754098361
+      },
+      "canonical_exact": {
+        "point": 0.6639344262295082,
+        "lo": 0.5819672131147541,
+        "hi": 0.7459016393442623
+      },
+      "canonical_reordered": {
+        "point": 0.6639344262295082,
+        "lo": 0.5819672131147541,
+        "hi": 0.7459016393442623
+      },
+      "ms_per_field": 21.662540983606554
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "field",
+      "group": "delivery_number",
+      "items": 122,
+      "surface_exact": {
+        "point": 0.5983606557377049,
+        "lo": 0.5081967213114754,
+        "hi": 0.680327868852459
+      },
+      "canonical_exact": {
+        "point": 0.5983606557377049,
+        "lo": 0.5081967213114754,
+        "hi": 0.680327868852459
+      },
+      "canonical_reordered": {
+        "point": 0.5983606557377049,
+        "lo": 0.5081967213114754,
+        "hi": 0.680327868852459
+      },
+      "ms_per_field": 196.0885655737705
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "field",
+      "group": "delivery_number",
+      "items": 122,
+      "surface_exact": {
+        "point": 0.5491803278688525,
+        "lo": 0.45901639344262296,
+        "hi": 0.6311475409836066
+      },
+      "canonical_exact": {
+        "point": 0.5491803278688525,
+        "lo": 0.45901639344262296,
+        "hi": 0.6311475409836066
+      },
+      "canonical_reordered": {
+        "point": 0.5491803278688525,
+        "lo": 0.45901639344262296,
+        "hi": 0.6311475409836066
+      },
+      "ms_per_field": 642.3800901639344
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "field",
+      "group": "delivery_number",
+      "items": 122,
+      "surface_exact": {
+        "point": 0.5819672131147541,
+        "lo": 0.4918032786885246,
+        "hi": 0.6639344262295082
+      },
+      "canonical_exact": {
+        "point": 0.5819672131147541,
+        "lo": 0.4918032786885246,
+        "hi": 0.6639344262295082
+      },
+      "canonical_reordered": {
+        "point": 0.5819672131147541,
+        "lo": 0.4918032786885246,
+        "hi": 0.6639344262295082
+      },
+      "ms_per_field": 21.759311475409838
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "field",
+      "group": "due_date",
+      "items": 70,
+      "surface_exact": {
+        "point": 0.44285714285714284,
+        "lo": 0.32857142857142857,
+        "hi": 0.5571428571428572
+      },
+      "canonical_exact": {
+        "point": 0.45714285714285713,
+        "lo": 0.34285714285714286,
+        "hi": 0.5714285714285714
+      },
+      "canonical_reordered": {
+        "point": 0.45714285714285713,
+        "lo": 0.34285714285714286,
+        "hi": 0.5714285714285714
+      },
+      "ms_per_field": 180.93507142857143
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "field",
+      "group": "due_date",
+      "items": 70,
+      "surface_exact": {
+        "point": 0.5714285714285714,
+        "lo": 0.45714285714285713,
+        "hi": 0.6857142857142857
+      },
+      "canonical_exact": {
+        "point": 0.6714285714285714,
+        "lo": 0.5571428571428572,
+        "hi": 0.7714285714285715
+      },
+      "canonical_reordered": {
+        "point": 0.6714285714285714,
+        "lo": 0.5571428571428572,
+        "hi": 0.7714285714285715
+      },
+      "ms_per_field": 458.63552857142867
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "field",
+      "group": "due_date",
+      "items": 70,
+      "surface_exact": {
+        "point": 0.5428571428571428,
+        "lo": 0.42857142857142855,
+        "hi": 0.6571428571428571
+      },
+      "canonical_exact": {
+        "point": 0.5571428571428572,
+        "lo": 0.44285714285714284,
+        "hi": 0.6714285714285714
+      },
+      "canonical_reordered": {
+        "point": 0.5571428571428572,
+        "lo": 0.44285714285714284,
+        "hi": 0.6714285714285714
+      },
+      "ms_per_field": 20.583614285714276
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "field",
+      "group": "invoice_date",
+      "items": 104,
+      "surface_exact": {
+        "point": 0.4423076923076923,
+        "lo": 0.34615384615384615,
+        "hi": 0.5384615384615384
+      },
+      "canonical_exact": {
+        "point": 0.4423076923076923,
+        "lo": 0.34615384615384615,
+        "hi": 0.5384615384615384
+      },
+      "canonical_reordered": {
+        "point": 0.4423076923076923,
+        "lo": 0.34615384615384615,
+        "hi": 0.5384615384615384
+      },
+      "ms_per_field": 178.75294230769234
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "field",
+      "group": "invoice_date",
+      "items": 104,
+      "surface_exact": {
+        "point": 0.6538461538461539,
+        "lo": 0.5576923076923077,
+        "hi": 0.7403846153846154
+      },
+      "canonical_exact": {
+        "point": 0.7692307692307693,
+        "lo": 0.6826923076923077,
+        "hi": 0.8461538461538461
+      },
+      "canonical_reordered": {
+        "point": 0.7692307692307693,
+        "lo": 0.6826923076923077,
+        "hi": 0.8461538461538461
+      },
+      "ms_per_field": 464.34912499999996
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "field",
+      "group": "invoice_date",
+      "items": 104,
+      "surface_exact": {
+        "point": 0.5961538461538461,
+        "lo": 0.5,
+        "hi": 0.6923076923076923
+      },
+      "canonical_exact": {
+        "point": 0.6057692307692307,
+        "lo": 0.5096153846153846,
+        "hi": 0.7019230769230769
+      },
+      "canonical_reordered": {
+        "point": 0.6057692307692307,
+        "lo": 0.5096153846153846,
+        "hi": 0.7019230769230769
+      },
+      "ms_per_field": 20.25786538461538
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "field",
+      "group": "invoice_number",
+      "items": 104,
+      "surface_exact": {
+        "point": 0.5288461538461539,
+        "lo": 0.4326923076923077,
+        "hi": 0.625
+      },
+      "canonical_exact": {
+        "point": 0.5288461538461539,
+        "lo": 0.4326923076923077,
+        "hi": 0.625
+      },
+      "canonical_reordered": {
+        "point": 0.5288461538461539,
+        "lo": 0.4326923076923077,
+        "hi": 0.625
+      },
+      "ms_per_field": 184.92534615384616
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "field",
+      "group": "invoice_number",
+      "items": 104,
+      "surface_exact": {
+        "point": 0.33653846153846156,
+        "lo": 0.25,
+        "hi": 0.4230769230769231
+      },
+      "canonical_exact": {
+        "point": 0.33653846153846156,
+        "lo": 0.25,
+        "hi": 0.4230769230769231
+      },
+      "canonical_reordered": {
+        "point": 0.33653846153846156,
+        "lo": 0.25,
+        "hi": 0.4230769230769231
+      },
+      "ms_per_field": 536.5560769230767
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "field",
+      "group": "invoice_number",
+      "items": 104,
+      "surface_exact": {
+        "point": 0.5865384615384616,
+        "lo": 0.49038461538461536,
+        "hi": 0.6826923076923077
+      },
+      "canonical_exact": {
+        "point": 0.5865384615384616,
+        "lo": 0.49038461538461536,
+        "hi": 0.6826923076923077
+      },
+      "canonical_reordered": {
+        "point": 0.5865384615384616,
+        "lo": 0.49038461538461536,
+        "hi": 0.6826923076923077
+      },
+      "ms_per_field": 21.234596153846155
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "field",
+      "group": "po_date",
+      "items": 101,
+      "surface_exact": {
+        "point": 0.4158415841584158,
+        "lo": 0.31683168316831684,
+        "hi": 0.5148514851485149
+      },
+      "canonical_exact": {
+        "point": 0.42574257425742573,
+        "lo": 0.32673267326732675,
+        "hi": 0.5247524752475248
+      },
+      "canonical_reordered": {
+        "point": 0.42574257425742573,
+        "lo": 0.32673267326732675,
+        "hi": 0.5247524752475248
+      },
+      "ms_per_field": 184.6452475247525
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "field",
+      "group": "po_date",
+      "items": 101,
+      "surface_exact": {
+        "point": 0.6435643564356436,
+        "lo": 0.5544554455445545,
+        "hi": 0.7326732673267327
+      },
+      "canonical_exact": {
+        "point": 0.6831683168316832,
+        "lo": 0.594059405940594,
+        "hi": 0.7722772277227723
+      },
+      "canonical_reordered": {
+        "point": 0.6831683168316832,
+        "lo": 0.594059405940594,
+        "hi": 0.7722772277227723
+      },
+      "ms_per_field": 471.9970495049508
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "field",
+      "group": "po_date",
+      "items": 101,
+      "surface_exact": {
+        "point": 0.5742574257425742,
+        "lo": 0.4752475247524752,
+        "hi": 0.6732673267326733
+      },
+      "canonical_exact": {
+        "point": 0.5742574257425742,
+        "lo": 0.4752475247524752,
+        "hi": 0.6732673267326733
+      },
+      "canonical_reordered": {
+        "point": 0.5742574257425742,
+        "lo": 0.4752475247524752,
+        "hi": 0.6732673267326733
+      },
+      "ms_per_field": 22.56185148514851
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "field",
+      "group": "po_number",
+      "items": 327,
+      "surface_exact": {
+        "point": 0.5565749235474006,
+        "lo": 0.5045871559633027,
+        "hi": 0.6116207951070336
+      },
+      "canonical_exact": {
+        "point": 0.5565749235474006,
+        "lo": 0.5045871559633027,
+        "hi": 0.6116207951070336
+      },
+      "canonical_reordered": {
+        "point": 0.5565749235474006,
+        "lo": 0.5045871559633027,
+        "hi": 0.6116207951070336
+      },
+      "ms_per_field": 190.222400611621
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "field",
+      "group": "po_number",
+      "items": 327,
+      "surface_exact": {
+        "point": 0.1559633027522936,
+        "lo": 0.11926605504587157,
+        "hi": 0.19571865443425077
+      },
+      "canonical_exact": {
+        "point": 0.1559633027522936,
+        "lo": 0.11926605504587157,
+        "hi": 0.19571865443425077
+      },
+      "canonical_reordered": {
+        "point": 0.1559633027522936,
+        "lo": 0.11926605504587157,
+        "hi": 0.19571865443425077
+      },
+      "ms_per_field": 591.5882905198779
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "field",
+      "group": "po_number",
+      "items": 327,
+      "surface_exact": {
+        "point": 0.5504587155963303,
+        "lo": 0.4954128440366973,
+        "hi": 0.6025229357798161
+      },
+      "canonical_exact": {
+        "point": 0.5504587155963303,
+        "lo": 0.4954128440366973,
+        "hi": 0.6025229357798161
+      },
+      "canonical_reordered": {
+        "point": 0.5504587155963303,
+        "lo": 0.4954128440366973,
+        "hi": 0.6025229357798161
+      },
+      "ms_per_field": 21.131938837920483
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "field",
+      "group": "requested_delivery_date",
+      "items": 101,
+      "surface_exact": {
+        "point": 0.4158415841584158,
+        "lo": 0.31683168316831684,
+        "hi": 0.5148514851485149
+      },
+      "canonical_exact": {
+        "point": 0.45544554455445546,
+        "lo": 0.3564356435643564,
+        "hi": 0.5544554455445545
+      },
+      "canonical_reordered": {
+        "point": 0.45544554455445546,
+        "lo": 0.3564356435643564,
+        "hi": 0.5544554455445545
+      },
+      "ms_per_field": 184.94637623762387
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "field",
+      "group": "requested_delivery_date",
+      "items": 101,
+      "surface_exact": {
+        "point": 0.6138613861386139,
+        "lo": 0.5247524752475248,
+        "hi": 0.7029702970297029
+      },
+      "canonical_exact": {
+        "point": 0.7227722772277227,
+        "lo": 0.6336633663366337,
+        "hi": 0.8118811881188119
+      },
+      "canonical_reordered": {
+        "point": 0.7227722772277227,
+        "lo": 0.6336633663366337,
+        "hi": 0.8118811881188119
+      },
+      "ms_per_field": 462.5005742574259
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "field",
+      "group": "requested_delivery_date",
+      "items": 101,
+      "surface_exact": {
+        "point": 0.5544554455445545,
+        "lo": 0.45544554455445546,
+        "hi": 0.6534653465346535
+      },
+      "canonical_exact": {
+        "point": 0.5742574257425742,
+        "lo": 0.4752475247524752,
+        "hi": 0.6732673267326733
+      },
+      "canonical_reordered": {
+        "point": 0.5742574257425742,
+        "lo": 0.4752475247524752,
+        "hi": 0.6732673267326733
+      },
+      "ms_per_field": 21.90673267326733
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "field",
+      "group": "subtotal",
+      "items": 104,
+      "surface_exact": {
+        "point": 0.5096153846153846,
+        "lo": 0.41346153846153844,
+        "hi": 0.6057692307692307
+      },
+      "canonical_exact": {
+        "point": 0.5288461538461539,
+        "lo": 0.4326923076923077,
+        "hi": 0.625
+      },
+      "canonical_reordered": {
+        "point": 0.5288461538461539,
+        "lo": 0.4326923076923077,
+        "hi": 0.625
+      },
+      "ms_per_field": 172.4316057692308
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "field",
+      "group": "subtotal",
+      "items": 104,
+      "surface_exact": {
+        "point": 0.5673076923076923,
+        "lo": 0.47115384615384615,
+        "hi": 0.6634615384615384
+      },
+      "canonical_exact": {
+        "point": 0.6057692307692307,
+        "lo": 0.5096153846153846,
+        "hi": 0.6923076923076923
+      },
+      "canonical_reordered": {
+        "point": 0.6057692307692307,
+        "lo": 0.5096153846153846,
+        "hi": 0.6923076923076923
+      },
+      "ms_per_field": 372.64617307692276
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "field",
+      "group": "subtotal",
+      "items": 104,
+      "surface_exact": {
+        "point": 0.5673076923076923,
+        "lo": 0.47115384615384615,
+        "hi": 0.6634615384615384
+      },
+      "canonical_exact": {
+        "point": 0.5865384615384616,
+        "lo": 0.49038461538461536,
+        "hi": 0.6730769230769231
+      },
+      "canonical_reordered": {
+        "point": 0.5865384615384616,
+        "lo": 0.49038461538461536,
+        "hi": 0.6730769230769231
+      },
+      "ms_per_field": 20.700451923076916
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "field",
+      "group": "tax_total",
+      "items": 104,
+      "surface_exact": {
+        "point": 0.5096153846153846,
+        "lo": 0.41346153846153844,
+        "hi": 0.6057692307692307
+      },
+      "canonical_exact": {
+        "point": 0.5192307692307693,
+        "lo": 0.4230769230769231,
+        "hi": 0.6153846153846154
+      },
+      "canonical_reordered": {
+        "point": 0.5192307692307693,
+        "lo": 0.4230769230769231,
+        "hi": 0.6153846153846154
+      },
+      "ms_per_field": 175.83641346153843
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "field",
+      "group": "tax_total",
+      "items": 104,
+      "surface_exact": {
+        "point": 0.5576923076923077,
+        "lo": 0.46153846153846156,
+        "hi": 0.6538461538461539
+      },
+      "canonical_exact": {
+        "point": 0.5865384615384616,
+        "lo": 0.49038461538461536,
+        "hi": 0.6826923076923077
+      },
+      "canonical_reordered": {
+        "point": 0.5865384615384616,
+        "lo": 0.49038461538461536,
+        "hi": 0.6826923076923077
+      },
+      "ms_per_field": 339.2107980769231
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "field",
+      "group": "tax_total",
+      "items": 104,
+      "surface_exact": {
+        "point": 0.5961538461538461,
+        "lo": 0.5,
+        "hi": 0.6923076923076923
+      },
+      "canonical_exact": {
+        "point": 0.625,
+        "lo": 0.5288461538461539,
+        "hi": 0.7211538461538461
+      },
+      "canonical_reordered": {
+        "point": 0.625,
+        "lo": 0.5288461538461539,
+        "hi": 0.7211538461538461
+      },
+      "ms_per_field": 20.158269230769232
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "field",
+      "group": "total",
+      "items": 205,
+      "surface_exact": {
+        "point": 0.4292682926829268,
+        "lo": 0.36097560975609755,
+        "hi": 0.5024390243902439
+      },
+      "canonical_exact": {
+        "point": 0.43414634146341463,
+        "lo": 0.36585365853658536,
+        "hi": 0.5073170731707317
+      },
+      "canonical_reordered": {
+        "point": 0.43414634146341463,
+        "lo": 0.36585365853658536,
+        "hi": 0.5073170731707317
+      },
+      "ms_per_field": 177.87627317073174
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "field",
+      "group": "total",
+      "items": 205,
+      "surface_exact": {
+        "point": 0.5560975609756098,
+        "lo": 0.4878048780487805,
+        "hi": 0.6292682926829268
+      },
+      "canonical_exact": {
+        "point": 0.5756097560975609,
+        "lo": 0.5073170731707317,
+        "hi": 0.6439024390243903
+      },
+      "canonical_reordered": {
+        "point": 0.5756097560975609,
+        "lo": 0.5073170731707317,
+        "hi": 0.6439024390243903
+      },
+      "ms_per_field": 386.1742780487805
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "field",
+      "group": "total",
+      "items": 205,
+      "surface_exact": {
+        "point": 0.5853658536585366,
+        "lo": 0.5170731707317073,
+        "hi": 0.6536585365853659
+      },
+      "canonical_exact": {
+        "point": 0.6,
+        "lo": 0.5317073170731708,
+        "hi": 0.6682926829268293
+      },
+      "canonical_reordered": {
+        "point": 0.6,
+        "lo": 0.5317073170731708,
+        "hi": 0.6682926829268293
+      },
+      "ms_per_field": 21.12767317073172
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "field",
+      "group": "vendor_name",
+      "items": 327,
+      "surface_exact": {
+        "point": 0.6269113149847095,
+        "lo": 0.5749235474006116,
+        "hi": 0.6788990825688074
+      },
+      "canonical_exact": {
+        "point": 0.6269113149847095,
+        "lo": 0.5749235474006116,
+        "hi": 0.6788990825688074
+      },
+      "canonical_reordered": {
+        "point": 0.6269113149847095,
+        "lo": 0.5749235474006116,
+        "hi": 0.6788990825688074
+      },
+      "ms_per_field": 174.41746483180427
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "field",
+      "group": "vendor_name",
+      "items": 327,
+      "surface_exact": {
+        "point": 0.6299694189602446,
+        "lo": 0.5749235474006116,
+        "hi": 0.6820336391437304
+      },
+      "canonical_exact": {
+        "point": 0.6330275229357798,
+        "lo": 0.5779816513761468,
+        "hi": 0.6880733944954128
+      },
+      "canonical_reordered": {
+        "point": 0.6330275229357798,
+        "lo": 0.5779816513761468,
+        "hi": 0.6880733944954128
+      },
+      "ms_per_field": 785.6834159021406
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "field",
+      "group": "vendor_name",
+      "items": 327,
+      "surface_exact": {
+        "point": 0.27217125382262997,
+        "lo": 0.22324159021406728,
+        "hi": 0.3241590214067278
+      },
+      "canonical_exact": {
+        "point": 0.27217125382262997,
+        "lo": 0.22324159021406728,
+        "hi": 0.3241590214067278
+      },
+      "canonical_reordered": {
+        "point": 0.27217125382262997,
+        "lo": 0.22324159021406728,
+        "hi": 0.3241590214067278
+      },
+      "ms_per_field": 24.981593272171285
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "length_class",
+      "group": "long",
+      "items": 532,
+      "surface_exact": {
+        "point": 0.6071428571428571,
+        "lo": 0.564545675544271,
+        "hi": 0.6515151515151515
+      },
+      "canonical_exact": {
+        "point": 0.6071428571428571,
+        "lo": 0.564545675544271,
+        "hi": 0.6515151515151515
+      },
+      "canonical_reordered": {
+        "point": 0.6071428571428571,
+        "lo": 0.564545675544271,
+        "hi": 0.6515151515151515
+      },
+      "ms_per_field": 178.03178947368417
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "length_class",
+      "group": "long",
+      "items": 532,
+      "surface_exact": {
+        "point": 0.6484962406015038,
+        "lo": 0.6084452975047985,
+        "hi": 0.6877350407167772
+      },
+      "canonical_exact": {
+        "point": 0.650375939849624,
+        "lo": 0.6107874067863919,
+        "hi": 0.6896700072525879
+      },
+      "canonical_reordered": {
+        "point": 0.650375939849624,
+        "lo": 0.6107874067863919,
+        "hi": 0.6896700072525879
+      },
+      "ms_per_field": 752.2312387218044
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "length_class",
+      "group": "long",
+      "items": 532,
+      "surface_exact": {
+        "point": 0.34210526315789475,
+        "lo": 0.29699248120300753,
+        "hi": 0.3900230131067358
+      },
+      "canonical_exact": {
+        "point": 0.34398496240601506,
+        "lo": 0.29867611117788684,
+        "hi": 0.3918687750942834
+      },
+      "canonical_reordered": {
+        "point": 0.34398496240601506,
+        "lo": 0.29867611117788684,
+        "hi": 0.3918687750942834
+      },
+      "ms_per_field": 23.83792857142858
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "length_class",
+      "group": "short",
+      "items": 1791,
+      "surface_exact": {
+        "point": 0.4963707426018984,
+        "lo": 0.45678311275264183,
+        "hi": 0.5373560432065541
+      },
+      "canonical_exact": {
+        "point": 0.5036292573981016,
+        "lo": 0.4636982034975676,
+        "hi": 0.5448009837774329
+      },
+      "canonical_reordered": {
+        "point": 0.5036292573981016,
+        "lo": 0.4636982034975676,
+        "hi": 0.5448009837774329
+      },
+      "ms_per_field": 181.32282412060272
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "length_class",
+      "group": "short",
+      "items": 1791,
+      "surface_exact": {
+        "point": 0.5209380234505863,
+        "lo": 0.4855230808759152,
+        "hi": 0.5566971414640093
+      },
+      "canonical_exact": {
+        "point": 0.553322166387493,
+        "lo": 0.5214235833998404,
+        "hi": 0.585607753221004
+      },
+      "canonical_reordered": {
+        "point": 0.553322166387493,
+        "lo": 0.5214235833998404,
+        "hi": 0.585607753221004
+      },
+      "ms_per_field": 469.4087504187606
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "length_class",
+      "group": "short",
+      "items": 1791,
+      "surface_exact": {
+        "point": 0.5985482970407594,
+        "lo": 0.5585147937683902,
+        "hi": 0.6421655857866795
+      },
+      "canonical_exact": {
+        "point": 0.6074818537130094,
+        "lo": 0.5675312491257604,
+        "hi": 0.6498568137856862
+      },
+      "canonical_reordered": {
+        "point": 0.6074818537130094,
+        "lo": 0.5675312491257604,
+        "hi": 0.6498568137856862
+      },
+      "ms_per_field": 21.20578336125069
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "kind",
+      "group": "amount",
+      "items": 413,
+      "surface_exact": {
+        "point": 0.46973365617433416,
+        "lo": 0.405152224824356,
+        "hi": 0.5386576206542467
+      },
+      "canonical_exact": {
+        "point": 0.4794188861985472,
+        "lo": 0.41561631064149956,
+        "hi": 0.5459061801935963
+      },
+      "canonical_reordered": {
+        "point": 0.4794188861985472,
+        "lo": 0.41561631064149956,
+        "hi": 0.5459061801935963
+      },
+      "ms_per_field": 175.99154963680408
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "kind",
+      "group": "amount",
+      "items": 413,
+      "surface_exact": {
+        "point": 0.559322033898305,
+        "lo": 0.4846299023341627,
+        "hi": 0.6322592976737293
+      },
+      "canonical_exact": {
+        "point": 0.585956416464891,
+        "lo": 0.5156589124996406,
+        "hi": 0.6566159800793216
+      },
+      "canonical_reordered": {
+        "point": 0.585956416464891,
+        "lo": 0.5156589124996406,
+        "hi": 0.6566159800793216
+      },
+      "ms_per_field": 370.941530266344
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "kind",
+      "group": "amount",
+      "items": 413,
+      "surface_exact": {
+        "point": 0.5835351089588378,
+        "lo": 0.5139222969741415,
+        "hi": 0.6560235229726755
+      },
+      "canonical_exact": {
+        "point": 0.6029055690072639,
+        "lo": 0.5345224614904043,
+        "hi": 0.6730310262529833
+      },
+      "canonical_reordered": {
+        "point": 0.6029055690072639,
+        "lo": 0.5345224614904043,
+        "hi": 0.6730310262529833
+      },
+      "ms_per_field": 20.775980629539962
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "kind",
+      "group": "currency",
+      "items": 205,
+      "surface_exact": {
+        "point": 0.4634146341463415,
+        "lo": 0.3951219512195122,
+        "hi": 0.5317073170731708
+      },
+      "canonical_exact": {
+        "point": 0.4634146341463415,
+        "lo": 0.3951219512195122,
+        "hi": 0.5317073170731708
+      },
+      "canonical_reordered": {
+        "point": 0.4634146341463415,
+        "lo": 0.3951219512195122,
+        "hi": 0.5317073170731708
+      },
+      "ms_per_field": 170.53141951219507
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "kind",
+      "group": "currency",
+      "items": 205,
+      "surface_exact": {
+        "point": 0.6390243902439025,
+        "lo": 0.5707317073170731,
+        "hi": 0.7073170731707317
+      },
+      "canonical_exact": {
+        "point": 0.6439024390243903,
+        "lo": 0.5756097560975609,
+        "hi": 0.7074390243902432
+      },
+      "canonical_reordered": {
+        "point": 0.6439024390243903,
+        "lo": 0.5756097560975609,
+        "hi": 0.7074390243902432
+      },
+      "ms_per_field": 347.9229463414636
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "kind",
+      "group": "currency",
+      "items": 205,
+      "surface_exact": {
+        "point": 0.6341463414634146,
+        "lo": 0.5658536585365853,
+        "hi": 0.7024390243902439
+      },
+      "canonical_exact": {
+        "point": 0.6439024390243903,
+        "lo": 0.5756097560975609,
+        "hi": 0.7121951219512195
+      },
+      "canonical_reordered": {
+        "point": 0.6439024390243903,
+        "lo": 0.5756097560975609,
+        "hi": 0.7121951219512195
+      },
+      "ms_per_field": 21.20633658536585
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "kind",
+      "group": "date",
+      "items": 498,
+      "surface_exact": {
+        "point": 0.44779116465863456,
+        "lo": 0.39788888888888885,
+        "hi": 0.5010023088773896
+      },
+      "canonical_exact": {
+        "point": 0.46586345381526106,
+        "lo": 0.41547550796221755,
+        "hi": 0.5198432460633656
+      },
+      "canonical_reordered": {
+        "point": 0.46586345381526106,
+        "lo": 0.41547550796221755,
+        "hi": 0.5198432460633656
+      },
+      "ms_per_field": 183.3907871485943
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "kind",
+      "group": "date",
+      "items": 498,
+      "surface_exact": {
+        "point": 0.6385542168674698,
+        "lo": 0.5879875,
+        "hi": 0.692011425276807
+      },
+      "canonical_exact": {
+        "point": 0.7309236947791165,
+        "lo": 0.6861008794703707,
+        "hi": 0.7759344550455924
+      },
+      "canonical_reordered": {
+        "point": 0.7309236947791165,
+        "lo": 0.6861008794703707,
+        "hi": 0.7759344550455924
+      },
+      "ms_per_field": 469.3501104417674
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "kind",
+      "group": "date",
+      "items": 498,
+      "surface_exact": {
+        "point": 0.5863453815261044,
+        "lo": 0.531311553030303,
+        "hi": 0.6392236662106702
+      },
+      "canonical_exact": {
+        "point": 0.6004016064257028,
+        "lo": 0.5461759538152611,
+        "hi": 0.6536259972903807
+      },
+      "canonical_reordered": {
+        "point": 0.6004016064257028,
+        "lo": 0.5461759538152611,
+        "hi": 0.6536259972903807
+      },
+      "ms_per_field": 21.449453815261048
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "kind",
+      "group": "id",
+      "items": 553,
+      "surface_exact": {
+        "point": 0.5605786618444847,
+        "lo": 0.5081059401647637,
+        "hi": 0.6140067617672312
+      },
+      "canonical_exact": {
+        "point": 0.5605786618444847,
+        "lo": 0.5081059401647637,
+        "hi": 0.6140067617672312
+      },
+      "canonical_reordered": {
+        "point": 0.5605786618444847,
+        "lo": 0.5081059401647637,
+        "hi": 0.6140067617672312
+      },
+      "ms_per_field": 190.52037251356248
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "kind",
+      "group": "id",
+      "items": 553,
+      "surface_exact": {
+        "point": 0.2766726943942134,
+        "lo": 0.23626300431362598,
+        "hi": 0.31627519496447826
+      },
+      "canonical_exact": {
+        "point": 0.2766726943942134,
+        "lo": 0.23626300431362598,
+        "hi": 0.31627519496447826
+      },
+      "canonical_reordered": {
+        "point": 0.2766726943942134,
+        "lo": 0.23626300431362598,
+        "hi": 0.31627519496447826
+      },
+      "ms_per_field": 592.444075949367
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "kind",
+      "group": "id",
+      "items": 553,
+      "surface_exact": {
+        "point": 0.5641952983725136,
+        "lo": 0.5126777505064671,
+        "hi": 0.6159331672356053
+      },
+      "canonical_exact": {
+        "point": 0.5641952983725136,
+        "lo": 0.5126777505064671,
+        "hi": 0.6159331672356053
+      },
+      "canonical_reordered": {
+        "point": 0.5641952983725136,
+        "lo": 0.5126777505064671,
+        "hi": 0.6159331672356053
+      },
+      "ms_per_field": 21.289652802893304
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "kind",
+      "group": "name",
+      "items": 654,
+      "surface_exact": {
+        "point": 0.5963302752293578,
+        "lo": 0.5596330275229358,
+        "hi": 0.6345948012232414
+      },
+      "canonical_exact": {
+        "point": 0.5963302752293578,
+        "lo": 0.5596330275229358,
+        "hi": 0.6345948012232414
+      },
+      "canonical_reordered": {
+        "point": 0.5963302752293578,
+        "lo": 0.5596330275229358,
+        "hi": 0.6345948012232414
+      },
+      "ms_per_field": 176.04321253822621
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "kind",
+      "group": "name",
+      "items": 654,
+      "surface_exact": {
+        "point": 0.6804281345565749,
+        "lo": 0.6467889908256881,
+        "hi": 0.7141055045871557
+      },
+      "canonical_exact": {
+        "point": 0.6819571865443425,
+        "lo": 0.6483180428134556,
+        "hi": 0.7171253822629969
+      },
+      "canonical_reordered": {
+        "point": 0.6819571865443425,
+        "lo": 0.6483180428134556,
+        "hi": 0.7171253822629969
+      },
+      "ms_per_field": 695.7448103975537
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "kind",
+      "group": "name",
+      "items": 654,
+      "surface_exact": {
+        "point": 0.42660550458715596,
+        "lo": 0.38837920489296635,
+        "hi": 0.46788990825688076
+      },
+      "canonical_exact": {
+        "point": 0.42660550458715596,
+        "lo": 0.38837920489296635,
+        "hi": 0.46788990825688076
+      },
+      "canonical_reordered": {
+        "point": 0.42660550458715596,
+        "lo": 0.38837920489296635,
+        "hi": 0.46788990825688076
+      },
+      "ms_per_field": 23.361698776758413
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "level",
+      "group": "clean",
+      "items": 369,
+      "surface_exact": {
+        "point": 0.5528455284552846,
+        "lo": 0.4617363507205196,
+        "hi": 0.6482069938937405
+      },
+      "canonical_exact": {
+        "point": 0.5636856368563685,
+        "lo": 0.4717886178861789,
+        "hi": 0.6588586394720101
+      },
+      "canonical_reordered": {
+        "point": 0.5636856368563685,
+        "lo": 0.4717886178861789,
+        "hi": 0.6588586394720101
+      },
+      "ms_per_field": 183.29333875338756
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "level",
+      "group": "clean",
+      "items": 369,
+      "surface_exact": {
+        "point": 0.5338753387533876,
+        "lo": 0.46386455669224214,
+        "hi": 0.6049135952961423
+      },
+      "canonical_exact": {
+        "point": 0.5772357723577236,
+        "lo": 0.5165357902640471,
+        "hi": 0.6358670741023681
+      },
+      "canonical_reordered": {
+        "point": 0.5772357723577236,
+        "lo": 0.5165357902640471,
+        "hi": 0.6358670741023681
+      },
+      "ms_per_field": 547.6088428184285
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "level",
+      "group": "clean",
+      "items": 369,
+      "surface_exact": {
+        "point": 0.5121951219512195,
+        "lo": 0.427789382798574,
+        "hi": 0.6017663708690328
+      },
+      "canonical_exact": {
+        "point": 0.5149051490514905,
+        "lo": 0.43110641984066356,
+        "hi": 0.6053399491094147
+      },
+      "canonical_reordered": {
+        "point": 0.5149051490514905,
+        "lo": 0.43110641984066356,
+        "hi": 0.6053399491094147
+      },
+      "ms_per_field": 22.406016260162595
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "level",
+      "group": "mild",
+      "items": 706,
+      "surface_exact": {
+        "point": 0.5864022662889519,
+        "lo": 0.5254231138225383,
+        "hi": 0.6493318345844349
+      },
+      "canonical_exact": {
+        "point": 0.5892351274787535,
+        "lo": 0.5276110572782085,
+        "hi": 0.6522383139396513
+      },
+      "canonical_reordered": {
+        "point": 0.5892351274787535,
+        "lo": 0.5276110572782085,
+        "hi": 0.6522383139396513
+      },
+      "ms_per_field": 180.4146883852693
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "level",
+      "group": "mild",
+      "items": 706,
+      "surface_exact": {
+        "point": 0.6288951841359773,
+        "lo": 0.5822586571814922,
+        "hi": 0.6749372838637829
+      },
+      "canonical_exact": {
+        "point": 0.6501416430594901,
+        "lo": 0.6071415906788247,
+        "hi": 0.6915211885347171
+      },
+      "canonical_reordered": {
+        "point": 0.6501416430594901,
+        "lo": 0.6071415906788247,
+        "hi": 0.6915211885347171
+      },
+      "ms_per_field": 536.7479631728049
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "level",
+      "group": "mild",
+      "items": 706,
+      "surface_exact": {
+        "point": 0.613314447592068,
+        "lo": 0.5537267245137317,
+        "hi": 0.6721144991302568
+      },
+      "canonical_exact": {
+        "point": 0.6189801699716714,
+        "lo": 0.5592195650899713,
+        "hi": 0.6786716122345978
+      },
+      "canonical_reordered": {
+        "point": 0.6189801699716714,
+        "lo": 0.5592195650899713,
+        "hi": 0.6786716122345978
+      },
+      "ms_per_field": 22.107991501416443
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "level",
+      "group": "moderate",
+      "items": 818,
+      "surface_exact": {
+        "point": 0.5745721271393643,
+        "lo": 0.5233964766848527,
+        "hi": 0.624544567174079
+      },
+      "canonical_exact": {
+        "point": 0.578239608801956,
+        "lo": 0.525734086197203,
+        "hi": 0.627732334238887
+      },
+      "canonical_reordered": {
+        "point": 0.578239608801956,
+        "lo": 0.525734086197203,
+        "hi": 0.627732334238887
+      },
+      "ms_per_field": 179.67585941320291
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "level",
+      "group": "moderate",
+      "items": 818,
+      "surface_exact": {
+        "point": 0.6026894865525673,
+        "lo": 0.5572327044025157,
+        "hi": 0.6462093862815884
+      },
+      "canonical_exact": {
+        "point": 0.6198044009779952,
+        "lo": 0.5777771132376395,
+        "hi": 0.6604222010556118
+      },
+      "canonical_reordered": {
+        "point": 0.6198044009779952,
+        "lo": 0.5777771132376395,
+        "hi": 0.6604222010556118
+      },
+      "ms_per_field": 522.6087114914425
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "level",
+      "group": "moderate",
+      "items": 818,
+      "surface_exact": {
+        "point": 0.5721271393643031,
+        "lo": 0.5136344496078499,
+        "hi": 0.6294489550786447
+      },
+      "canonical_exact": {
+        "point": 0.5757946210268948,
+        "lo": 0.5193616586699149,
+        "hi": 0.6311551502099082
+      },
+      "canonical_reordered": {
+        "point": 0.5757946210268948,
+        "lo": 0.5193616586699149,
+        "hi": 0.6311551502099082
+      },
+      "ms_per_field": 21.435984107579486
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "grouping": "level",
+      "group": "severe",
+      "items": 430,
+      "surface_exact": {
+        "point": 0.28837209302325584,
+        "lo": 0.21541298671057665,
+        "hi": 0.36406079270178326
+      },
+      "canonical_exact": {
+        "point": 0.29767441860465116,
+        "lo": 0.22327790973871733,
+        "hi": 0.3761266426977436
+      },
+      "canonical_reordered": {
+        "point": 0.29767441860465116,
+        "lo": 0.22327790973871733,
+        "hi": 0.3761266426977436
+      },
+      "ms_per_field": 180.18424418604656
+    },
+    {
+      "engine": "easyocr",
+      "grouping": "level",
+      "group": "severe",
+      "items": 430,
+      "surface_exact": {
+        "point": 0.33488372093023255,
+        "lo": 0.27044993857493854,
+        "hi": 0.40371338627277975
+      },
+      "canonical_exact": {
+        "point": 0.3674418604651163,
+        "lo": 0.3040099594357329,
+        "hi": 0.4343680817287444
+      },
+      "canonical_reordered": {
+        "point": 0.3674418604651163,
+        "lo": 0.3040099594357329,
+        "hi": 0.4343680817287444
+      },
+      "ms_per_field": 540.4475348837213
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "grouping": "level",
+      "group": "severe",
+      "items": 430,
+      "surface_exact": {
+        "point": 0.3813953488372093,
+        "lo": 0.2955069310122501,
+        "hi": 0.4649718560213302
+      },
+      "canonical_exact": {
+        "point": 0.40232558139534885,
+        "lo": 0.31479816147082335,
+        "hi": 0.48679402462442106
+      },
+      "canonical_reordered": {
+        "point": 0.40232558139534885,
+        "lo": 0.31479816147082335,
+        "hi": 0.48679402462442106
+      },
+      "ms_per_field": 21.513113953488375
+    }
+  ],
+  "differences": [
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "all",
+      "group": "all",
+      "items": 2323,
+      "surface_exact": {
+        "diff": -0.02841153680585451,
+        "lo": -0.05038571380880742,
+        "hi": -0.006524363329502556,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.04821351700387422,
+        "lo": -0.0718621109314306,
+        "hi": -0.025389024610587813,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.04821351700387422,
+        "lo": -0.0718621109314306,
+        "hi": -0.025389024610587813,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "all",
+      "group": "all",
+      "items": 2323,
+      "surface_exact": {
+        "diff": -0.01033146792940165,
+        "lo": -0.029861203372935567,
+        "hi": 0.008738761152442327,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": -0.02841153680585451,
+        "lo": -0.04925553568487191,
+        "hi": -0.007860985486099559,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.02841153680585451,
+        "lo": -0.04925553568487191,
+        "hi": -0.007860985486099559,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "buyer_name",
+      "items": 327,
+      "surface_exact": {
+        "diff": -0.1651376146788991,
+        "lo": -0.23241590214067276,
+        "hi": -0.10091743119266061,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.1651376146788991,
+        "lo": -0.23241590214067276,
+        "hi": -0.10091743119266061,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.1651376146788991,
+        "lo": -0.23241590214067276,
+        "hi": -0.10091743119266061,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "buyer_name",
+      "items": 327,
+      "surface_exact": {
+        "diff": -0.14984709480122327,
+        "lo": -0.21100917431192656,
+        "hi": -0.08868501529051986,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.14984709480122327,
+        "lo": -0.21100917431192656,
+        "hi": -0.08868501529051986,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.14984709480122327,
+        "lo": -0.21100917431192656,
+        "hi": -0.08868501529051986,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "currency",
+      "items": 205,
+      "surface_exact": {
+        "diff": -0.17560975609756097,
+        "lo": -0.2536585365853659,
+        "hi": -0.1023170731707323,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.18048780487804877,
+        "lo": -0.2585365853658537,
+        "hi": -0.10243902439024388,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.18048780487804877,
+        "lo": -0.2585365853658537,
+        "hi": -0.10243902439024388,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "currency",
+      "items": 205,
+      "surface_exact": {
+        "diff": -0.004878048780487809,
+        "lo": -0.05853658536585371,
+        "hi": 0.04878048780487809,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": 0.0,
+        "lo": -0.0536585365853659,
+        "hi": 0.0585365853658536,
+        "excludes_zero": false
+      },
+      "canonical_reordered": {
+        "diff": 0.0,
+        "lo": -0.0536585365853659,
+        "hi": 0.0585365853658536,
+        "excludes_zero": false
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "delivery_date",
+      "items": 122,
+      "surface_exact": {
+        "diff": -0.17213114754098358,
+        "lo": -0.2459016393442623,
+        "hi": -0.10655737704918034,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.24590163934426224,
+        "lo": -0.319672131147541,
+        "hi": -0.17213114754098358,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.24590163934426224,
+        "lo": -0.319672131147541,
+        "hi": -0.17213114754098358,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "delivery_date",
+      "items": 122,
+      "surface_exact": {
+        "diff": -0.040983606557376984,
+        "lo": -0.09836065573770492,
+        "hi": 0.008196721311475419,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": -0.11475409836065575,
+        "lo": -0.180327868852459,
+        "hi": -0.0491803278688524,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.11475409836065575,
+        "lo": -0.180327868852459,
+        "hi": -0.0491803278688524,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "delivery_number",
+      "items": 122,
+      "surface_exact": {
+        "diff": 0.0491803278688524,
+        "lo": 0.016393442622950838,
+        "hi": 0.0901639344262295,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": 0.0491803278688524,
+        "lo": 0.016393442622950838,
+        "hi": 0.0901639344262295,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": 0.0491803278688524,
+        "lo": 0.016393442622950838,
+        "hi": 0.0901639344262295,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "delivery_number",
+      "items": 122,
+      "surface_exact": {
+        "diff": 0.032786885245901565,
+        "lo": -0.016393442622950838,
+        "hi": 0.0901639344262295,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": 0.032786885245901565,
+        "lo": -0.016393442622950838,
+        "hi": 0.0901639344262295,
+        "excludes_zero": false
+      },
+      "canonical_reordered": {
+        "diff": 0.032786885245901565,
+        "lo": -0.016393442622950838,
+        "hi": 0.0901639344262295,
+        "excludes_zero": false
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "due_date",
+      "items": 70,
+      "surface_exact": {
+        "diff": -0.12857142857142856,
+        "lo": -0.2142857142857143,
+        "hi": -0.04285714285714287,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.21428571428571425,
+        "lo": -0.31428571428571433,
+        "hi": -0.11428571428571432,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.21428571428571425,
+        "lo": -0.31428571428571433,
+        "hi": -0.11428571428571432,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "due_date",
+      "items": 70,
+      "surface_exact": {
+        "diff": -0.02857142857142858,
+        "lo": -0.09999999999999998,
+        "hi": 0.042857142857142816,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": -0.11428571428571421,
+        "lo": -0.21428571428571425,
+        "hi": -0.02857142857142858,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.11428571428571421,
+        "lo": -0.21428571428571425,
+        "hi": -0.02857142857142858,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "invoice_date",
+      "items": 104,
+      "surface_exact": {
+        "diff": -0.21153846153846156,
+        "lo": -0.29807692307692313,
+        "hi": -0.125,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.326923076923077,
+        "lo": -0.4134615384615385,
+        "hi": -0.23076923076923084,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.326923076923077,
+        "lo": -0.4134615384615385,
+        "hi": -0.23076923076923084,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "invoice_date",
+      "items": 104,
+      "surface_exact": {
+        "diff": -0.05769230769230771,
+        "lo": -0.11538461538461542,
+        "hi": 0.0,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": -0.16346153846153855,
+        "lo": -0.23076923076923084,
+        "hi": -0.09615384615384626,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.16346153846153855,
+        "lo": -0.23076923076923084,
+        "hi": -0.09615384615384626,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "invoice_number",
+      "items": 104,
+      "surface_exact": {
+        "diff": 0.1923076923076923,
+        "lo": 0.11538461538461536,
+        "hi": 0.2788461538461538,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": 0.1923076923076923,
+        "lo": 0.11538461538461536,
+        "hi": 0.2788461538461538,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": 0.1923076923076923,
+        "lo": 0.11538461538461536,
+        "hi": 0.2788461538461538,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "invoice_number",
+      "items": 104,
+      "surface_exact": {
+        "diff": 0.25,
+        "lo": 0.17307692307692307,
+        "hi": 0.3365384615384615,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": 0.25,
+        "lo": 0.17307692307692307,
+        "hi": 0.3365384615384615,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": 0.25,
+        "lo": 0.17307692307692307,
+        "hi": 0.3365384615384615,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "po_date",
+      "items": 101,
+      "surface_exact": {
+        "diff": -0.22772277227722776,
+        "lo": -0.31683168316831684,
+        "hi": -0.14851485148514848,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.2574257425742575,
+        "lo": -0.3465346534653465,
+        "hi": -0.16831683168316836,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.2574257425742575,
+        "lo": -0.3465346534653465,
+        "hi": -0.16831683168316836,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "po_date",
+      "items": 101,
+      "surface_exact": {
+        "diff": -0.06930693069306937,
+        "lo": -0.1188118811881188,
+        "hi": -0.01980198019801982,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.10891089108910901,
+        "lo": -0.16831683168316836,
+        "hi": -0.04950495049504944,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.10891089108910901,
+        "lo": -0.16831683168316836,
+        "hi": -0.04950495049504944,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "po_number",
+      "items": 327,
+      "surface_exact": {
+        "diff": 0.400611620795107,
+        "lo": 0.345565749235474,
+        "hi": 0.45565749235474007,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": 0.400611620795107,
+        "lo": 0.345565749235474,
+        "hi": 0.45565749235474007,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": 0.400611620795107,
+        "lo": 0.345565749235474,
+        "hi": 0.45565749235474007,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "po_number",
+      "items": 327,
+      "surface_exact": {
+        "diff": 0.3944954128440367,
+        "lo": 0.3425076452599388,
+        "hi": 0.4495412844036697,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": 0.3944954128440367,
+        "lo": 0.3425076452599388,
+        "hi": 0.4495412844036697,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": 0.3944954128440367,
+        "lo": 0.3425076452599388,
+        "hi": 0.4495412844036697,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "requested_delivery_date",
+      "items": 101,
+      "surface_exact": {
+        "diff": -0.19801980198019803,
+        "lo": -0.27722772277227725,
+        "hi": -0.11881188118811886,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.2673267326732673,
+        "lo": -0.3564356435643564,
+        "hi": -0.18811881188118806,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.2673267326732673,
+        "lo": -0.3564356435643564,
+        "hi": -0.18811881188118806,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "requested_delivery_date",
+      "items": 101,
+      "surface_exact": {
+        "diff": -0.05940594059405935,
+        "lo": -0.11881188118811875,
+        "hi": -0.00990099009900991,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.14851485148514854,
+        "lo": -0.2178217821782179,
+        "hi": -0.07920792079207917,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.14851485148514854,
+        "lo": -0.2178217821782179,
+        "hi": -0.07920792079207917,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "subtotal",
+      "items": 104,
+      "surface_exact": {
+        "diff": -0.05769230769230771,
+        "lo": -0.11538461538461542,
+        "hi": 0.0,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": -0.07692307692307687,
+        "lo": -0.14423076923076927,
+        "hi": -0.009615384615384692,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.07692307692307687,
+        "lo": -0.14423076923076927,
+        "hi": -0.009615384615384692,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "subtotal",
+      "items": 104,
+      "surface_exact": {
+        "diff": 0.0,
+        "lo": -0.04807692307692313,
+        "hi": 0.04831730769230643,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": -0.019230769230769162,
+        "lo": -0.07692307692307698,
+        "hi": 0.038461538461538436,
+        "excludes_zero": false
+      },
+      "canonical_reordered": {
+        "diff": -0.019230769230769162,
+        "lo": -0.07692307692307698,
+        "hi": 0.038461538461538436,
+        "excludes_zero": false
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "tax_total",
+      "items": 104,
+      "surface_exact": {
+        "diff": -0.04807692307692313,
+        "lo": -0.11538461538461542,
+        "hi": 0.019230769230769218,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": -0.06730769230769229,
+        "lo": -0.14423076923076916,
+        "hi": 0.0,
+        "excludes_zero": false
+      },
+      "canonical_reordered": {
+        "diff": -0.06730769230769229,
+        "lo": -0.14423076923076916,
+        "hi": 0.0,
+        "excludes_zero": false
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "tax_total",
+      "items": 104,
+      "surface_exact": {
+        "diff": 0.038461538461538436,
+        "lo": -0.009615384615384692,
+        "hi": 0.09615384615384615,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": 0.038461538461538436,
+        "lo": -0.009615384615384581,
+        "hi": 0.08653846153846156,
+        "excludes_zero": false
+      },
+      "canonical_reordered": {
+        "diff": 0.038461538461538436,
+        "lo": -0.009615384615384581,
+        "hi": 0.08653846153846156,
+        "excludes_zero": false
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "total",
+      "items": 205,
+      "surface_exact": {
+        "diff": -0.12682926829268298,
+        "lo": -0.17560975609756102,
+        "hi": -0.07804878048780489,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.1414634146341463,
+        "lo": -0.1902439024390244,
+        "hi": -0.09268292682926826,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.1414634146341463,
+        "lo": -0.1902439024390244,
+        "hi": -0.09268292682926826,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "total",
+      "items": 205,
+      "surface_exact": {
+        "diff": 0.029268292682926744,
+        "lo": 0.009756097560975618,
+        "hi": 0.0536585365853659,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": 0.024390243902439046,
+        "lo": 0.0,
+        "hi": 0.04890243902438962,
+        "excludes_zero": false
+      },
+      "canonical_reordered": {
+        "diff": 0.024390243902439046,
+        "lo": 0.0,
+        "hi": 0.04890243902438962,
+        "excludes_zero": false
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "vendor_name",
+      "items": 327,
+      "surface_exact": {
+        "diff": -0.003058103975535076,
+        "lo": -0.07339449541284404,
+        "hi": 0.06727828746177367,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": -0.006116207951070263,
+        "lo": -0.0765290519877676,
+        "hi": 0.06422018348623859,
+        "excludes_zero": false
+      },
+      "canonical_reordered": {
+        "diff": -0.006116207951070263,
+        "lo": -0.0765290519877676,
+        "hi": 0.06422018348623859,
+        "excludes_zero": false
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "field",
+      "group": "vendor_name",
+      "items": 327,
+      "surface_exact": {
+        "diff": -0.35779816513761464,
+        "lo": -0.4281345565749235,
+        "hi": -0.28440366972477066,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.36085626911314983,
+        "lo": -0.428211009174312,
+        "hi": -0.28746177370030584,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.36085626911314983,
+        "lo": -0.428211009174312,
+        "hi": -0.28746177370030584,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "length_class",
+      "group": "long",
+      "items": 532,
+      "surface_exact": {
+        "diff": -0.0413533834586467,
+        "lo": -0.09478215479885446,
+        "hi": 0.014816883923029184,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": -0.043233082706766957,
+        "lo": -0.09811320754716979,
+        "hi": 0.012963564213564201,
+        "excludes_zero": false
+      },
+      "canonical_reordered": {
+        "diff": -0.043233082706766957,
+        "lo": -0.09811320754716979,
+        "hi": 0.012963564213564201,
+        "excludes_zero": false
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "length_class",
+      "group": "long",
+      "items": 532,
+      "surface_exact": {
+        "diff": -0.30639097744360905,
+        "lo": -0.361015461726471,
+        "hi": -0.2495192746871289,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.306390977443609,
+        "lo": -0.36032313442565955,
+        "hi": -0.25,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.306390977443609,
+        "lo": -0.36032313442565955,
+        "hi": -0.25,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "length_class",
+      "group": "short",
+      "items": 1791,
+      "surface_exact": {
+        "diff": -0.024567280848687867,
+        "lo": -0.04721626721933315,
+        "hi": -0.0016808054368807406,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.04969290898939138,
+        "lo": -0.0739098393447456,
+        "hi": -0.02522738273784745,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.04969290898939138,
+        "lo": -0.0739098393447456,
+        "hi": -0.02522738273784745,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "length_class",
+      "group": "short",
+      "items": 1791,
+      "surface_exact": {
+        "diff": 0.07761027359017314,
+        "lo": 0.05875375002388554,
+        "hi": 0.09701676707387366,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": 0.05415968732551646,
+        "lo": 0.03310280296816428,
+        "hi": 0.07500558916359815,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": 0.05415968732551646,
+        "lo": 0.03310280296816428,
+        "hi": 0.07500558916359815,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "kind",
+      "group": "amount",
+      "items": 413,
+      "surface_exact": {
+        "diff": -0.08958837772397088,
+        "lo": -0.12777667540137844,
+        "hi": -0.0521027479091995,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.10653753026634383,
+        "lo": -0.14318734256753404,
+        "hi": -0.06987951807228915,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.10653753026634383,
+        "lo": -0.14318734256753404,
+        "hi": -0.06987951807228915,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "kind",
+      "group": "amount",
+      "items": 413,
+      "surface_exact": {
+        "diff": 0.02421307506053272,
+        "lo": -0.0022578505427376687,
+        "hi": 0.05486358685624842,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": 0.016949152542372836,
+        "lo": -0.009638554216867434,
+        "hi": 0.04751418955843285,
+        "excludes_zero": false
+      },
+      "canonical_reordered": {
+        "diff": 0.016949152542372836,
+        "lo": -0.009638554216867434,
+        "hi": 0.04751418955843285,
+        "excludes_zero": false
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "kind",
+      "group": "currency",
+      "items": 205,
+      "surface_exact": {
+        "diff": -0.17560975609756097,
+        "lo": -0.2536585365853659,
+        "hi": -0.1023170731707323,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.18048780487804877,
+        "lo": -0.2585365853658537,
+        "hi": -0.10243902439024388,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.18048780487804877,
+        "lo": -0.2585365853658537,
+        "hi": -0.10243902439024388,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "kind",
+      "group": "currency",
+      "items": 205,
+      "surface_exact": {
+        "diff": -0.004878048780487809,
+        "lo": -0.05853658536585371,
+        "hi": 0.04878048780487809,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": 0.0,
+        "lo": -0.0536585365853659,
+        "hi": 0.0585365853658536,
+        "excludes_zero": false
+      },
+      "canonical_reordered": {
+        "diff": 0.0,
+        "lo": -0.0536585365853659,
+        "hi": 0.0585365853658536,
+        "excludes_zero": false
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "kind",
+      "group": "date",
+      "items": 498,
+      "surface_exact": {
+        "diff": -0.19076305220883527,
+        "lo": -0.22983930382153497,
+        "hi": -0.15306122448979592,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.2650602409638554,
+        "lo": -0.3041900984531061,
+        "hi": -0.22599356435643567,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.2650602409638554,
+        "lo": -0.3041900984531061,
+        "hi": -0.22599356435643567,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "kind",
+      "group": "date",
+      "items": 498,
+      "surface_exact": {
+        "diff": -0.052208835341365445,
+        "lo": -0.08334183673469392,
+        "hi": -0.023809523809523832,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.1305220883534136,
+        "lo": -0.16939548546691396,
+        "hi": -0.09683148296896003,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.1305220883534136,
+        "lo": -0.16939548546691396,
+        "hi": -0.09683148296896003,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "kind",
+      "group": "id",
+      "items": 553,
+      "surface_exact": {
+        "diff": 0.2839059674502713,
+        "lo": 0.24728239959987433,
+        "hi": 0.32427536231884063,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": 0.2839059674502713,
+        "lo": 0.24728239959987433,
+        "hi": 0.32427536231884063,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": 0.2839059674502713,
+        "lo": 0.24728239959987433,
+        "hi": 0.32427536231884063,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "kind",
+      "group": "id",
+      "items": 553,
+      "surface_exact": {
+        "diff": 0.2875226039783002,
+        "lo": 0.25043294849023096,
+        "hi": 0.3284678156503769,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": 0.2875226039783002,
+        "lo": 0.25043294849023096,
+        "hi": 0.3284678156503769,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": 0.2875226039783002,
+        "lo": 0.25043294849023096,
+        "hi": 0.3284678156503769,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "kind",
+      "group": "name",
+      "items": 654,
+      "surface_exact": {
+        "diff": -0.08409785932721714,
+        "lo": -0.13153669724770645,
+        "hi": -0.03669724770642202,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.08562691131498468,
+        "lo": -0.13455657492354733,
+        "hi": -0.03669724770642202,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.08562691131498468,
+        "lo": -0.13455657492354733,
+        "hi": -0.03669724770642202,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "kind",
+      "group": "name",
+      "items": 654,
+      "surface_exact": {
+        "diff": -0.25382262996941896,
+        "lo": -0.3012232415902141,
+        "hi": -0.2048929663608563,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.2553516819571865,
+        "lo": -0.30275229357798167,
+        "hi": -0.2079128440366974,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.2553516819571865,
+        "lo": -0.30275229357798167,
+        "hi": -0.2079128440366974,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "level",
+      "group": "clean",
+      "items": 369,
+      "surface_exact": {
+        "diff": 0.01897018970189701,
+        "lo": -0.029027596005123092,
+        "hi": 0.06612947658402196,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": -0.013550135501355087,
+        "lo": -0.07217140970048527,
+        "hi": 0.04761904761904756,
+        "excludes_zero": false
+      },
+      "canonical_reordered": {
+        "diff": -0.013550135501355087,
+        "lo": -0.07217140970048527,
+        "hi": 0.04761904761904756,
+        "excludes_zero": false
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "level",
+      "group": "clean",
+      "items": 369,
+      "surface_exact": {
+        "diff": -0.02168021680216803,
+        "lo": -0.06284153005464482,
+        "hi": 0.02191998526308728,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": -0.06233062330623307,
+        "lo": -0.11428926794598435,
+        "hi": -0.008173831595782503,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.06233062330623307,
+        "lo": -0.11428926794598435,
+        "hi": -0.008173831595782503,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "level",
+      "group": "mild",
+      "items": 706,
+      "surface_exact": {
+        "diff": -0.04249291784702547,
+        "lo": -0.0817790530846485,
+        "hi": -0.0029190742286119573,
+        "excludes_zero": true
+      },
+      "canonical_exact": {
+        "diff": -0.060906515580736564,
+        "lo": -0.1026420547381286,
+        "hi": -0.020799033205515238,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.060906515580736564,
+        "lo": -0.1026420547381286,
+        "hi": -0.020799033205515238,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "level",
+      "group": "mild",
+      "items": 706,
+      "surface_exact": {
+        "diff": -0.015580736543909346,
+        "lo": -0.04761904761904767,
+        "hi": 0.016644128525196478,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": -0.031161473087818692,
+        "lo": -0.06871975196612215,
+        "hi": 0.004155849047856329,
+        "excludes_zero": false
+      },
+      "canonical_reordered": {
+        "diff": -0.031161473087818692,
+        "lo": -0.06871975196612215,
+        "hi": 0.004155849047856329,
+        "excludes_zero": false
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "level",
+      "group": "moderate",
+      "items": 818,
+      "surface_exact": {
+        "diff": -0.028117359413202925,
+        "lo": -0.06109860241482616,
+        "hi": 0.003722899592232308,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": -0.041564792176039145,
+        "lo": -0.07464676342109265,
+        "hi": -0.007397818737743472,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.041564792176039145,
+        "lo": -0.07464676342109265,
+        "hi": -0.007397818737743472,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "level",
+      "group": "moderate",
+      "items": 818,
+      "surface_exact": {
+        "diff": -0.030562347188264116,
+        "lo": -0.06094858789882918,
+        "hi": 0.001177143059389856,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": -0.044009779951100336,
+        "lo": -0.07655502392344504,
+        "hi": -0.011097068935146644,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.044009779951100336,
+        "lo": -0.07655502392344504,
+        "hi": -0.011097068935146644,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "tesseract:ara+eng",
+      "baseline": "easyocr",
+      "grouping": "level",
+      "group": "severe",
+      "items": 430,
+      "surface_exact": {
+        "diff": -0.046511627906976716,
+        "lo": -0.10835696672383861,
+        "hi": 0.0160198285423097,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": -0.06976744186046513,
+        "lo": -0.1309261797269698,
+        "hi": -0.011388874508179742,
+        "excludes_zero": true
+      },
+      "canonical_reordered": {
+        "diff": -0.06976744186046513,
+        "lo": -0.1309261797269698,
+        "hi": -0.011388874508179742,
+        "excludes_zero": true
+      }
+    },
+    {
+      "engine": "paddleocr:arabic_PP-OCRv5_mobile_rec",
+      "baseline": "easyocr",
+      "grouping": "level",
+      "group": "severe",
+      "items": 430,
+      "surface_exact": {
+        "diff": 0.04651162790697677,
+        "lo": -0.011345119443126063,
+        "hi": 0.10386767346415288,
+        "excludes_zero": false
+      },
+      "canonical_exact": {
+        "diff": 0.034883720930232565,
+        "lo": -0.0249392144638404,
+        "hi": 0.09214853384488897,
+        "excludes_zero": false
+      },
+      "canonical_reordered": {
+        "diff": 0.034883720930232565,
+        "lo": -0.0249392144638404,
+        "hi": 0.09214853384488897,
+        "excludes_zero": false
+      }
+    }
+  ]
+}
