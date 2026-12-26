@@ -1,0 +1,341 @@
+{
+  "status": "development diagnostic only; Gate B unaccepted",
+  "policy": {
+    "name": [
+      0,
+      "support"
+    ],
+    "date": [
+      0.95,
+      "none"
+    ],
+    "id": [
+      0.8,
+      "format"
+    ]
+  },
+  "objective": "minimize calibration false accepts under 20% review",
+  "denominator": "wrong accepted / accepted critical fields",
+  "partitions": {
+    "calibration": {
+      "baseline": {
+        "n": 731,
+        "accepted": 596,
+        "reviewed": 135,
+        "review_fraction": 0.18467852257181944,
+        "false_accepts": 38,
+        "silent_error_rate": 0.06375838926174497,
+        "silent_errors_per_1000_accepted": 63.758389261744966,
+        "false_rejections": 46,
+        "within_review_budget": true
+      },
+      "candidate": {
+        "n": 731,
+        "accepted": 593,
+        "reviewed": 138,
+        "review_fraction": 0.18878248974008208,
+        "false_accepts": 20,
+        "silent_error_rate": 0.03372681281618887,
+        "silent_errors_per_1000_accepted": 33.72681281618887,
+        "false_rejections": 31,
+        "within_review_budget": true
+      },
+      "by_kind": {
+        "amount": {
+          "baseline": {
+            "n": 133,
+            "accepted": 115,
+            "reviewed": 18,
+            "review_fraction": 0.13533834586466165,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 17,
+            "within_review_budget": true
+          },
+          "candidate": {
+            "n": 133,
+            "accepted": 115,
+            "reviewed": 18,
+            "review_fraction": 0.13533834586466165,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 17,
+            "within_review_budget": true
+          }
+        },
+        "currency": {
+          "baseline": {
+            "n": 65,
+            "accepted": 59,
+            "reviewed": 6,
+            "review_fraction": 0.09230769230769231,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 6,
+            "within_review_budget": true
+          },
+          "candidate": {
+            "n": 65,
+            "accepted": 59,
+            "reviewed": 6,
+            "review_fraction": 0.09230769230769231,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 6,
+            "within_review_budget": true
+          }
+        },
+        "date": {
+          "baseline": {
+            "n": 170,
+            "accepted": 155,
+            "reviewed": 15,
+            "review_fraction": 0.08823529411764706,
+            "false_accepts": 21,
+            "silent_error_rate": 0.13548387096774195,
+            "silent_errors_per_1000_accepted": 135.48387096774192,
+            "false_rejections": 0,
+            "within_review_budget": true
+          },
+          "candidate": {
+            "n": 170,
+            "accepted": 149,
+            "reviewed": 21,
+            "review_fraction": 0.12352941176470589,
+            "false_accepts": 20,
+            "silent_error_rate": 0.1342281879194631,
+            "silent_errors_per_1000_accepted": 134.2281879194631,
+            "false_rejections": 5,
+            "within_review_budget": true
+          }
+        },
+        "id": {
+          "baseline": {
+            "n": 197,
+            "accepted": 128,
+            "reviewed": 69,
+            "review_fraction": 0.350253807106599,
+            "false_accepts": 14,
+            "silent_error_rate": 0.109375,
+            "silent_errors_per_1000_accepted": 109.375,
+            "false_rejections": 1,
+            "within_review_budget": false
+          },
+          "candidate": {
+            "n": 197,
+            "accepted": 114,
+            "reviewed": 83,
+            "review_fraction": 0.4213197969543147,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 1,
+            "within_review_budget": false
+          }
+        },
+        "name": {
+          "baseline": {
+            "n": 166,
+            "accepted": 139,
+            "reviewed": 27,
+            "review_fraction": 0.16265060240963855,
+            "false_accepts": 3,
+            "silent_error_rate": 0.02158273381294964,
+            "silent_errors_per_1000_accepted": 21.58273381294964,
+            "false_rejections": 22,
+            "within_review_budget": true
+          },
+          "candidate": {
+            "n": 166,
+            "accepted": 156,
+            "reviewed": 10,
+            "review_fraction": 0.060240963855421686,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 2,
+            "within_review_budget": true
+          }
+        }
+      },
+      "canonical_date_diagnostic": {
+        "baseline": {
+          "n": 170,
+          "accepted": 155,
+          "canonical_wrong_accepted": 0,
+          "surface_wrong_but_canonical_equal": 21
+        },
+        "candidate": {
+          "n": 170,
+          "accepted": 149,
+          "canonical_wrong_accepted": 0,
+          "surface_wrong_but_canonical_equal": 20
+        }
+      }
+    },
+    "check": {
+      "baseline": {
+        "n": 1037,
+        "accepted": 821,
+        "reviewed": 216,
+        "review_fraction": 0.20829315332690454,
+        "false_accepts": 51,
+        "silent_error_rate": 0.06211936662606577,
+        "silent_errors_per_1000_accepted": 62.119366626065776,
+        "false_rejections": 52,
+        "within_review_budget": false
+      },
+      "candidate": {
+        "n": 1037,
+        "accepted": 817,
+        "reviewed": 220,
+        "review_fraction": 0.21215043394406943,
+        "false_accepts": 33,
+        "silent_error_rate": 0.04039167686658507,
+        "silent_errors_per_1000_accepted": 40.391676866585065,
+        "false_rejections": 38,
+        "within_review_budget": false
+      },
+      "by_kind": {
+        "amount": {
+          "baseline": {
+            "n": 198,
+            "accepted": 169,
+            "reviewed": 29,
+            "review_fraction": 0.14646464646464646,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 20,
+            "within_review_budget": true
+          },
+          "candidate": {
+            "n": 198,
+            "accepted": 169,
+            "reviewed": 29,
+            "review_fraction": 0.14646464646464646,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 20,
+            "within_review_budget": true
+          }
+        },
+        "currency": {
+          "baseline": {
+            "n": 98,
+            "accepted": 89,
+            "reviewed": 9,
+            "review_fraction": 0.09183673469387756,
+            "false_accepts": 1,
+            "silent_error_rate": 0.011235955056179775,
+            "silent_errors_per_1000_accepted": 11.235955056179776,
+            "false_rejections": 8,
+            "within_review_budget": true
+          },
+          "candidate": {
+            "n": 98,
+            "accepted": 89,
+            "reviewed": 9,
+            "review_fraction": 0.09183673469387756,
+            "false_accepts": 1,
+            "silent_error_rate": 0.011235955056179775,
+            "silent_errors_per_1000_accepted": 11.235955056179776,
+            "false_rejections": 8,
+            "within_review_budget": true
+          }
+        },
+        "date": {
+          "baseline": {
+            "n": 237,
+            "accepted": 211,
+            "reviewed": 26,
+            "review_fraction": 0.10970464135021098,
+            "false_accepts": 35,
+            "silent_error_rate": 0.16587677725118483,
+            "silent_errors_per_1000_accepted": 165.87677725118485,
+            "false_rejections": 0,
+            "within_review_budget": true
+          },
+          "candidate": {
+            "n": 237,
+            "accepted": 201,
+            "reviewed": 36,
+            "review_fraction": 0.1518987341772152,
+            "false_accepts": 32,
+            "silent_error_rate": 0.15920398009950248,
+            "silent_errors_per_1000_accepted": 159.20398009950247,
+            "false_rejections": 7,
+            "within_review_budget": true
+          }
+        },
+        "id": {
+          "baseline": {
+            "n": 272,
+            "accepted": 153,
+            "reviewed": 119,
+            "review_fraction": 0.4375,
+            "false_accepts": 9,
+            "silent_error_rate": 0.058823529411764705,
+            "silent_errors_per_1000_accepted": 58.8235294117647,
+            "false_rejections": 1,
+            "within_review_budget": false
+          },
+          "candidate": {
+            "n": 272,
+            "accepted": 145,
+            "reviewed": 127,
+            "review_fraction": 0.46691176470588236,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 0,
+            "within_review_budget": false
+          }
+        },
+        "name": {
+          "baseline": {
+            "n": 232,
+            "accepted": 199,
+            "reviewed": 33,
+            "review_fraction": 0.14224137931034483,
+            "false_accepts": 6,
+            "silent_error_rate": 0.03015075376884422,
+            "silent_errors_per_1000_accepted": 30.150753768844222,
+            "false_rejections": 23,
+            "within_review_budget": true
+          },
+          "candidate": {
+            "n": 232,
+            "accepted": 213,
+            "reviewed": 19,
+            "review_fraction": 0.08189655172413793,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 3,
+            "within_review_budget": true
+          }
+        }
+      },
+      "canonical_date_diagnostic": {
+        "baseline": {
+          "n": 237,
+          "accepted": 211,
+          "canonical_wrong_accepted": 0,
+          "surface_wrong_but_canonical_equal": 35
+        },
+        "candidate": {
+          "n": 237,
+          "accepted": 201,
+          "canonical_wrong_accepted": 0,
+          "surface_wrong_but_canonical_equal": 32
+        }
+      }
+    }
+  }
+}

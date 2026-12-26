@@ -1,0 +1,9 @@
+{
+  "model": "arabic_PP-OCRv5_mobile_rec",
+  "split": "train/dev",
+  "items": 143,
+  "folded_exact": 0.006993006993006993,
+  "cer": 0.2677238805970149,
+  "mean_ms": 145.28633635230622,
+  "note": "First field includes model loading; folding normalizes digit scripts and separators."
+}

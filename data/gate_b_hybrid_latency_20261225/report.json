@@ -1,0 +1,17 @@
+{
+  "scope": "single CPU pass; first three sorted train/dev transactions; serial fields",
+  "transactions": [
+    "txn_d000024",
+    "txn_d000045",
+    "txn_d000059"
+  ],
+  "fields": 58,
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "logical_cpus": 12,
+  "initialization_ms": 16479.05149986036,
+  "review_batch_ms": 6.389999995008111,
+  "mean_ms_per_field": 374.1512051622929,
+  "p95_field_ms_before_batch_review": 1426.4953001402318,
+  "limitations": "First inference may include lazy initialization; batch review amortized in mean only. No trusted registry or production links."
+}

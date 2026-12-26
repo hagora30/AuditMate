@@ -1,0 +1,364 @@
+{
+  "split": "test_seen",
+  "transactions": 93,
+  "overall": {
+    "tp": 29,
+    "fp": 3,
+    "fn": 6,
+    "precision": 0.90625,
+    "recall": 0.8285714285714286,
+    "f1": 0.8656716417910447
+  },
+  "by_type": {
+    "qty_invoiced_exceeds_delivered": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "qty_delivered_exceeds_ordered": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8
+    },
+    "price_differs_from_po": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8
+    },
+    "line_total_error": {
+      "tp": 3,
+      "fp": 3,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666
+    },
+    "subtotal_error": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "tax_error": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "grand_total_error": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "duplicate_invoice": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "item_not_on_po": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "vendor_mismatch": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "currency_mismatch": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "invalid_po_reference": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "invoice_before_po": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "sku_conflict": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "classes": {
+    "discrepancy_transactions": 35,
+    "needs_review": 70,
+    "legitimate_only_transactions": 32,
+    "legitimate_only_findings": 0,
+    "clean_transactions": 26,
+    "clean_findings": 0
+  },
+  "miss_dispositions": {
+    "reviewed_transactions": 70,
+    "reviewed_miss": 6
+  },
+  "scoring_note": "Reviewed misses remain false negatives in strict recall.",
+  "false_alarms_per_transaction": {
+    "clean": 0.0,
+    "legitimate_only": 0.0
+  },
+  "matching": {
+    "tp": 1243,
+    "fp": 2,
+    "fn": 21,
+    "precision": 0.9983935742971888,
+    "recall": 0.9833860759493671,
+    "f1": 0.9908330011956955
+  },
+  "basis_correct_and_total": {
+    "sku_correct": 641,
+    "sku_total": 642,
+    "fallback_correct": 602,
+    "fallback_total": 603
+  },
+  "transaction_bootstrap_95": {
+    "precision": [
+      0.8055555555555556,
+      1.0
+    ],
+    "recall": [
+      0.6756756756756757,
+      0.9411764705882353
+    ],
+    "f1": [
+      0.7692307692307693,
+      0.9411764705882353
+    ]
+  },
+  "by_type_bootstrap_95": {
+    "qty_invoiced_exceeds_delivered": {
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0
+      ],
+      "f1": [
+        1.0,
+        1.0
+      ]
+    },
+    "qty_delivered_exceeds_ordered": {
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "recall": [
+        0.0,
+        1.0
+      ],
+      "f1": [
+        0.0,
+        1.0
+      ]
+    },
+    "price_differs_from_po": {
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "recall": [
+        0.0,
+        1.0
+      ],
+      "f1": [
+        0.0,
+        1.0
+      ]
+    },
+    "line_total_error": {
+      "precision": [
+        0.0,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0
+      ],
+      "f1": [
+        0.0,
+        1.0
+      ]
+    },
+    "subtotal_error": {
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0
+      ],
+      "f1": [
+        1.0,
+        1.0
+      ]
+    },
+    "tax_error": {
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0
+      ],
+      "f1": [
+        1.0,
+        1.0
+      ]
+    },
+    "grand_total_error": {
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0
+      ],
+      "f1": [
+        1.0,
+        1.0
+      ]
+    },
+    "duplicate_invoice": {
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0
+      ],
+      "f1": [
+        1.0,
+        1.0
+      ]
+    },
+    "item_not_on_po": {
+      "precision": null,
+      "recall": [
+        0.0,
+        0.0
+      ],
+      "f1": [
+        0.0,
+        0.0
+      ]
+    },
+    "vendor_mismatch": {
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0
+      ],
+      "f1": [
+        1.0,
+        1.0
+      ]
+    },
+    "currency_mismatch": {
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0
+      ],
+      "f1": [
+        1.0,
+        1.0
+      ]
+    },
+    "invalid_po_reference": {
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0
+      ],
+      "f1": [
+        1.0,
+        1.0
+      ]
+    },
+    "invoice_before_po": {
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "recall": [
+        1.0,
+        1.0
+      ],
+      "f1": [
+        1.0,
+        1.0
+      ]
+    },
+    "sku_conflict": {
+      "precision": null,
+      "recall": [
+        0.0,
+        0.0
+      ],
+      "f1": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "mode": "canonical annotation values; no extraction-model run"
+}

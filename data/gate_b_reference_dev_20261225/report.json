@@ -1,0 +1,292 @@
+{
+  "status": "development diagnostic only; no verified entity links available",
+  "registry_sha256": null,
+  "verified_link_coverage": 0,
+  "reference_backed_date_recoveries": 0,
+  "partitions": {
+    "calibration": {
+      "strict_baseline": {
+        "overall": {
+          "n": 731,
+          "accepted": 580,
+          "reviewed": 151,
+          "review_fraction": 0.20656634746922026,
+          "false_accepts": 0,
+          "silent_error_rate": 0.0,
+          "silent_errors_per_1000_accepted": 0.0,
+          "false_rejections": 20,
+          "within_review_budget": false
+        },
+        "by_kind": {
+          "amount": {
+            "n": 133,
+            "accepted": 115,
+            "reviewed": 18,
+            "review_fraction": 0.13533834586466165,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 17,
+            "within_review_budget": true
+          },
+          "currency": {
+            "n": 65,
+            "accepted": 65,
+            "reviewed": 0,
+            "review_fraction": 0.0,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 0,
+            "within_review_budget": true
+          },
+          "date": {
+            "n": 170,
+            "accepted": 130,
+            "reviewed": 40,
+            "review_fraction": 0.23529411764705882,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 0,
+            "within_review_budget": false
+          },
+          "id": {
+            "n": 197,
+            "accepted": 114,
+            "reviewed": 83,
+            "review_fraction": 0.4213197969543147,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 1,
+            "within_review_budget": false
+          },
+          "name": {
+            "n": 166,
+            "accepted": 156,
+            "reviewed": 10,
+            "review_fraction": 0.060240963855421686,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 2,
+            "within_review_budget": true
+          }
+        }
+      },
+      "reference_checks": {
+        "overall": {
+          "n": 731,
+          "accepted": 545,
+          "reviewed": 186,
+          "review_fraction": 0.25444596443228457,
+          "false_accepts": 0,
+          "silent_error_rate": 0.0,
+          "silent_errors_per_1000_accepted": 0.0,
+          "false_rejections": 55,
+          "within_review_budget": false
+        },
+        "by_kind": {
+          "amount": {
+            "n": 133,
+            "accepted": 115,
+            "reviewed": 18,
+            "review_fraction": 0.13533834586466165,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 17,
+            "within_review_budget": true
+          },
+          "currency": {
+            "n": 65,
+            "accepted": 65,
+            "reviewed": 0,
+            "review_fraction": 0.0,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 0,
+            "within_review_budget": true
+          },
+          "date": {
+            "n": 170,
+            "accepted": 125,
+            "reviewed": 45,
+            "review_fraction": 0.2647058823529412,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 5,
+            "within_review_budget": false
+          },
+          "id": {
+            "n": 197,
+            "accepted": 114,
+            "reviewed": 83,
+            "review_fraction": 0.4213197969543147,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 1,
+            "within_review_budget": false
+          },
+          "name": {
+            "n": 166,
+            "accepted": 126,
+            "reviewed": 40,
+            "review_fraction": 0.24096385542168675,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 32,
+            "within_review_budget": false
+          }
+        }
+      }
+    },
+    "check": {
+      "strict_baseline": {
+        "overall": {
+          "n": 1037,
+          "accepted": 787,
+          "reviewed": 250,
+          "review_fraction": 0.24108003857280616,
+          "false_accepts": 0,
+          "silent_error_rate": 0.0,
+          "silent_errors_per_1000_accepted": 0.0,
+          "false_rejections": 23,
+          "within_review_budget": false
+        },
+        "by_kind": {
+          "amount": {
+            "n": 198,
+            "accepted": 169,
+            "reviewed": 29,
+            "review_fraction": 0.14646464646464646,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 20,
+            "within_review_budget": true
+          },
+          "currency": {
+            "n": 98,
+            "accepted": 97,
+            "reviewed": 1,
+            "review_fraction": 0.01020408163265306,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 0,
+            "within_review_budget": true
+          },
+          "date": {
+            "n": 237,
+            "accepted": 163,
+            "reviewed": 74,
+            "review_fraction": 0.31223628691983124,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 0,
+            "within_review_budget": false
+          },
+          "id": {
+            "n": 272,
+            "accepted": 145,
+            "reviewed": 127,
+            "review_fraction": 0.46691176470588236,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 0,
+            "within_review_budget": false
+          },
+          "name": {
+            "n": 232,
+            "accepted": 213,
+            "reviewed": 19,
+            "review_fraction": 0.08189655172413793,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 3,
+            "within_review_budget": true
+          }
+        }
+      },
+      "reference_checks": {
+        "overall": {
+          "n": 1037,
+          "accepted": 743,
+          "reviewed": 294,
+          "review_fraction": 0.28351012536162007,
+          "false_accepts": 0,
+          "silent_error_rate": 0.0,
+          "silent_errors_per_1000_accepted": 0.0,
+          "false_rejections": 67,
+          "within_review_budget": false
+        },
+        "by_kind": {
+          "amount": {
+            "n": 198,
+            "accepted": 169,
+            "reviewed": 29,
+            "review_fraction": 0.14646464646464646,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 20,
+            "within_review_budget": true
+          },
+          "currency": {
+            "n": 98,
+            "accepted": 97,
+            "reviewed": 1,
+            "review_fraction": 0.01020408163265306,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 0,
+            "within_review_budget": true
+          },
+          "date": {
+            "n": 237,
+            "accepted": 155,
+            "reviewed": 82,
+            "review_fraction": 0.3459915611814346,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 8,
+            "within_review_budget": false
+          },
+          "id": {
+            "n": 272,
+            "accepted": 145,
+            "reviewed": 127,
+            "review_fraction": 0.46691176470588236,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 0,
+            "within_review_budget": false
+          },
+          "name": {
+            "n": 232,
+            "accepted": 177,
+            "reviewed": 55,
+            "review_fraction": 0.23706896551724138,
+            "false_accepts": 0,
+            "silent_error_rate": 0.0,
+            "silent_errors_per_1000_accepted": 0.0,
+            "false_rejections": 39,
+            "within_review_budget": false
+          }
+        }
+      }
+    }
+  }
+}

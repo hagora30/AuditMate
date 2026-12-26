@@ -1,0 +1,10 @@
+{
+  "items": 143,
+  "folded_exact": 0.006993006993006993,
+  "numeric_exact": 0.006993006993006993,
+  "comma_decimal_diagnostic": 0.27972027972027974,
+  "cer": 0.2677238805970149,
+  "model": "arabic_PP-OCRv5_mobile_rec",
+  "split": "train/dev",
+  "note": "Rescored saved CPU predictions; comma-decimal is diagnostic only; prior timing includes initialization."
+}

@@ -1,0 +1,11 @@
+{
+  "model": "data\\gate_b_arabic_pilot_inference\\inference",
+  "split": "train/dev",
+  "items": 143,
+  "folded_exact": 0.8741258741258742,
+  "numeric_exact": 0.8811188811188811,
+  "comma_decimal_diagnostic": 0.8811188811188811,
+  "cer": 0.04011194029850746,
+  "mean_ms": 21.23419090884028,
+  "note": "Warm inference; folded CER normalizes digit scripts and Arabic separators."
+}

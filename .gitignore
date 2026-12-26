@@ -3,7 +3,42 @@ __pycache__/
 *.pyc
 .env
 .ipynb_checkpoints/
-/data/
+# Keep datasets, raw predictions, model files, scratch runs and caches local.
+/data/**
+
+# Curated aggregate experiment results and reproducibility records.
+!/data/gate_a_config_v4.json
+!/data/reconciliation_freeze_v1.json
+!/data/reconciliation_freeze_v1.consumed
+!/data/reconciliation_test_seen_once_v1.json
+!/data/gate_b_reference_dev_20261225/
+!/data/gate_b_reference_dev_20261225/report.json
+!/data/gate_b_hybrid_latency_20261225/
+!/data/gate_b_hybrid_latency_20261225/report.json
+!/data/gate_b_full_train_v2/
+!/data/gate_b_full_train_v2/full_finetuned_dev.json
+!/data/gate_b_full_train_v2/*/
+!/data/gate_b_full_train_v2/*/report.json
+!/data/gate_b_full_train_v2/*/comparison.json
+# Detailed error reports can contain document text and predictions.
+/data/gate_b_full_train_v2/business_review_dev_v*/report.json
+/data/gate_b_full_train_v2/review_ablation_dev_v1/report.json
+!/data/gate_b_arabic_amount_pilot_v1/
+!/data/gate_b_arabic_amount_pilot_v1/baseline_dev.json
+!/data/gate_b_arabic_amount_pilot_v1/baseline_rescored.json
+!/data/gate_b_arabic_amount_pilot_v1/finetuned_dev.json
+!/data/ocr_baseline/
+!/data/ocr_baseline/summary.json
+!/data/ocr_baseline_paddle/
+!/data/ocr_baseline_paddle/summary.json
+!/data/ocr_baseline_split/
+!/data/ocr_baseline_split/summary.json
+!/data/ocr_stats_coru.json
+!/data/synth_eval_validation/
+!/data/synth_eval_validation_ltr/
+!/data/synth_eval_validation_ltr/summary.json
+!/data/synth_fields_validation_pp/
+!/data/synth_fields_validation_pp/pp_report.json
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
