@@ -39,6 +39,11 @@ __pycache__/
 !/data/synth_eval_validation_ltr/summary.json
 !/data/synth_fields_validation_pp/
 !/data/synth_fields_validation_pp/pp_report.json
+!/data/synth_fields_validation/
+!/data/synth_fields_validation/analysis.json
+!/data/synth_eval_validation_ltr/stats.json
+!/data/ocr_comparison_reports/
+!/data/ocr_comparison_reports/*.json
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
