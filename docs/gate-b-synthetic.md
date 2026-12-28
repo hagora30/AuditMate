@@ -239,12 +239,34 @@ from the master seed, then assign the inference-time `date_format` as **correct
 explicit format for 80% of supplier records**, **missing for 15%**, and **wrong
 explicit format for 5%**. Use largest-remainder allocation over supplier records.
 Balance DMY, MDY, and YMD as evenly as possible among correct explicit records;
-choose a different format for wrong explicit records.
-Generate document date surfaces later from transaction/content data using the
-supplier convention, not by reading the inference-time metadata. Do not infer
-either value from a rendered date, OCR, label, or evaluation answer. Ambiguous
-dates without reliable metadata go to review. A wrong trusted-format assignment
-that yields an incorrectly parsed but auto-accepted date is a silent error.
+choose a different format for wrong explicit records. These metadata rates are
+unchanged by the formatting exception below.
+
+**Gate B-synthetic date-format exception to the G7 train configuration:** MDY is
+not an allowed date format in the G7 train-side `SamplerConfig`; it permits DMY,
+YMD, and textual dates. Inside the Gate B-synthetic generator only, override the
+sampled document date format so that every generated date surface uses its
+originating supplier's independently assigned DMY, MDY, or YMD convention. Do not
+change G7 code paths or existing data. Textual dates are **not retained** in this
+corpus: the textual-date rate is fixed at **0%** (the G7 train configuration's
+15% textual share is overridden); DMY, MDY, and YMD are the only surface formats.
+
+The supplier convention applies to every present date field: `po_date` on the
+purchase order; `invoice_date` and `due_date` on the invoice; and `delivery_date`
+and `requested_delivery_date` on each delivery record. For canonical, approved
+alias, outdated, and lookalike supplier scenarios, use the convention assigned
+to that underlying supplier entity. For a document/master disagreement, use the
+convention of the supplier identity printed on the document, not the different
+entity in the upstream link. For an unknown supplier, independently assign a
+convention to its hidden upstream supplier profile before document generation;
+that profile is not added to the registry. A lookalike spelling retains the
+underlying supplier's convention. The generator must select the convention from
+the pre-document assignment, never from the rendered date, OCR, labels, or
+evaluation answers.
+
+Ambiguous dates without reliable inference-time metadata go to review. A wrong
+trusted-format assignment that yields an incorrectly parsed but auto-accepted
+date is a silent error.
 
 ## 4. Policy and safeguards
 
