@@ -11,8 +11,10 @@ import hashlib
 import html
 import json
 import math
+import os
 import random
 import re
+import shutil
 import time
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
@@ -62,6 +64,8 @@ from auditmate.text_norm import date_candidates
 from auditmate.validator import validate_annotation
 
 DEV_ROOT = Path("data/gate_b_synthetic_dev_v1")
+PARTIAL_ROOT = Path("data/gate_b_synthetic_dev_v1")
+PARTIAL_HASHES = Path("data/gate_b_synthetic_dev_v1_partial_hashes.json")
 MASTER_SEED = 20261228
 TRANSACTION_SEED = 20261229
 RENDER_SEED = 20261230
@@ -86,6 +90,263 @@ def _seed(seed: int, label: str) -> int:
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_partial_hashes(root: Path, hash_record: Path) -> dict:
+    """Verify the preserved interrupted corpus still matches its saved inventory."""
+    payload = json.loads(Path(hash_record).read_text(encoding="utf-8-sig"))
+    root = Path(root)
+    mismatches = []
+    for item in payload["files"]:
+        path = root / item["path"]
+        if not path.is_file() or path.stat().st_size != item["bytes"]:
+            mismatches.append(item["path"])
+            continue
+        if _sha256(path) != item["sha256"]:
+            mismatches.append(item["path"])
+    if mismatches:
+        raise ValueError(f"preserved partial corpus changed since hashing: {mismatches[:10]}")
+    return payload
+
+
+def _storage_requirements(
+    partial_root: Path,
+    hash_record: Path,
+    *,
+    requested_transactions: int = 400,
+    failed_doc_token: str = "d000024",
+) -> tuple[dict[str, int], dict]:
+    """Conservative output, cache, and temporary-space estimate from completed data."""
+    payload = verify_partial_hashes(partial_root, hash_record)
+    completed_bytes = sum(
+        item["bytes"] for item in payload["files"] if failed_doc_token not in item["path"]
+    )
+    completed_txns = len(list((Path(partial_root) / "transactions").glob("*.json")))
+    if completed_txns < 1:
+        raise ValueError("partial corpus has no completed transactions for sizing")
+    projected_corpus_bytes = math.ceil(
+        completed_bytes * requested_transactions / completed_txns * 1.5
+    )
+    # 32 critical fields/transaction is the largest one-delivery-count envelope
+    # under the current G7 field schema; 4 KiB per field covers predictions,
+    # evaluator outputs, JSON overhead, and hashes with substantial slack.
+    projected_ocr_bytes = requested_transactions * 32 * 4096
+    temp_bytes = 4 * 1024**3
+    cache_growth_bytes = 1024**3
+    requirements: dict[str, int] = {}
+
+    def add(path: Path, amount: int) -> None:
+        drive = path.drive.upper()
+        if not drive:
+            raise ValueError(f"cannot determine storage drive for {path}")
+        requirements[drive] = requirements.get(drive, 0) + amount
+
+    # Output is added by the caller because it may be on a different drive.
+    temp_path = Path(os.environ.get("TEMP", str(Path.home() / "AppData/Local/Temp")))
+    add(temp_path, temp_bytes)
+    cache_roots = [
+        Path(os.environ.get("HF_HOME", Path.home() / ".cache" / "huggingface")),
+        Path(os.environ.get("PADDLE_HOME", Path.home() / ".paddlex")),
+    ]
+    cache_drives = set()
+    for cache_root in cache_roots:
+        cache_drive = cache_root.resolve().drive.upper()
+        if cache_drive:
+            cache_drives.add(cache_drive)
+    for cache_drive in cache_drives:
+        requirements[cache_drive] = requirements.get(cache_drive, 0) + cache_growth_bytes
+    sizing = {
+        "partial_files": payload["file_count"],
+        "partial_bytes": payload["total_bytes"],
+        "completed_transactions_in_partial": completed_txns,
+        "failed_transaction_doc_token_excluded": failed_doc_token,
+        "completed_partial_bytes_used_for_projection": completed_bytes,
+        "requested_transactions": requested_transactions,
+        "projection_variability_factor": 1.5,
+        "projected_corpus_bytes": projected_corpus_bytes,
+        "projected_ocr_and_hash_outputs_bytes": projected_ocr_bytes,
+        "temporary_space_reserve_bytes": temp_bytes,
+        "cache_growth_reserve_bytes": cache_growth_bytes,
+        "headroom_multiplier": 1.5,
+    }
+    return requirements, sizing
+
+
+def _check_storage_headroom(
+    requirements: dict[str, int], free_by_drive: dict[str, int], multiplier: float = 1.5
+) -> dict:
+    checks = {}
+    failures = []
+    for drive, required in sorted(requirements.items()):
+        free = free_by_drive.get(drive.upper())
+        minimum = math.ceil(required * multiplier)
+        checks[drive.upper()] = {
+            "free_bytes": free,
+            "estimated_bytes": required,
+            "required_with_headroom_bytes": minimum,
+            "passes": free is not None and free >= minimum,
+        }
+        if free is None or free < minimum:
+            failures.append(drive.upper())
+    if failures:
+        raise OSError(f"insufficient 50% storage headroom on drives: {failures}; checks={checks}")
+    return checks
+
+
+def storage_preflight(
+    out: Path,
+    *,
+    partial_root: Path = PARTIAL_ROOT,
+    hash_record: Path = PARTIAL_HASHES,
+) -> dict:
+    requirements, sizing = _storage_requirements(partial_root, hash_record)
+    output_drive = Path(out).resolve().drive.upper()
+    if not output_drive:
+        raise ValueError(f"cannot determine output drive for {out}")
+    requirements[output_drive] = (
+        requirements.get(output_drive, 0) + sizing["projected_corpus_bytes"]
+    )
+    requirements[output_drive] += sizing["projected_ocr_and_hash_outputs_bytes"]
+    free = {drive.upper(): shutil.disk_usage(Path(f"{drive}\\")).free for drive in requirements}
+    return {"sizing": sizing, "drive_checks": _check_storage_headroom(requirements, free)}
+
+
+def compare_completed_to_partial(
+    partial_root: Path,
+    hash_record: Path,
+    completed_root: Path,
+    *,
+    failed_doc_token: str = "d000024",
+) -> dict:
+    """Compare every saved partial artifact except the known failed transaction."""
+    payload = verify_partial_hashes(partial_root, hash_record)
+    completed_root = Path(completed_root)
+    compared = []
+    mismatches = []
+    for item in payload["files"]:
+        relative = item["path"]
+        if failed_doc_token in relative:
+            continue
+        candidate = completed_root / relative
+        compared.append(relative)
+        if not candidate.is_file():
+            mismatches.append({"path": relative, "reason": "missing"})
+        elif candidate.stat().st_size != item["bytes"]:
+            mismatches.append(
+                {
+                    "path": relative,
+                    "reason": "size",
+                    "expected": item["bytes"],
+                    "actual": candidate.stat().st_size,
+                }
+            )
+        else:
+            digest = _sha256(candidate)
+            if digest != item["sha256"]:
+                mismatches.append(
+                    {
+                        "path": relative,
+                        "reason": "sha256",
+                        "expected": item["sha256"],
+                        "actual": digest,
+                    }
+                )
+    return {
+        "partial_files_total": len(payload["files"]),
+        "failed_transaction_files_excluded": sum(
+            failed_doc_token in item["path"] for item in payload["files"]
+        ),
+        "files_compared": len(compared),
+        "mismatches": mismatches,
+        "passed": not mismatches,
+    }
+
+
+def _verify_generated_corpus(root: Path, documents: dict[str, dict], accepted: list) -> dict:
+    """Validate every generated document artifact before publishing completion."""
+    root = Path(root)
+    checked_images = 0
+    checked_annotations = 0
+    expected_docs = set(documents)
+    for doc_id in sorted(expected_docs):
+        ann_path = root / "annotations" / f"{doc_id}.json"
+        if not ann_path.is_file():
+            raise FileNotFoundError(f"generated annotation missing: {ann_path}")
+        ann = json.loads(ann_path.read_text(encoding="utf-8"))
+        issues = validate_annotation(Annotation.model_validate(ann))
+        if issues:
+            raise ValueError(f"generated annotation failed validation: {doc_id}: {issues[:5]}")
+        checked_annotations += 1
+        for page in ann["pages"]:
+            image_path = root / page["image"]
+            if not image_path.is_file() or image_path.stat().st_size == 0:
+                raise FileNotFoundError(f"generated page image missing or empty: {image_path}")
+            with Image.open(image_path) as image:
+                image.verify()
+            checked_images += 1
+        for suffix, directory in ((".html", "html"), (".pdf", "pdf")):
+            artifact = root / directory / f"{doc_id}{suffix}"
+            if not artifact.is_file() or artifact.stat().st_size == 0:
+                raise FileNotFoundError(f"generated {directory} file missing or empty: {artifact}")
+    transaction_files = list((root / "transactions").glob("*.json"))
+    if len(transaction_files) != len(accepted):
+        raise ValueError(
+            "transaction file count does not match accepted transaction count: "
+            f"{len(transaction_files)} != {len(accepted)}"
+        )
+    for path in transaction_files:
+        json.loads(path.read_text(encoding="utf-8"))
+    for relative in (
+        "registry.json",
+        "links.json",
+        "scenario_preflight.json",
+        "splits.json",
+        "evaluator/transaction_truth.jsonl",
+        "evaluator/field_truth.jsonl",
+        "evaluator/scenario_counts.json",
+        "evaluator/scenario_preflight.json",
+    ):
+        path = root / relative
+        if not path.is_file() or path.stat().st_size == 0:
+            raise FileNotFoundError(f"required generated file missing or empty: {path}")
+    return {
+        "verified_annotations": checked_annotations,
+        "verified_page_images": checked_images,
+        "verified_transaction_files": len(transaction_files),
+        "verified_document_artifacts": len(expected_docs),
+    }
+
+
+def _write_completion_inventory(root: Path) -> dict:
+    """Write and verify a SHA-256 inventory, excluding the inventory and final manifest."""
+    root = Path(root)
+    excluded = {"files.sha256.json", "manifest.json"}
+    records = []
+    for path in sorted(p for p in root.rglob("*") if p.is_file() and p.name not in excluded):
+        records.append(
+            {
+                "path": path.relative_to(root).as_posix(),
+                "bytes": path.stat().st_size,
+                "sha256": _sha256(path),
+            }
+        )
+    inventory = {"algorithm": "sha256", "file_count": len(records), "files": records}
+    inventory_path = root / "files.sha256.json"
+    _write_json(inventory_path, inventory)
+    reread = json.loads(inventory_path.read_text(encoding="utf-8"))
+    for item in reread["files"]:
+        path = root / item["path"]
+        if (
+            not path.is_file()
+            or path.stat().st_size != item["bytes"]
+            or _sha256(path) != item["sha256"]
+        ):
+            raise ValueError(f"generated file failed post-write verification: {item['path']}")
+    return {
+        "path": "files.sha256.json",
+        "sha256": _sha256(inventory_path),
+        "file_count": len(records),
+    }
 
 
 def _write_json(path: Path, payload: object) -> None:
@@ -620,6 +881,7 @@ def generate_development(
     out = Path(out)
     if out.exists():
         raise FileExistsError(out)
+    storage = storage_preflight(out)
     pools = load_pools("dev", resolve_ie_dir(ie_dir, "dev"))
     preflight = allocation_preflight(pools)
     if missing_fonts(fonts_dir, "dev"):
@@ -784,6 +1046,7 @@ def generate_development(
         "documents": len(documents),
         "pages": sum(sum(item.page_counts.values()) for item in accepted),
         "pool_preflight": preflight,
+        "storage_preflight": storage,
         "seeds": {
             "master": MASTER_SEED,
             "transaction_content": TRANSACTION_SEED,
@@ -813,7 +1076,16 @@ def generate_development(
         },
     }
     _write_json(out / "evaluator" / "scenario_preflight.json", planned_floor)
+    verification = _verify_generated_corpus(out, documents, accepted)
+    inventory = _write_completion_inventory(out)
+    report["completion_verification"] = verification
+    report["file_inventory"] = inventory
     _write_json(out / "manifest.json", report)
+    # Completion is published last. Verify the manifest itself is readable and
+    # points at the exact inventory written immediately before it.
+    completed = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    if completed.get("file_inventory") != inventory:
+        raise ValueError("completion manifest failed post-write verification")
     return report
 
 
@@ -885,6 +1157,10 @@ def evaluate_development(
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("corpus") != "gate_b_synthetic_dev_v1":
         raise ValueError("evaluation accepts only gate_b_synthetic_dev_v1")
+    inventory_meta = manifest.get("file_inventory", {})
+    inventory_path = root / inventory_meta.get("path", "files.sha256.json")
+    if not inventory_path.is_file() or _sha256(inventory_path) != inventory_meta.get("sha256"):
+        raise ValueError("development corpus completion inventory is missing or changed")
     registry, registry_hash = (
         Registry.model_validate_json((root / "registry.json").read_text(encoding="utf-8")),
         _sha256(root / "registry.json"),
@@ -1117,12 +1393,17 @@ def main() -> None:
     evaluate.add_argument(
         "--model-dir", type=Path, default=Path("data/gate_b_full_train_v2/inference")
     )
+    compare = commands.add_parser("compare-partial")
+    compare.add_argument("--partial", type=Path, default=PARTIAL_ROOT)
+    compare.add_argument("--hashes", type=Path, default=PARTIAL_HASHES)
+    compare.add_argument("--completed", type=Path, required=True)
     args = parser.parse_args()
-    report = (
-        generate_development(args.out, fonts_dir=args.fonts, ie_dir=args.ie_dir)
-        if args.command == "generate"
-        else evaluate_development(args.root, model_dir=args.model_dir)
-    )
+    if args.command == "generate":
+        report = generate_development(args.out, fonts_dir=args.fonts, ie_dir=args.ie_dir)
+    elif args.command == "evaluate":
+        report = evaluate_development(args.root, model_dir=args.model_dir)
+    else:
+        report = compare_completed_to_partial(args.partial, args.hashes, args.completed)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
