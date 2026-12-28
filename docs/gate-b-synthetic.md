@@ -194,11 +194,16 @@ disjointness.
 The outdated, unknown, lookalike, and document/master-disagreement strata sum to
 **25% of identity opportunities per role**. Those name fields must be reviewed
 under the stated policy. G7 always renders at least one PO, one invoice, and one
-delivery record per transaction; each has two critical name fields. In the
-minimum one-delivery shape, those documents contain 9, 10, and 5 critical fields
-respectively (the invoice count assumes its optional due date is present, which
-maximizes the denominator). The challenge strata therefore force at least
-`0.25 * 6 / 24 = 6.25%` review among all critical fields. Additional delivery
+delivery record per transaction; each has two critical name fields. Inspection
+of `HEADER_FIELDS` and `build_document_html` shows that the minimum one-delivery
+shape contains 7 annotated critical PO fields, 9 or 10 invoice fields depending
+on whether its optional due date is present, and 5 delivery fields. The PO
+prints subtotal and tax totals, but those are not annotated critical PO fields;
+the delivery schema lists `invoice_number`, but the G7 renderer does not emit it
+on delivery records. Using an invoice with its due date gives the largest
+denominator for the lower bound: 22 critical fields total, including six name
+fields. The challenge strata therefore force at least
+`0.25 * 6 / 22 = 6.82%` review among all critical fields. Additional delivery
 records raise this lower bound because each delivery record has two name fields
 out of five critical fields.
 
@@ -206,11 +211,11 @@ Missing links are an additional 5% of document links and independently force
 review of both names on the affected document. If link omissions are independent
 of identity strata, the rate-derived expected name-field review fraction becomes
 `1 - (1 - 0.25) * (1 - 0.05) = 28.75%`; for the minimum one-delivery shape this
-is `0.2875 * 6 / 24 = 7.1875%` of critical fields. The exact deterministic
+is `0.2875 * 6 / 22 = 7.84%` of critical fields. The exact deterministic
 allocation may have a different overlap, so before development the preflight
 must calculate its realized forced-review count from the planned assignment and
-report it. The 6.25% figure is the guaranteed minimum from identity strata
-alone; 7.19% is the independent-rate expectation including missing links. Wrong
+report it. The 6.82% figure is the guaranteed minimum from identity strata
+alone; 7.84% is the independent-rate expectation including missing links. Wrong
 but internally consistent links and date-format metadata do not contribute to
 this lower bound because they may not force review from inference-time evidence.
 
