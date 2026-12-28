@@ -1,10 +1,3 @@
-"""Train-only evaluator for the frozen DevLCodes structured crosswalk.
-
-Labels are read here, after label-blind projection. Arithmetic and reference
-expectations are independently derived from source document values, never from
-engine output. Cases with unsupported evidence stay in all-case outcomes.
-"""
-
 from __future__ import annotations
 
 import argparse
