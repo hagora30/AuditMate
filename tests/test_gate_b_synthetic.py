@@ -1,3 +1,5 @@
+import hashlib
+import json
 from datetime import date
 
 from auditmate.entity_reference import Registry
@@ -8,7 +10,11 @@ from auditmate.gate_b_synthetic import (
     name_review_reasons,
     wrong_auto_accept,
 )
-from auditmate.gate_b_synthetic_generator import apply_supplier_date_format
+from auditmate.gate_b_synthetic_generator import (
+    _check_storage_headroom,
+    apply_supplier_date_format,
+    compare_completed_to_partial,
+)
 from auditmate.generator.dataset import assign_document_templates
 from auditmate.generator.html_render import build_document_html
 from auditmate.generator.pools import load_pools
@@ -157,3 +163,50 @@ def test_wrong_but_consistent_supplier_link_acceptance_is_scored_as_silent_error
         printed_identity="Al Amal",
         expected_entity_id="S1",
     )
+
+
+def test_storage_preflight_requires_fifty_percent_headroom():
+    passed = _check_storage_headroom({"D:": 100}, {"D:": 150})
+    assert passed["D:"]["passes"]
+    try:
+        _check_storage_headroom({"D:": 100}, {"D:": 149})
+    except OSError as error:
+        assert "50% storage headroom" in str(error)
+    else:
+        raise AssertionError("storage preflight accepted less than 50% headroom")
+
+
+def test_partial_comparison_excludes_failed_transaction_and_detects_mismatch(tmp_path):
+    partial = tmp_path / "partial"
+    rebuilt = tmp_path / "rebuilt"
+    partial.mkdir()
+    rebuilt.mkdir()
+    (partial / "registry.json").write_text("same", encoding="utf-8")
+    (partial / "dlv_d000024a.json").write_text("old failed data", encoding="utf-8")
+    (rebuilt / "registry.json").write_text("same", encoding="utf-8")
+    (rebuilt / "dlv_d000024a.json").write_text("new failed data", encoding="utf-8")
+    payload = {
+        "file_count": 2,
+        "total_bytes": 20,
+        "files": [
+            {
+                "path": "registry.json",
+                "bytes": 4,
+                "sha256": hashlib.sha256(b"same").hexdigest(),
+            },
+            {
+                "path": "dlv_d000024a.json",
+                "bytes": len(b"old failed data"),
+                "sha256": hashlib.sha256(b"old failed data").hexdigest(),
+            },
+        ],
+    }
+    hashes = tmp_path / "hashes.json"
+    hashes.write_text(json.dumps(payload), encoding="utf-8")
+    report = compare_completed_to_partial(partial, hashes, rebuilt)
+    assert report["passed"]
+    assert report["files_compared"] == 1
+    (rebuilt / "registry.json").write_text("changed", encoding="utf-8")
+    report = compare_completed_to_partial(partial, hashes, rebuilt)
+    assert not report["passed"]
+    assert report["mismatches"][0]["path"] == "registry.json"
