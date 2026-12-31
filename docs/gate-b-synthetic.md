@@ -376,6 +376,20 @@ cluster bootstrap. Report the assumptions and limitations. A pass does not
 eliminate limits from a single synthetic generator or an unrepresentative
 challenge mix.
 
+### Change log: 2026-12-31 — pre-evaluation reproducibility repair
+
+Before any OCR or policy evaluation, date surfaces were found to depend on
+hash-randomized field iteration. The Gate B-synthetic override now processes
+fields in sorted order and derives a separate random stream from the protocol
+render seed, document ID and field name. Earlier corpora are retained.
+This changes neither scenario rates nor scoring or review rules.
+
+For this repair, reproducibility requires byte-identical non-PDF files and
+identical PDF page counts, extracted text and rendered pixels at a fixed
+resolution. Raw PDF hashes are recorded for integrity but may differ because
+Chromium writes creation/modification timestamps. Record the renderer and
+comparison resolution; stop before evaluation on any content mismatch.
+
 ## 6. Surya terms and use
 
 The checked Surya 2.5 terms appear to permit this research evaluation subject to
