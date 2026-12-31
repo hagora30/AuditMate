@@ -318,11 +318,15 @@ def _verify_generated_corpus(root: Path, documents: dict[str, dict], accepted: l
 
 
 def _write_completion_inventory(root: Path) -> dict:
-    """Write and verify a SHA-256 inventory, excluding the inventory and final manifest."""
+    """Inventory reproducible artifacts; raw PDF hashes belong in the run record."""
     root = Path(root)
     excluded = {"files.sha256.json", "manifest.json"}
     records = []
-    for path in sorted(p for p in root.rglob("*") if p.is_file() and p.name not in excluded):
+    for path in sorted(
+        p
+        for p in root.rglob("*")
+        if p.is_file() and p.name not in excluded and p.suffix.lower() != ".pdf"
+    ):
         records.append(
             {
                 "path": path.relative_to(root).as_posix(),
@@ -664,12 +668,12 @@ def apply_supplier_date_format(plan: RenderPlan, convention: str, seed: int) -> 
     if convention not in FORMATS:
         raise ValueError(f"unsupported supplier convention {convention!r}")
     style = replace(plan.style, date_format=convention)
-    rng = surface_rng(_seed(seed, "supplier-date-surfaces"), plan.doc_id)
     fields = dict(plan.fields)
     words = list(plan.words)
     html_text = plan.html
     by_id = {word.id: index for index, word in enumerate(words)}
-    for field_name in DATE_FIELDS.intersection(fields):
+    for field_name in sorted(DATE_FIELDS.intersection(fields)):
+        rng = surface_rng(_seed(seed, f"supplier-date-surfaces:{field_name}"), plan.doc_id)
         field = fields[field_name]
         parsed = date.fromisoformat(field.value)
         surface = (
@@ -1046,7 +1050,6 @@ def generate_development(
         "documents": len(documents),
         "pages": sum(sum(item.page_counts.values()) for item in accepted),
         "pool_preflight": preflight,
-        "storage_preflight": storage,
         "seeds": {
             "master": MASTER_SEED,
             "transaction_content": TRANSACTION_SEED,
@@ -1086,7 +1089,7 @@ def generate_development(
     completed = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
     if completed.get("file_inventory") != inventory:
         raise ValueError("completion manifest failed post-write verification")
-    return report
+    return {**report, "storage_preflight": storage}
 
 
 def _critical_truth(root: Path, truth_path: Path) -> dict[str, dict]:
@@ -1146,14 +1149,17 @@ def evaluate_development(
     root: Path = DEV_ROOT,
     *,
     model_dir: Path = Path("data/gate_b_full_train_v2/inference"),
+    resume: bool = False,
 ) -> dict:
     """Run the current field route and conservative policy once on development."""
     from auditmate.ocr_engines import SuryaLineRecognizer
 
     root, model_dir = Path(root), Path(model_dir)
     out = root / "evaluation_v1"
-    if out.exists():
+    if out.exists() and not resume:
         raise FileExistsError(out)
+    if resume and (out / "report.json").exists():
+        raise FileExistsError(out / "report.json")
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("corpus") != "gate_b_synthetic_dev_v1":
         raise ValueError("evaluation accepts only gate_b_synthetic_dev_v1")
@@ -1188,71 +1194,90 @@ def evaluate_development(
 
     splits = load_splits(root)
     crop_iter = iter(_iter_inference_fields(root, docs, splits))
+    out.mkdir(exist_ok=resume)
+    decisions_path = out / "decisions.jsonl"
     rows, elapsed = [], []
+    if resume and decisions_path.exists():
+        with decisions_path.open(encoding="utf-8") as file:
+            for line in file:
+                stored = json.loads(line)
+                elapsed.append(stored.pop("elapsed_seconds"))
+                rows.append(stored)
+        if len({row["key"] for row in rows}) != len(rows):
+            raise ValueError("duplicate saved decisions")
+    completed_count = len(rows)
     run_start = time.perf_counter()
-    while True:
-        field_start = time.perf_counter()
-        try:
-            crop = next(crop_iter)
-        except StopIteration:
-            break
-        model_error = ""
-        try:
-            if crop.kind == "name":
-                prediction = surya.recognize(crop.image)
-                confidence = surya.last_confidence
-            else:
-                recognizer = pretrained if crop.kind == "id" else fine
-                decoder, public, confidence = recognizer.recognize_scored(crop.image)
-                prediction = (
-                    comparison_output(
-                        model="full" if recognizer is fine else "pretrained",
-                        decoder=decoder,
-                        public=public,
+    with decisions_path.open("a" if resume else "x", encoding="utf-8") as file:
+        while True:
+            field_start = time.perf_counter()
+            try:
+                crop = next(crop_iter)
+            except StopIteration:
+                break
+            if completed_count:
+                if crop.key != rows[len(rows) - completed_count]["key"]:
+                    raise ValueError("saved decisions do not match corpus order")
+                completed_count -= 1
+                continue
+            model_error = ""
+            try:
+                if crop.kind == "name":
+                    prediction = surya.recognize(crop.image)
+                    confidence = surya.last_confidence
+                else:
+                    recognizer = pretrained if crop.kind == "id" else fine
+                    decoder, public, confidence = recognizer.recognize_scored(crop.image)
+                    prediction = (
+                        comparison_output(
+                            model="full" if recognizer is fine else "pretrained",
+                            decoder=decoder,
+                            public=public,
+                        )
+                        if crop.kind == "currency"
+                        else public
                     )
-                    if crop.kind == "currency"
-                    else public
-                )
-        except Exception as error:
-            prediction = ""
-            confidence = float("nan")
-            model_error = f"{type(error).__name__}: {error}"
-        row = {
-            "key": crop.key,
-            "doc_id": crop.doc_id,
-            "transaction_id": splits[crop.doc_id]["transaction_id"],
-            "field": crop.field,
-            "kind": crop.kind,
-            "prediction": normalize_whitespace(prediction),
-            "confidence": float(confidence) if confidence is not None else 0.0,
-            "model_error": model_error,
-        }
-        link = links_payload.documents.get(crop.doc_id)
-        context = TrustedContext(
-            supplier_id=link.supplier_id if link else None,
-            customer_id=link.customer_id if link else None,
-            transaction_reference=link.transaction_reference if link else None,
-        )
-        reasons = (
-            name_review_reasons(NameObservation.from_mapping(row), {}, registry, context)
-            if crop.kind == "name"
-            else decide(row, {}, registry, context)
-        )
-        if crop.kind == "name" and link is None:
-            reasons.append("missing_verified_link")
-        row["reasons"] = sorted(set(reasons))
-        row["decision"] = "review" if row["reasons"] else "accept"
-        rows.append(row)
-        elapsed.append(time.perf_counter() - field_start)
-    wall_seconds = time.perf_counter() - run_start
-
-    out.mkdir()
-    with (out / "decisions.jsonl").open("x", encoding="utf-8") as file:
-        for row in rows:
-            stored = dict(row)
+            except Exception as error:
+                prediction = ""
+                confidence = float("nan")
+                model_error = f"{type(error).__name__}: {error}"
+            row = {
+                "key": crop.key,
+                "doc_id": crop.doc_id,
+                "transaction_id": splits[crop.doc_id]["transaction_id"],
+                "field": crop.field,
+                "kind": crop.kind,
+                "prediction": normalize_whitespace(prediction),
+                "confidence": float(confidence) if confidence is not None else 0.0,
+                "model_error": model_error,
+            }
+            link = links_payload.documents.get(crop.doc_id)
+            context = TrustedContext(
+                supplier_id=link.supplier_id if link else None,
+                customer_id=link.customer_id if link else None,
+                transaction_reference=link.transaction_reference if link else None,
+            )
+            reasons = (
+                name_review_reasons(NameObservation.from_mapping(row), {}, registry, context)
+                if crop.kind == "name"
+                else decide(row, {}, registry, context)
+            )
+            if crop.kind == "name" and link is None:
+                reasons.append("missing_verified_link")
+            row["reasons"] = sorted(set(reasons))
+            row["decision"] = "review" if row["reasons"] else "accept"
+            duration = time.perf_counter() - field_start
+            rows.append(row)
+            elapsed.append(duration)
+            stored = {**row, "elapsed_seconds": duration}
             if not math.isfinite(stored["confidence"]):
                 stored["confidence"] = None
             file.write(json.dumps(stored, ensure_ascii=False, allow_nan=False) + "\n")
+            file.flush()
+            if len(rows) % 100 == 0:
+                print(f"Development evaluation: {len(rows)} fields saved", flush=True)
+    if completed_count:
+        raise ValueError("saved decisions exceed corpus fields")
+    wall_seconds = time.perf_counter() - run_start
 
     # Evaluator-only files are opened only after every engine and policy decision is done.
     truth = {
@@ -1393,6 +1418,7 @@ def main() -> None:
     evaluate.add_argument(
         "--model-dir", type=Path, default=Path("data/gate_b_full_train_v2/inference")
     )
+    evaluate.add_argument("--resume", action="store_true")
     compare = commands.add_parser("compare-partial")
     compare.add_argument("--partial", type=Path, default=PARTIAL_ROOT)
     compare.add_argument("--hashes", type=Path, default=PARTIAL_HASHES)
@@ -1401,7 +1427,7 @@ def main() -> None:
     if args.command == "generate":
         report = generate_development(args.out, fonts_dir=args.fonts, ie_dir=args.ie_dir)
     elif args.command == "evaluate":
-        report = evaluate_development(args.root, model_dir=args.model_dir)
+        report = evaluate_development(args.root, model_dir=args.model_dir, resume=args.resume)
     else:
         report = compare_completed_to_partial(args.partial, args.hashes, args.completed)
     print(json.dumps(report, ensure_ascii=False, indent=2))
