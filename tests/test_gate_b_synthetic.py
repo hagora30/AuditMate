@@ -1,5 +1,8 @@
 import hashlib
 import json
+import os
+import subprocess
+import sys
 from datetime import date
 
 from auditmate.entity_reference import Registry
@@ -147,6 +150,31 @@ def test_gate_b_supplier_date_override_renders_all_numeric_conventions():
                     assert date_candidates(formatted.fields[field].surface, convention) == {
                         expected
                     }
+
+
+def test_supplier_date_surfaces_are_independent_of_python_hash_seed():
+    script = """
+import hashlib
+from pathlib import Path
+from auditmate.gate_b_synthetic_generator import apply_supplier_date_format
+from auditmate.generator.dataset import assign_document_templates
+from auditmate.generator.html_render import build_document_html
+from auditmate.generator.pools import load_pools
+from auditmate.generator.sampler import SamplerConfig, sample_transaction
+
+sample = sample_transaction(1, SamplerConfig(master_seed=20261229), load_pools("dev"))
+templates = assign_document_templates(sample, 20261230)
+for doc, content in sample.documents.items():
+    content = content.model_copy(update={"date_format": "dmy"})
+    plan = build_document_html(content, templates[doc], "file:///fonts", 20261230)
+    plan = apply_supplier_date_format(plan, "mdy", 20261230)
+    print(doc, hashlib.sha256(plan.html.encode()).hexdigest())
+"""
+    outputs = []
+    for seed in ("1", "2"):
+        env = {**os.environ, "PYTHONHASHSEED": seed}
+        outputs.append(subprocess.check_output([sys.executable, "-c", script], env=env))
+    assert outputs[0] == outputs[1]
 
 
 def test_wrong_but_consistent_supplier_link_acceptance_is_scored_as_silent_error():
