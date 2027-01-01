@@ -26,7 +26,7 @@ from PIL import Image
 from auditmate.annotation import Annotation
 from auditmate.entity_reference import Entity, LinkManifest, Registry, VerifiedLink, name_key
 from auditmate.field_canon import CRITICAL_FIELDS, canonical_match, kind_of
-from auditmate.gate_b_bidi import LogicalPaddleRecognizer, comparison_output
+from auditmate.gate_b_bidi import LogicalPaddleRecognizer, comparison_output, numeric_decoder_output
 from auditmate.gate_b_reference_policy import TrustedContext, decide
 from auditmate.gate_b_synthetic import (
     NameObservation,
@@ -1234,6 +1234,8 @@ def evaluate_development(
                             public=public,
                         )
                         if crop.kind == "currency"
+                        else numeric_decoder_output(decoder)
+                        if crop.kind in {"date", "id"}
                         else public
                     )
             except Exception as error:
