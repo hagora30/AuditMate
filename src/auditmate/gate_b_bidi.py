@@ -39,6 +39,11 @@ def comparison_output(*, model: str, decoder: str, public: str) -> str:
     raise ValueError("unknown checkpoint output contract")
 
 
+def numeric_decoder_output(decoder: str) -> str:
+    """Keep CTC logical order for numeric dates and identifiers before display conversion."""
+    return decoder
+
+
 class DecoderCapture:
     """Capture CTC text from a single predictor without changing its output."""
 
