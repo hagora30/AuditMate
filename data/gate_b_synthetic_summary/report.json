@@ -1,0 +1,618 @@
+{
+  "milestone": "Gate B-synthetic",
+  "status": "NOT YET PASSED",
+  "scope": "Development only; no independent final evaluation",
+  "targets": {
+    "review_rate_max": 0.2,
+    "silent_error_upper_95_max": 0.001,
+    "development_review_stop": 0.15
+  },
+  "sources": [
+    "evaluation_v1/report.json",
+    "evaluation_v2/report.json",
+    "evaluation_v3/report.json",
+    "tesseract_pilot_v1/report.json"
+  ],
+  "v1": {
+    "critical_fields": 9280,
+    "reviewed_fields": 4592,
+    "review_rate": 0.49482758620689654,
+    "auto_accepted_fields": 4688,
+    "wrong_auto_accepts": 164,
+    "silent_error_rate": 0.03498293515358362,
+    "false_rejections": 642,
+    "ocr_errors": 2642,
+    "note": "Surya initialization failed for names"
+  },
+  "v2": {
+    "critical_fields": 9280,
+    "reviewed_fields": 3057,
+    "review_rate": 0.3294181034482759,
+    "auto_accepted_fields": 6223,
+    "wrong_auto_accepts": 171,
+    "silent_error_rate": 0.027478708018640528,
+    "false_rejections": 895,
+    "ocr_errors": 1,
+    "note": "Surya name retry; reused Paddle predictions; legacy date scoring"
+  },
+  "v3": {
+    "v2_calendar_rescore": {
+      "fields": 9280,
+      "reviewed": 3057,
+      "accepted": 6223,
+      "review_rate": 0.3294181034482759,
+      "wrong_accepts": 76,
+      "silent_error_rate": 0.01221275911939579,
+      "legacy_wrong_accepts": 171,
+      "false_rejections": 836,
+      "date_fields": 1996,
+      "date_transcription_accuracy": 0.8351703406813628,
+      "date_calendar_accuracy": 0.8542084168336673
+    },
+    "v3_decoder_legacy_scoring": {
+      "fields": 9280,
+      "reviewed": 2976,
+      "accepted": 6304,
+      "review_rate": 0.32068965517241377,
+      "wrong_accepts": 59,
+      "silent_error_rate": 0.009359137055837564,
+      "legacy_wrong_accepts": 23,
+      "false_rejections": 879,
+      "date_fields": 1996,
+      "date_transcription_accuracy": 0.9774549098196392,
+      "date_calendar_accuracy": 0.9113226452905812
+    },
+    "v3_decoder_calendar_scoring": {
+      "fields": 9280,
+      "reviewed": 2976,
+      "accepted": 6304,
+      "review_rate": 0.32068965517241377,
+      "wrong_accepts": 59,
+      "silent_error_rate": 0.009359137055837564,
+      "legacy_wrong_accepts": 23,
+      "false_rejections": 879,
+      "date_fields": 1996,
+      "date_transcription_accuracy": 0.9774549098196392,
+      "date_calendar_accuracy": 0.9113226452905812
+    }
+  },
+  "decoder_replay_counts": {
+    "id": 2242,
+    "id_public_changed": 357,
+    "date": 1996,
+    "date_public_changed": 294
+  },
+  "tesseract_pilot": {
+    "status": "development only; veto-only agreement; no training",
+    "seconds": 335.83084860000235,
+    "engine": "Tesseract 5.4.0 ara+eng psm 7",
+    "baseline_review": 2976,
+    "baseline_wrong": 59,
+    "review_after": 4513,
+    "wrong_after": 22,
+    "accepted_after": 4767,
+    "optimistic_review_floor": 0.2943965517241379,
+    "notes": "floor assumes all targeted baseline reviews recoverable, ignoring additional disagreement on recovered fields; agreement among valid parsed values, existing policy retained"
+  },
+  "tesseract_groups": [
+    {
+      "group": [
+        "all"
+      ],
+      "n": 5838,
+      "tess_correct": 2878,
+      "primary_correct": 4483,
+      "agree": 2754,
+      "extra_review": 1537,
+      "wrong_prevented": 37,
+      "both_wrong_agree": 16,
+      "both_wrong_accepted": 15,
+      "primary_review": 1781
+    },
+    {
+      "group": [
+        "degradation",
+        "amount",
+        "clean"
+      ],
+      "n": 269,
+      "tess_correct": 130,
+      "primary_correct": 250,
+      "agree": 128,
+      "extra_review": 115,
+      "wrong_prevented": 2,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 40
+    },
+    {
+      "group": [
+        "degradation",
+        "amount",
+        "mild"
+      ],
+      "n": 498,
+      "tess_correct": 279,
+      "primary_correct": 470,
+      "agree": 277,
+      "extra_review": 171,
+      "wrong_prevented": 2,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 73
+    },
+    {
+      "group": [
+        "degradation",
+        "amount",
+        "moderate"
+      ],
+      "n": 518,
+      "tess_correct": 226,
+      "primary_correct": 483,
+      "agree": 224,
+      "extra_review": 239,
+      "wrong_prevented": 5,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 60
+    },
+    {
+      "group": [
+        "degradation",
+        "amount",
+        "severe"
+      ],
+      "n": 315,
+      "tess_correct": 128,
+      "primary_correct": 281,
+      "agree": 125,
+      "extra_review": 137,
+      "wrong_prevented": 3,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 71
+    },
+    {
+      "group": [
+        "degradation",
+        "date",
+        "clean"
+      ],
+      "n": 294,
+      "tess_correct": 140,
+      "primary_correct": 273,
+      "agree": 142,
+      "extra_review": 125,
+      "wrong_prevented": 5,
+      "both_wrong_agree": 2,
+      "both_wrong_accepted": 2,
+      "primary_review": 46
+    },
+    {
+      "group": [
+        "degradation",
+        "date",
+        "mild"
+      ],
+      "n": 607,
+      "tess_correct": 279,
+      "primary_correct": 565,
+      "agree": 284,
+      "extra_review": 251,
+      "wrong_prevented": 9,
+      "both_wrong_agree": 5,
+      "both_wrong_accepted": 4,
+      "primary_review": 97
+    },
+    {
+      "group": [
+        "degradation",
+        "date",
+        "moderate"
+      ],
+      "n": 704,
+      "tess_correct": 294,
+      "primary_correct": 653,
+      "agree": 302,
+      "extra_review": 311,
+      "wrong_prevented": 6,
+      "both_wrong_agree": 8,
+      "both_wrong_accepted": 8,
+      "primary_review": 116
+    },
+    {
+      "group": [
+        "degradation",
+        "date",
+        "severe"
+      ],
+      "n": 391,
+      "tess_correct": 162,
+      "primary_correct": 328,
+      "agree": 163,
+      "extra_review": 137,
+      "wrong_prevented": 3,
+      "both_wrong_agree": 1,
+      "both_wrong_accepted": 1,
+      "primary_review": 121
+    },
+    {
+      "group": [
+        "degradation",
+        "id",
+        "clean"
+      ],
+      "n": 329,
+      "tess_correct": 183,
+      "primary_correct": 175,
+      "agree": 170,
+      "extra_review": 2,
+      "wrong_prevented": 1,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 170
+    },
+    {
+      "group": [
+        "degradation",
+        "id",
+        "mild"
+      ],
+      "n": 687,
+      "tess_correct": 430,
+      "primary_correct": 409,
+      "agree": 394,
+      "extra_review": 6,
+      "wrong_prevented": 0,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 313
+    },
+    {
+      "group": [
+        "degradation",
+        "id",
+        "moderate"
+      ],
+      "n": 778,
+      "tess_correct": 451,
+      "primary_correct": 420,
+      "agree": 403,
+      "extra_review": 15,
+      "wrong_prevented": 0,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 382
+    },
+    {
+      "group": [
+        "degradation",
+        "id",
+        "severe"
+      ],
+      "n": 448,
+      "tess_correct": 176,
+      "primary_correct": 176,
+      "agree": 142,
+      "extra_review": 28,
+      "wrong_prevented": 1,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 292
+    },
+    {
+      "group": [
+        "digits",
+        "amount",
+        "arabic_indic"
+      ],
+      "n": 600,
+      "tess_correct": 0,
+      "primary_correct": 564,
+      "agree": 0,
+      "extra_review": 513,
+      "wrong_prevented": 10,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 87
+    },
+    {
+      "group": [
+        "digits",
+        "amount",
+        "ascii"
+      ],
+      "n": 1000,
+      "tess_correct": 763,
+      "primary_correct": 920,
+      "agree": 754,
+      "extra_review": 149,
+      "wrong_prevented": 2,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 157
+    },
+    {
+      "group": [
+        "digits",
+        "date",
+        "arabic_indic"
+      ],
+      "n": 788,
+      "tess_correct": 0,
+      "primary_correct": 694,
+      "agree": 0,
+      "extra_review": 601,
+      "wrong_prevented": 19,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 187
+    },
+    {
+      "group": [
+        "digits",
+        "date",
+        "ascii"
+      ],
+      "n": 1208,
+      "tess_correct": 875,
+      "primary_correct": 1125,
+      "agree": 891,
+      "extra_review": 223,
+      "wrong_prevented": 4,
+      "both_wrong_agree": 16,
+      "both_wrong_accepted": 15,
+      "primary_review": 193
+    },
+    {
+      "group": [
+        "digits",
+        "id",
+        "arabic_indic"
+      ],
+      "n": 874,
+      "tess_correct": 0,
+      "primary_correct": 19,
+      "agree": 0,
+      "extra_review": 4,
+      "wrong_prevented": 1,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 870
+    },
+    {
+      "group": [
+        "digits",
+        "id",
+        "ascii"
+      ],
+      "n": 1368,
+      "tess_correct": 1240,
+      "primary_correct": 1161,
+      "agree": 1109,
+      "extra_review": 47,
+      "wrong_prevented": 1,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 287
+    },
+    {
+      "group": [
+        "field",
+        "delivery_date"
+      ],
+      "n": 521,
+      "tess_correct": 215,
+      "primary_correct": 476,
+      "agree": 220,
+      "extra_review": 233,
+      "wrong_prevented": 6,
+      "both_wrong_agree": 5,
+      "both_wrong_accepted": 5,
+      "primary_review": 94
+    },
+    {
+      "group": [
+        "field",
+        "delivery_number"
+      ],
+      "n": 521,
+      "tess_correct": 280,
+      "primary_correct": 261,
+      "agree": 251,
+      "extra_review": 9,
+      "wrong_prevented": 0,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 275
+    },
+    {
+      "group": [
+        "field",
+        "due_date"
+      ],
+      "n": 275,
+      "tess_correct": 121,
+      "primary_correct": 246,
+      "agree": 124,
+      "extra_review": 109,
+      "wrong_prevented": 1,
+      "both_wrong_agree": 3,
+      "both_wrong_accepted": 3,
+      "primary_review": 60
+    },
+    {
+      "group": [
+        "field",
+        "invoice_date"
+      ],
+      "n": 400,
+      "tess_correct": 175,
+      "primary_correct": 361,
+      "agree": 177,
+      "extra_review": 162,
+      "wrong_prevented": 8,
+      "both_wrong_agree": 2,
+      "both_wrong_accepted": 2,
+      "primary_review": 80
+    },
+    {
+      "group": [
+        "field",
+        "invoice_number"
+      ],
+      "n": 400,
+      "tess_correct": 215,
+      "primary_correct": 226,
+      "agree": 204,
+      "extra_review": 16,
+      "wrong_prevented": 0,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 196
+    },
+    {
+      "group": [
+        "field",
+        "po_date"
+      ],
+      "n": 400,
+      "tess_correct": 183,
+      "primary_correct": 362,
+      "agree": 186,
+      "extra_review": 154,
+      "wrong_prevented": 4,
+      "both_wrong_agree": 3,
+      "both_wrong_accepted": 3,
+      "primary_review": 81
+    },
+    {
+      "group": [
+        "field",
+        "po_number"
+      ],
+      "n": 1321,
+      "tess_correct": 745,
+      "primary_correct": 693,
+      "agree": 654,
+      "extra_review": 26,
+      "wrong_prevented": 2,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 686
+    },
+    {
+      "group": [
+        "field",
+        "requested_delivery_date"
+      ],
+      "n": 400,
+      "tess_correct": 181,
+      "primary_correct": 374,
+      "agree": 184,
+      "extra_review": 166,
+      "wrong_prevented": 4,
+      "both_wrong_agree": 3,
+      "both_wrong_accepted": 2,
+      "primary_review": 65
+    },
+    {
+      "group": [
+        "field",
+        "subtotal"
+      ],
+      "n": 400,
+      "tess_correct": 201,
+      "primary_correct": 365,
+      "agree": 197,
+      "extra_review": 153,
+      "wrong_prevented": 4,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 66
+    },
+    {
+      "group": [
+        "field",
+        "tax_total"
+      ],
+      "n": 400,
+      "tess_correct": 203,
+      "primary_correct": 368,
+      "agree": 201,
+      "extra_review": 151,
+      "wrong_prevented": 2,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 66
+    },
+    {
+      "group": [
+        "field",
+        "total"
+      ],
+      "n": 800,
+      "tess_correct": 359,
+      "primary_correct": 751,
+      "agree": 356,
+      "extra_review": 358,
+      "wrong_prevented": 6,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 112
+    },
+    {
+      "group": [
+        "kind",
+        "amount"
+      ],
+      "n": 1600,
+      "tess_correct": 763,
+      "primary_correct": 1484,
+      "agree": 754,
+      "extra_review": 662,
+      "wrong_prevented": 12,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 244
+    },
+    {
+      "group": [
+        "kind",
+        "date"
+      ],
+      "n": 1996,
+      "tess_correct": 875,
+      "primary_correct": 1819,
+      "agree": 891,
+      "extra_review": 824,
+      "wrong_prevented": 23,
+      "both_wrong_agree": 16,
+      "both_wrong_accepted": 15,
+      "primary_review": 380
+    },
+    {
+      "group": [
+        "kind",
+        "id"
+      ],
+      "n": 2242,
+      "tess_correct": 1240,
+      "primary_correct": 1180,
+      "agree": 1109,
+      "extra_review": 51,
+      "wrong_prevented": 2,
+      "both_wrong_agree": 0,
+      "both_wrong_accepted": 0,
+      "primary_review": 1157
+    }
+  ],
+  "limitations": [
+    "Tesseract agreement is veto-only; no training or final evaluation.",
+    "Installed Arabic traineddata has incomplete Arabic-Indic digit inventory.",
+    "Date decoder and scoring changes were made after observing baseline results.",
+    "Silent-error point estimates are not independent acceptance bounds.",
+    "Raw predictions, crops and corpus remain local."
+  ]
+}
