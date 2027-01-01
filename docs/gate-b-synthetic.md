@@ -1,6 +1,9 @@
 # Gate B-synthetic Protocol
 
-**Status: protocol draft for review. No corpus has been generated and no policy is frozen.**
+**Status: NOT YET PASSED.** Gate B-synthetic remains open for development.
+The development corpus and v1–v3 evaluations exist. No final policy is frozen
+and no final corpus has been authorized or generated. Original Gate B remains
+NOT ACCEPTED.
 
 Gate B-synthetic is a separate synthetic evaluation milestone. It does not alter the
 original Gate B result, which remains **NOT ACCEPTED**. No final corpus may be
@@ -425,6 +428,88 @@ label isolation fail, or if commercial-use status is represented as verified.
 Then freeze and present hashes/commit for review. **Wait for explicit user
 approval before generating or running the final set.**
 
-This document defines a protocol only. Until the review is approved, do not
-generate a master, transactions, documents, labels, or any final data; do not
-change `docs/PROJECT_HANDOFF.md`, existing G7 data, validation, or test-seen.
+This document records the approved development protocol and its amendments.
+Do not generate final data without explicit approval or change
+`docs/PROJECT_HANDOFF.md`, existing G7 data, validation, or test-seen.
+
+### Change log: 2027-01-01 — post-baseline decoder and scoring repair
+
+After observing v1/v2 baseline results, a crop trace showed PaddleX's Arabic
+predictor applying display BiDi conversion after CTC decoding. Dates and
+hyphenated IDs now use the captured decoder text before display conversion.
+Amounts retain their existing path; the numeric separator controls did not
+show reordering for the tested amount forms. Currency routing is unchanged.
+
+Date business scoring now compares the calendar date resolved by the existing
+policy parser with the expected calendar date. Unresolved ambiguity is incorrect.
+Exact surface transcription is reported separately, preserving digit script,
+separators and component order. The v3 report separates decoder effects from
+scoring effects and retains v1/v2 artifacts. Both changes were made after
+seeing baseline results, so v3 is development evidence only.
+
+### Proposed next experiment — approval required
+
+Keep this single Gate B-synthetic milestone **NOT YET PASSED**. The following
+recognition experiments are proposed after observing v3. No new gate is created.
+The <=20% review target, <=0.1% one-sided 95% silent-error upper bound,
+scenario rates, calendar/transcription scoring, confidence-bound method and
+15% development review stop line remain unchanged. Existing artifacts remain
+intact. This amendment authorizes no training, data generation or final run.
+
+The v3 baseline has 2,976/9,280 reviewed (32.07%) and 59/6,304 wrong accepts
+(0.936%). It needs at least 1,584 fewer reviews to reach 15% on this corpus.
+By kind, dates have 380 reviews and 38 wrong accepts, amounts 244 and 12,
+IDs 1,157 and 2. Perfect recovery of all reviews of one kind alone would
+yield 27.97%, 29.44% or 19.60% overall review respectively. These are
+unattainable upper limits on recovery, not predictions. Recovering all three
+would yield 12.88% before new disagreements, and eliminating every current
+wrong accept in those kinds would leave 7/6,304 before denominator changes.
+Some errors and reviews are not recognition failures. New false accepts can
+increase risk; report changes to numerator and denominator explicitly.
+
+1. Propose additional PaddleOCR fine-tuning for amount, date and ID crops.
+   Amounts and dates already use the fine-tuned checkpoint; evaluate an
+   additional checkpoint against that baseline. IDs currently use pretrained
+   PaddleOCR. Preserve the existing models. Use newly generated training-only
+   synthetic crops with independent proposed seeds 20270121 (fit) and
+   20270122 (checkpoint development), separate from gate development and final
+   seeds. Split by transaction and entity, verify image and label provenance
+   and no overlap; never train on validation, test_seen or gate evaluation
+   crops. Use training labels only for training, fitting and checkpoint
+   selection on the separate training-development split. Record hashes and
+   fixed preprocessing, seeds and model selection criteria before training.
+2. Propose Tesseract 5 with Arabic and English LSTM traineddata as a separate
+   recognition architecture. Pin engine and traineddata hashes. Official
+   Tesseract and tessdata repositories identify Apache-2.0 licensing:
+   https://github.com/tesseract-ocr/tesseract and
+   https://github.com/tesseract-ocr/tessdata. Retain license notices and
+   verify the exact installed model files before use. Surya terms and
+   unverified commercial eligibility remain as recorded above. Different
+   architecture does not guarantee statistically independent errors.
+3. Compare each recognizer alone and their agreement on the same development
+   crops. Use order-preserving numeric decoder text, exact normalized IDs and
+   Decimal amounts, and the unchanged calendar parser. Agreement requires
+   valid values, existing confidence/format safeguards and identical normalized
+   values; disagreement or ambiguous dates remain review. Agreement alone
+   cannot resolve a DMY/MDY ambiguity or establish identity. Preserve all
+   reference, name and currency safeguards. Never use labels to select an
+   output. Initially agreement can only veto acceptance. Any proposal to
+   recover existing recognition-driven reviews needs separate measured evidence
+   and approval without relaxing safeguards.
+4. Measure each change independently and then the combined candidate on
+   development only, with per-kind review, wrong accepts, false rejections,
+   paired transitions, agreement errors and latency. A veto-only second
+   recognizer cannot reduce review; in the best case it could prevent the
+   52 currently wrong date/amount/ID accepts at the cost of up to all accepted
+   fields of those kinds. Correlated errors may survive agreement. No final
+   decision may be based on these best-case bounds.
+5. Planning estimate only. About 5,838 development date/amount/ID crops need
+   secondary inference. At an assumed 0.1–0.5 s per crop, this is roughly
+   10–49 minutes plus initialization and I/O. Budget a 1,000-crop training
+   pilot before estimating full GPU training. A provisional 1–3 GPU hours
+   for a larger run is unmeasured and depends on crop count, hardware and
+   checkpoint schedule. Record actual pilot throughput, memory and storage
+   before authorizing a full run. Colab availability is not guaranteed.
+
+Stop for approval before generating training data, training, running new OCR
+or changing the policy. Do not commit, push or generate the final set.
