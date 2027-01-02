@@ -5,6 +5,8 @@ __pycache__/
 .ipynb_checkpoints/
 # Keep datasets, raw predictions, model files, scratch runs and caches local.
 /data/**
+!/data/gate_b_synthetic_summary/
+!/data/gate_b_synthetic_summary/report.json
 
 # Curated aggregate experiment results and reproducibility records.
 !/data/gate_a_config_v4.json
